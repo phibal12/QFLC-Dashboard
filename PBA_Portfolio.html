@@ -318,6 +318,32 @@ body.light-mode #main_content h1#portfolio_main_title {
   animation: blinkCursor 1s steps(2, start) infinite;
 }
 
+/* Dedicated Slow Orange Pulsing Glow for SDG Server Status Note */
+@keyframes orangeNotePulse {
+  0%, 100% {
+    box-shadow: 0 0 8px rgba(255, 165, 0, 0.15);
+    border-color: rgba(255, 165, 0, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 18px rgba(255, 165, 0, 0.45);
+    border-color: #ffa500;
+  }
+}
+
+.sdg-server-note {
+  font-size: 0.85rem;
+  color: #c9d1d9;
+  background: rgba(255, 165, 0, 0.06);
+  border: 1px solid rgba(255, 165, 0, 0.45);
+  border-left: 3px solid #ffa500;
+  padding: 10px 14px;
+  margin: 12px 0 20px 0;
+  border-radius: 6px;
+  animation: orangeNotePulse 5s ease-in-out infinite;
+  transition: all 0.3s ease-out;
+}
+
+
 /* 3. Hide the cursor automatically when printing */
 @media print {
   .terminal-cursor {
@@ -1320,9 +1346,10 @@ body:not(.light-mode) #main_content span[style*="color: #ff7b72"] {
   justify-content: flex-start !important;
   gap: 20px !important;
   margin: 15px 0 !important;
-  padding: 0 !important;
+  padding: 15px !important;
   width: 100% !important;     /* Expands container fully */
   max-width: 16% !important;
+  overflow: visible !important;
 }
 
 /* Suppress broken widget icons and force local fallback image */
@@ -1379,7 +1406,7 @@ body:not(.light-mode) #main_content span[style*="color: #ff7b72"] {
   margin: 6px 0 !important;
 }
 
-/* 4. Completely eliminate broken image boxes ([x]) */
+/* 4. Completely eliminate broken image boxes ([x])  */
 .sdg-wheel img,
 .aurora-sdg-widget img,
 .sdg-wheel .sdg-icon {
@@ -1387,7 +1414,7 @@ body:not(.light-mode) #main_content span[style*="color: #ff7b72"] {
   visibility: hidden !important;
   width: 0 !important;
   height: 0 !important;
-}
+} 
 
 /* 5. EXCEPT: Keep ONLY the EU badge visible on the far right */
 .sdg-wheel img[src*="eu"],
@@ -1476,7 +1503,6 @@ body:not(.light-mode) #main_content span[style*="color: #ff7b72"] {
      ========================================================================== */
   @media print {
     /* 1. CRITICAL TITLE SIZE LOCK: Shrinks the text down to fit elegantly on one page */
-    @media print {
   #portfolio_main_title,
   .markdown-body h1,
   .markdown-body h2,
@@ -1685,24 +1711,42 @@ body:not(.light-mode) #main_content span[style*="color: #ff7b72"] {
   document.addEventListener('DOMContentLoaded', () => {
     const toggleBtn = document.getElementById('global-toggle-btn');
     if (!toggleBtn) return;
+    
+  toggleBtn.addEventListener('click', () => {
+    const detailsElements = document.querySelectorAll('details:not([style*="display:none"])');
+    const accordionTriggers = document.querySelectorAll('.accordion-trigger');
 
-    toggleBtn.addEventListener('click', () => {
-      // Selects all details blocks EXCEPT the hidden MathJax engine block
-      const detailsElements = document.querySelectorAll('details:not([style*="display:none"])');
-      
-      if (detailsElements.length === 0) return;
+    // Check if ANY <details> OR ANY publication accordion is currently closed
+    const hasClosedDetails = Array.from(detailsElements).some(el => !el.open);
+    const hasClosedAccordions = Array.from(accordionTriggers).some(
+      btn => btn.getAttribute('aria-expanded') !== 'true'
+    );
+    const shouldExpand = hasClosedDetails || hasClosedAccordions;
 
-      // Check if at least one visible block is currently closed
-      const hasClosed = Array.from(detailsElements).some(el => !el.open);
-      
-      // Synchronize all visible blocks
-      detailsElements.forEach(el => {
-        el.open = hasClosed;
-      });
-      
-      // Update button text
-      toggleBtn.textContent = hasClosed ? '▶ | Collapse All Content' : '▼ | Expand All Content';
+    // 1. Expand/Collapse all <details> blocks
+    detailsElements.forEach(el => {
+      el.open = shouldExpand;
     });
+
+    // 2. Expand/Collapse all Publication Accordions (and reveal their SDG wheels)
+    accordionTriggers.forEach(btn => {
+      const content = btn.nextElementSibling;
+      btn.setAttribute('aria-expanded', shouldExpand ? 'true' : 'false');
+      if (content && content.classList.contains('accordion-content')) {
+        content.style.maxHeight = shouldExpand ? 'none' : '0px';
+        content.style.overflow = shouldExpand ? 'visible' : 'hidden';
+      }
+    });
+
+    // 3. Re-sync SDG wheel links whenever expanded
+    if (shouldExpand && typeof syncSdgLinks === 'function') {
+      setTimeout(syncSdgLinks, 100);
+    }
+
+    // 4. Update button label
+    toggleBtn.textContent = shouldExpand ? '► | Collapse All Content' : '▼ | Expand All Content';
+  });
+
   });
 </script>
 
@@ -1778,6 +1822,15 @@ body:not(.light-mode) #main_content span[style*="color: #ff7b72"] {
         &rArr; Launch Live QF-LC Simulation Workspace
     </a>
 </div>
+<!-- APPLIED ENGINEERING CONTEXT BANNER -->
+<div class="interactive-card" style="margin: 15px 0 25px 0; border: 1px dashed #00ffff; background: rgba(0, 255, 255, 0.03); padding: 15px;">
+    <span style="color: #ffa500; font-weight: bold; font-size: 0.85em; letter-spacing: 0.1em; display: block; margin-bottom: 8px;">⚠️[APPLIED ENGINEERING_ENERGY STAKEHOLDERS NOTE] </span>
+    <p style="margin-bottom: 0;">
+        While the QF-LC simulators visualize <strong>Quantum Double-Field (QDF)</strong> logic, the underlying architectural framework is designed for <strong>High-Dimensional Surrogate Modeling</strong> and <strong>Stochastic Optimization</strong>. 
+        <br><br>
+        The 2xQuBABE™ engine demonstrated here serves as a functional blueprint for resolving multi-variable volatility—methodologies directly transferable to accelerating <strong>Urban Energy Archetype Simulations</strong> and <strong>Macro-Scale Infrastructure Planning</strong>.
+    </p>
+</div>
 </td>
 </tr> <!-- END: 10-Second Industry Recruiter Gateway -->
 	<tr>
@@ -1785,7 +1838,7 @@ body:not(.light-mode) #main_content span[style*="color: #ff7b72"] {
 		<p style="font-size: 1.1em; line-height: 1.6; max-width: 1100px;"><span style="color: #ff7b72;">
         &bull; Focus: </span> Centered on scientific, practical, and analytical research developing hybrid/quantum algorithms with scalar fields mapping. Focus example is mapping single fields via a <span class="accent-cyan">particle interaction-based $\kappa$ scalar</span> and double them from a <span class="accent-cyan">Quantum Double-Field (QDF)</span> model. This model predicts system states (transitions) based on <span class="accent-cyan">Quantum Field Lens Coding (QF-LC)</span> and its algorithm as <span class="accent-cyan">QF-LCA</span>. <br>
 		<span style="color: #ff7b72;">&bull; Deliverables: </span> Design, optimize and distribute mainstream and <span style="color: cyan">next generation classical-quantum computers (2xQuBABE™)</span>, algorithms, and operational frameworks bridging industrial automation with pure quantum mechanics and classical-quantum (micro/macro) thermodynamics. <br>
-		<span style="color: #ff7b72;">&bull; Research Vision:</span>  Maintain the formal references to the QDF model, the <span class="accent-cyan"> Probability Doubling </span> effect (<span class="accent-cyan">$P \geq 1/3 \to P \geq 2/3$</span>), and the official University of Victoria's dissertation archive <span style="color: #a6e22e;">[URI Link]:</span>  <a href="https://hdl.handle.net/1828/23705" target="_blank">hdl.handle.net/1828/23705</a> to achieve higher SDG 7 scores $> 77\%$ in creating clean and sustainable systems for humanity by using targeted outreach of quantum computing and hybrid algorithmic methods. <br>
+		<span style="color: #ff7b72;">&bull; Research Vision:</span>  Maintain the formal references to the QDF model, the <span class="accent-cyan"> Probability Doubling </span> effect (<span class="accent-cyan">$P \geq 1/3 \to P \geq 2/3$</span>) from a <span class="accent-cyan">noisy baseline</span> of <span class="accent-cyan">$P \leq 1/3$</span>, and the official University of Victoria's dissertation archive <span style="color: #a6e22e;">[URI Link]:</span>  <a href="https://hdl.handle.net/1828/23705" target="_blank">hdl.handle.net/1828/23705</a> to achieve higher SDG 7 scores $> 77\%$ in creating clean and sustainable systems for humanity by using targeted outreach of quantum computing and hybrid algorithmic methods. <br>
 		<span style="color: #ff7b72;">&bull; Research Bridge:</span> Bridge biological and AI enhancement for upgrading both human and industry 4.0 systems via quantum computers and hybrid classical-quantum systems. Bridge mainstream quantum algorithms and systems with next generation quantum machines for efficient energy state projections and sustainable solutions. <details><summary><span style="color: cyan; cursor: pointer;" >Product flow examples...</span></summary> <ul><li><a href="https://phibal12.github.io/QFLC-Dashboard/#qflc-framework-probability-doubling-by-qdf-modelling"> from DNA to clean energy</a>, and </li><li>
 		 <a href="https://phibal12.github.io/QFLC-Dashboard/systems/2xQuBABE/QuBABE_CNT-Lattice-QDF_Demo-v1"> from mainstream hybrid and quantum systems to next generation quantum computers that predict any system states with high fidelity and expected measurement outcomes, and reroute energy states for clean and sustainable energy solutions. </li></ul>
 		 </details> <br>
@@ -1837,8 +1890,8 @@ body:not(.light-mode) #main_content span[style*="color: #ff7b72"] {
     <a class="profile-btn btn-primary" href="https://www.linkedin.com/in/philip-baback-alipour-b35b13b/" target="_blank" data-tooltip="View Profile on LinkedIn" rel="noopener noreferrer">
       View Profile
     </a>
-	<!-- REPLACE 'assets/resume.pdf' with your actual resume file path or URL link -->
-      <a class="profile-btn btn-secondary" href="assets/PBA_Resume.pdf"  data-tooltip="View Philip B. Alipour Resume" target="_blank" rel="noopener noreferrer">
+	<!-- REPLACE 'assets/resume.pdf or cv.pdf' with your actual resume file path or URL link -->
+      <a class="profile-btn btn-secondary" href="assets/Dr_Philip_B_Alipour_CV.pdf"  data-tooltip="View Philip B. Alipour Resume" target="_blank" rel="noopener noreferrer">
         Résumé
       </a>
 	  <!-- 💬 Message Button (Add this right after the Resume button) -->
@@ -1872,17 +1925,17 @@ function secureEmail(event) {
   
   <div class="skill-category-block" style="border-left: 3px solid #00ffff; padding-left: 15px;">
     <h4 style="margin: 0 0 5px 0; color: #00ffff;">[01] ALGORITHM DESIGN</h4>
-    <p style="font-size: 0.9rem; color: #8b949e; margin: 0;">Development of QF-LCA for real-time state prediction via hybrid classical-quantum architectures: <span style="color: cyan">[02] HEAT ENGINE SIMULATION </span> via <span style="color: cyan">QF-LC simulator (QF-LCS)</span> and <span style="color: cyan"> [03] CORE SYSTEM SIMULATION</span> via <span style="color: cyan">2xQuBABE™ system</span>.</p>
+    <p style="font-size: 0.9rem; color: #8b949e; margin: 0;">Development of QF-LCA for real-time state prediction via hybrid classical-quantum architectures: <span style="color: cyan">[02] THERMODYNAMIC SYSTEM & HEAT ENGINE SIMULATION </span> via <span style="color: cyan">QF-LC simulator (QF-LCS)</span> and <span style="color: cyan"> [03] CORE SYSTEM SIMULATION</span> via <span style="color: cyan">2xQuBABE™ system</span>.</p>
   </div>
 
   <div class="skill-category-block" style="border-left: 3px solid #00ffff; padding-left: 15px;">
-    <h4 style="margin: 0 0 5px 0; color: #00ffff;">[02] HEAT ENGINE SIMULATION</h4>
+    <h4 style="margin: 0 0 5px 0; color: #00ffff;">[02] THERMODYNAMIC SYSTEM & HEAT ENGINE SIMULATION</h4>
     <p style="font-size: 0.9rem; color: #8b949e; margin: 0;">Updating QF-LCS which is a high-fidelity Python-based engine that models thermodynamic quantum/hybrid systems and their evolution. Their parent simulator is the core  2xQuBABE™ system architecture which simulates Doubled Quantum Bell-Alice-Bob-Eve Systems. </p>
   </div>
 
   <div class="skill-category-block" style="border-left: 3px solid #00ffff; padding-left: 15px;">
     <h4 style="margin: 0 0 5px 0; color: #00ffff;">[03] CORE SYSTEM SIMULATION</h4>
-    <p style="font-size: 0.9rem; color: #8b949e; margin: 0;">Integrating the SF-QDF circuit-based 2xQuBABE™ system into current mainstream systems to sample system states, and address high-dimensional design-space optimization by surrogate modelling with  strong state prediction and computational performance.</p>
+    <p style="font-size: 0.9rem; color: #8b949e; margin: 0;">Integrating the SF-QDF circuit-based 2xQuBABE™ system into current mainstream systems to sample system states, and address high-dimensional design-space optimization (comparable to District Energy Network solving) by surrogate modelling with  strong state prediction and computational performance.</p>
   </div>
 
 
@@ -2154,13 +2207,22 @@ function secureEmail(event) {
       </div>
 
       <div class="timeline-node" style="padding-bottom: 40px;">
-        <span class="meta-tag"><span style="color: #ff7b72;">CHAPTER 04 // DOCTORAL DISSERTATION & SUSTAINABILITY IMPACT</span></span>
-        <h3 style="margin: 5px 0; color: cyan;">Quantum Field Lens Coding Architecture [Dissertation Archive]</h3>
-        <p style="margin: 0; font-size: 0.95em; line-height: 1.5;">
-          Successfully defended and published the complete architectural framework establishing Quantum Field Lens Coding (QF-LC). According to SDG AI classifier benchmarks evaluating United Nations goals, this structural model delivers a minimum baseline of <span class="accent-cyan">77% alignment towards providing affordable and clean energy (SDG 7)</span> across physical systems and networks. All peer-reviewed publications are compiled as foundational chapters, permanently archived at the University of Victoria: 
-          <a href="https://hdl.handle.net/1828/23705" target="_blank">hdl.handle.net/1828/23705</a>.
-        </p>
-      </div>
+  <span class="meta-tag"><span style="color: #ff7b72;">CHAPTER 04 // DOCTORAL DISSERTATION &amp; SUSTAINABILITY IMPACT</span></span>
+  <h3 style="margin: 5px 0; color: cyan;">Quantum Field Lens Coding Architecture [Dissertation Archive]</h3>
+  <p style="margin: 0; font-size: 0.95em; line-height: 1.5;">
+    Successfully defended and published the complete architectural framework establishing Quantum Field Lens Coding (QF-LC). According to SDG AI classifier benchmarks evaluating United Nations goals, this structural model delivers a minimum baseline of <span class="accent-cyan">77% alignment towards providing affordable and clean energy (SDG 7)</span> across physical systems and networks. All peer-reviewed publications are compiled as foundational chapters, permanently archived at the University of Victoria:
+    <a href="https://hdl.handle.net/1828/23705" target="_blank">hdl.handle.net/1828/23705</a>.
+  </p>
+
+  <details style="margin-top: 10px;">
+    <summary><span style="color: cyan; cursor: pointer;">Click to Expand: Official UVic Fall Convocation 2026 Citation...</span></summary>
+    <div>
+  <span><strong> Research Work Summary Citation Source: </strong> University of Victoria, <a href="https://www.youtube.com/watch?v=wkdgkiXsrgQ&t=2700s"> Fall Convocation 2026 [Nov. 9th], Official Webcast, Timestamped [00:45:00 – 00:46:12]</a> — 
+  “<em><a href="https://phibal12.github.io/QFLC-Dashboard/PBA_Portfolio.html">Dr. Alipour</a> studied how quantum computers can be used to model and simulate complex physical and thermal systems. He developed a new approach [<a href="https://phibal12.github.io/QFLC-Dashboard/labs/QDF-Lens.html" target="_blank">framing system interactions as data-focusing lenses</a>] that improves [<a href="https://phibal12.github.io/QFLC-Dashboard/systems/2xQuBABE/QuBABE_CNT-Lattice-QDF_Demo-v1.html" target="_blank">significantly</a>] the ability to predict how these systems behave. His work could help guide the design of <a href="https://phibal12.github.io/QFLC-Dashboard/labs/QFLCH.html" target="_blank">more energy-efficient quantum computers</a> and <a href="https://phibal12.github.io/QFLC-Dashboard/labs/QuSole_GAbstract_v1.html" target="_blank">reduce environmental impacts in large urban building networks</a>.</em>” </span>
+  </div> 
+  </details>
+</div>
+
 	  
 	  <div class="timeline-node" style="padding-bottom: 40px;">
         <span class="meta-tag"><span style="color: #ff7b72;">CHAPTER 05 // NEXT GENERATION QUANTUM COMPUTERS & SUSTAINABILITY IMPACT</span></span>
@@ -2224,61 +2286,92 @@ function secureEmail(event) {
 
 <div class="publication-container" style="margin-top: 30px;">
   <h3 class="accent-cyan" style="margin-bottom: 15px; color: #00ffff;">[Selected Publications &amp; Dissertations]</h3>
-  
-  <!-- Accordion Item 1 -->
+
+
+  <!-- Accordion Items Intro -->
   <div class="accordion-item interactive-card">
     <button class="accordion-trigger" aria-expanded="false">
       <span class="accordion-icon">&gt;</span>
-      <span class="publication-title">Quantum Field Lens Coding (QF-LC) (<span style="color: orange">Ph.D. Dissertation</span>) <br><i> An Interdisciplinary Engineering Method for Strong State Predictions </i></span>
+      <span class="publication-title">Quantum Field Lens Coding (QF-LC) (<span style="color: orange">Ph.D. Dissertation</span>) | An Introduction and Evaluation of a Lossless Fuzzy Binary AND/OR Compressor (<span style="color: orange">M.Sc. Thesis</span>)</span>
     </button>
     <div class="accordion-content">
       <div class="accordion-inner-text">
 	  <p style="margin-top: 10px;">
-          <span style="color: #a6e22e;">[URI Link]:</span> 
-         <a href="https://hdl.handle.net/1828/23705" target="_blank">hdl.handle.net/1828/23705</a>
+          <span style="color: #a6e22e;">[URI/URN Link]:</span> 
+         <a href="https://urn.kb.se/resolve?urn=urn%3Anbn%3Ase%3Abth-6141" target="_blank">urn:nbn:se:bth-6141</a>
         </p>
 		<b><span style="color: #ff7b72;">Files:</span></b><span>
-Alipour_Philip_PhD_2026.pdf (77.32 MB)
+FULLTEXT01.pdf (2.74 MB)
 Date
-2026 | 
-<b><span style="color: #ff7b72;">Authors:</span></b><span> Alipour, Philip B.
+2010 | 
+<b><span style="color: #ff7b72;">Authors:</span></b><span> Alipour, Philip B. (<span style="color: #ff7b72; font-weight: bold;">Senior Author</span> in Computer Science and Software Engineering), Ali, M. (Software Engineering) 
 	  
-        <p><strong><span style="color: #ff7b72;">Abstract:</span></strong> This research presents the synthesis of the Quantum Field Lens Coding Algorithm (QF-LCA), the foundational work and thermodynamics of the 2xQuBABE™ system...</p>
-        
+        <p><strong><span style="color: #ff7b72;">Abstract:</span></strong> This research is an Independent Thesis at Advanced level (degrees of M.Sc. in Computer Science, and M.Sc. in Software Engineering), presenting its FBAR/FQAR algorithm as a steppingstone to quantum information models solving complex negative entropies, giving double-efficient LDCs > 87.5% space savings ...</p>
 
-
-<p>This dissertation introduces Quantum Field Lens Coding (QF-LC) and its thermodynamic metrics, expanding scalar theory across multidisciplinary fields. Prior research in thermodynamics and statistical mechanics has not explored these QF-LC concepts and project.</p>
-
-<p>The QF-LC project comprises of 1- the quantum double-field (QDF) model, 2- QDF model’s code as the QF-LC algorithm (QF-LCA), 3- application software as the QF-LC simulator (QF-LCS), simulating a QDF system with its, 4- QF-LCA/QDF dataset. </p>
-
-<p>QF-LCA is a QF lens distance-based algorithm implemented on N-qubit machines to simulate and predict thermodynamic system events. This algorithm makes strong predictions on system state transitions and phase transitions (STs and PTs), which are based on the QDF model and its QF-LC data. In a QDF-based system, QDF transformations are simulated by a DF computation model to simulate systems as QF-LCS, and generate a QDF dataset.</p>
-
-<p>QDF datasets are generated by a QDF circuit where QF-LCS simulates. The QF-LCS analyzes the measurement outcome probability P data from these datasets to predict STs and PTs. This includes classifying system states, their ST probabilities, and entanglement entropy (EE) values which determine entanglement. This EE measure quantifies the degree of entanglement between qubit pairs and other sampled particles from the system.</p>
-
-<p>QDF datasets are compared between the excited and ground states (ES and GS), as a P indicator generated for measurement samples. These samples denote </p>
-
-<p><ul><li> 1) A particle pair energy state |ij⟩ superposing between QDF points (sublevels of a GS), </li>
-<li> 2) a single field (SF) or particle state i, which is an ES relative to a GS, prior to its transform into a QDF, and spin order change (magnetization), </li>
-<li> 3) the expected transformation of fields (ES ←→ GS) and their expected P|ij⟩ value. </li></ul></p>
-
-<p>QF-LCA encodes system states as data points represented by qubit pairs, which are counted and recorded in a QDF dataset. The QDF circuit uses at minimum a qubit pair to generate this dataset. This circuit samples particles and counts entangled qubits. One qubit is for a sampled particle from the thermodynamic system that entangles with a trapped particle within each pair. The circuit has a 3rd particle which complements the entangled state of the pair, decoding their hidden Bell state information through qubit exchange. This quantifiably maximizes the correlation (entanglement) between all three particles. This process establishes a three-way entanglement, creating a unique quantum information exchange network among these particles. The 3rd particle in a three-way entanglement can exhibit orthogonal and non-orthogonal relationships, allowing for qubit pairs complementarity. Their pairwise state is detected by a photonic probe that is used to encode-decode qubits.</p>
-
-<p>The decoding process of data corresponding to system STs and PTs is observed as the macrostate change within the system. The QDF circuit functions as an encoding-decoding mechanism, which is a heat engine to process the hidden information of the particle-pair state via the 3rd particle. The encoding process occurs at near absolute zero temperatures (≈ 0 K) on microscopic scales as a GS matter, while decoding occurs on macroscopic scales at low and high temperatures (≳ 0 K), given the system target state (TS). This TS is the desired Hamiltonian set by the QF-LCA user to achieve the expected system outcome.</p>
-
-<p>A strong system state prediction is achieved by computing the QF lens distance-based variables associated to ST probabilities from a QDF dataset. Thermal events are predicted by implementing a QDF lens function in the heat engine. The function (de-)focuses the distribution of energy states via QF lenses which encode the system state and produce the dataset. The energy path of an unfocused distribution of states is determined via EE values from the dataset. Particles not reaching a desired energy state (or TS) by observing a GS/ES probability outcome and entanglement (EE classification) at the decoding step can be rerouted by the engine for a TS outcome. This is achieved by focusing the energy state distribution through the lenses and qubit pair entanglement. At this step, the GS/ES energy profile is generated and accessed to classify states by a QF-LC classifier (QF-LCC) and predict the next system state. An ST probability space doubles in prediction at this step, e.g., P|ij⟩ ≥ 1/3 into P|ij⟩ ≥ 2/3 via (1)-(3), as SF − κ → QDF, where κ is a field scalar. Scalar κ, scales a particle QF during interactions or diffusion of a GS matter in this system.</p>
-
-<p>QDF datasets can be used to train a QF-LCA. This is done by running a quantum AI (QAI) algorithm on qubit machines which combines a QDF dataset with external datasets. The data points (qubits) in the QDF dataset are inverse distance-based that quantify EE, and are labelled for specific states by a QF-LCC. After learning this profile, the QF-LCC decodes and predicts the next system state suggesting an efficient energy path to choose by the user.</p>
-
-<p>A QDF game Alice & Bob Quantum Doubles is developed to validate the dataset as the P|ij⟩ map for a strong prediction, where the P|ij⟩ and user probabilities correlate in their value difference, ∆P. Dataset validation results are mapped to a decision simulator as a QAI map, which maximizes system efficiency on a TS via the EE of energy states.</p>
-
-<p>QF-LCA applications are mostly in data science and particle physics, where particle states from an evidence sample are classified based on their QDF probabilities. Examples are reconstructing damaged DNA strands of cells to predict a virus (TS) or cancer cell, its spread and growth against healthy cells, identify forged documents from genuine based on their P|ij⟩. The top sustainable development goal (SDG) for the QF-LCA, as assessed by SDG AI classifiers, is access to affordable and clean energy in society.</p>
-
+We report a new lossless data compression algorithm (LDC) for implementing predictably-fixed compression values. The fuzzy binary and-or algorithm 
 
 <p><b><span style="color: #ff7b72;">Keywords:</span></b>
-Quantum field, scalar field, artificial intelligence, qubit, machine learning, lens coding, quantum double-field, classical bit, quantum circuit, entanglement entropy, hybrid machine, sustainable development goal, quantum algorithm, QDF dataset, entangled pair, state transition, target state.</p></span>
+Fuzzy Binary AND/OR, data compression/decompression, pairwise bits, double efficiency.</p></span>
       </div>
     </div>
   </div>
+
+<div class="sdg-server-note" style="font-size: 0.85rem; color: #8b949e; background: rgba(255, 165, 0, 0.08); border-left: 3px solid #ffa500; padding: 8px 12px; margin: 8px 0 20px 0; border-radius: 4px;">
+  <span style="color: #ffa500; font-weight: bold;">[Note]:</span> Live UN SDG classification wheels are temporarily unavailable (external Aurora-SDG server offline). Static SDG alignment benchmarks (e.g., SDG 7: 77%, SDG 11: 75%) remain verified in the abstract and CV.
+</div>
+
+  
+  <!-- Accordion Item 1 -->
+<div class="accordion-item interactive-card">
+  <button class="accordion-trigger" aria-expanded="false">
+    <span class="accordion-icon">&gt;</span>
+    <span class="publication-title">Quantum Field Lens Coding (QF-LC) (<span style="color: orange">Ph.D. Dissertation</span>)<br><i>An Interdisciplinary Engineering Method for Strong State Predictions</i></span>
+  </button>
+  <div class="accordion-content">
+    <div class="accordion-inner-text">
+      <p style="margin-top: 10px;">
+        <span style="color: #a6e22e;">[URI Link]:</span>
+        <a href="https://hdl.handle.net/1828/23705" target="_blank">hdl.handle.net/1828/23705</a>
+      </p>
+      <p>
+        <b><span style="color: #ff7b72;">Files:</span></b> <span>Alipour_Philip_PhD_2026.pdf (77.32 MB)</span> |
+        <b><span style="color: #ff7b72;">Date:</span></b> <span>2026</span> |
+        <b><span style="color: #ff7b72;">Authors:</span></b> <span>Alipour, Philip B.</span>
+      </p>
+      <p><strong><span style="color: #ff7b72;">Abstract:</span></strong> This research presents the synthesis of the Quantum Field Lens Coding Algorithm (QF-LCA), the foundational work and thermodynamics of the 2xQuBABE™ system...</p>
+
+      <p>This dissertation introduces Quantum Field Lens Coding (QF-LC) and its thermodynamic metrics, expanding scalar theory across multidisciplinary fields. Prior research in thermodynamics and statistical mechanics has not explored these QF-LC concepts and project.</p>
+
+      <p>The QF-LC project comprises of 1- the quantum double-field (QDF) model, 2- QDF model's code as the QF-LC algorithm (QF-LCA), 3- application software as the QF-LC simulator (QF-LCS), simulating a QDF system with its, 4- QF-LCA/QDF dataset.</p>
+
+      <p>QF-LCA is a QF lens distance-based algorithm implemented on N-qubit machines to simulate and predict thermodynamic system events. This algorithm makes strong predictions on system state transitions and phase transitions (STs and PTs), which are based on the QDF model and its QF-LC data. In a QDF-based system, QDF transformations are simulated by a DF computation model to simulate systems as QF-LCS, and generate a QDF dataset.</p>
+
+      <p>QDF datasets are generated by a QDF circuit where QF-LCS simulates. The QF-LCS analyzes the measurement outcome probability P data from these datasets to predict STs and PTs. This includes classifying system states, their ST probabilities, and entanglement entropy (EE) values which determine entanglement. This EE measure quantifies the degree of entanglement between qubit pairs and other sampled particles from the system.</p>
+
+      <p>QDF datasets are compared between the excited and ground states (ES and GS), as a P indicator generated for measurement samples. These samples denote:</p>
+      <ul>
+        <li>1) A particle pair energy state $|ij\rangle$ superposing between QDF points (sublevels of a GS),</li>
+        <li>2) a single field (SF) or particle state $i$, which is an ES relative to a GS, prior to its transform into a QDF, and spin order change (magnetization),</li>
+        <li>3) the expected transformation of fields ($ES \leftrightarrow GS$) and their expected $P|ij\rangle$ value.</li>
+      </ul>
+
+      <p>QF-LCA encodes system states as data points represented by qubit pairs, which are counted and recorded in a QDF dataset. The QDF circuit uses at minimum a qubit pair to generate this dataset. This circuit samples particles and counts entangled qubits. One qubit is for a sampled particle from the thermodynamic system that entangles with a trapped particle within each pair. The circuit has a 3rd particle which complements the entangled state of the pair, decoding their hidden Bell state information through qubit exchange. This quantifiably maximizes the correlation (entanglement) between all three particles. This process establishes a three-way entanglement, creating a unique quantum information exchange network among these particles. The 3rd particle in a three-way entanglement can exhibit orthogonal and non-orthogonal relationships, allowing for qubit pairs complementarity. Their pairwise state is detected by a photonic probe that is used to encode-decode qubits.</p>
+
+      <p>The decoding process of data corresponding to system STs and PTs is observed as the macrostate change within the system. The QDF circuit functions as an encoding-decoding mechanism, which is a heat engine to process the hidden information of the particle-pair state via the 3rd particle. The encoding process occurs at near absolute zero temperatures ($\approx 0\text{ K}$) on microscopic scales as a GS matter, while decoding occurs on macroscopic scales at low and high temperatures ($\ge 0\text{ K}$), given the system target state (TS). This TS is the desired Hamiltonian set by the QF-LCA user to achieve the expected system outcome.</p>
+
+      <p>A strong system state prediction is achieved by computing the QF lens distance-based variables associated to ST probabilities from a QDF dataset. Thermal events are predicted by implementing a QDF lens function in the heat engine. The function (de-)focuses the distribution of energy states via QF lenses which encode the system state and produce the dataset. The energy path of an unfocused distribution of states is determined via EE values from the dataset. Particles not reaching a desired energy state (or TS) by observing a GS/ES probability outcome and entanglement (EE classification) at the decoding step can be rerouted by the engine for a TS outcome. This is achieved by focusing the energy state distribution through the lenses and qubit pair entanglement. At this step, the GS/ES energy profile is generated and accessed to classify states by a QF-LC classifier (QF-LCC) and predict the next system state. An ST probability space doubles in prediction at this step, e.g., $P|ij\rangle \ge 1/3$ into $P|ij\rangle \ge 2/3$ via (1)-(3), as $\text{SF} - \kappa \rightarrow \text{QDF}$, where $\kappa$ is a field scalar. Scalar $\kappa$, scales a particle QF during interactions or diffusion of a GS matter in this system.</p>
+
+      <p>QDF datasets can be used to train a QF-LCA. This is done by running a quantum AI (QAI) algorithm on qubit machines which combines a QDF dataset with external datasets. The data points (qubits) in the QDF dataset are inverse distance-based that quantify EE, and are labelled for specific states by a QF-LCC. After learning this profile, the QF-LCC decodes and predicts the next system state suggesting an efficient energy path to choose by the user.</p>
+
+      <p>A QDF game Alice &amp; Bob Quantum Doubles is developed to validate the dataset as the $P|ij\rangle$ map for a strong prediction, where the $P|ij\rangle$ and user probabilities correlate in their value difference, $\Delta P$. Dataset validation results are mapped to a decision simulator as a QAI map, which maximizes system efficiency on a TS via the EE of energy states.</p>
+
+      <p>QF-LCA applications are mostly in data science and particle physics, where particle states from an evidence sample are classified based on their QDF probabilities. Examples are reconstructing damaged DNA strands of cells to predict a virus (TS) or cancer cell, its spread and growth against healthy cells, identify forged documents from genuine based on their $P|ij\rangle$. The top sustainable development goal (SDG) for the QF-LCA, as assessed by SDG AI classifiers, is access to affordable and clean energy in society.</p>
+
+      <p><b><span style="color: #ff7b72;">Keywords:</span></b> Quantum field, scalar field, artificial intelligence, qubit, machine learning, lens coding, quantum double-field, classical bit, quantum circuit, entanglement entropy, hybrid machine, sustainable development goal, quantum algorithm, QDF dataset, entangled pair, state transition, target state.</p>
+    </div>
+  </div>
+</div>
+
 
 
 <div class="sdg-wheel" data-wheel-height="200" data-model="aurora-sdg-multi" data-image-path="https://aurora-sdg.labs.vu.nl/resources/assets/" data-custom-uri="https://hdl.handle.net/1828/23705" data-text="Quantum field lens coding.
@@ -2456,7 +2549,7 @@ Sustainable Development Goals (SDGs), Quantum double-field (QDF), State transiti
 </div>
 
 
-<!-- Keep the next script lines after any SDG wheel set (MULTI-WHEEL) presentation --!>
+<!-- Keep the next script lines after any SDG wheel set (MULTI-WHEEL) presentation -->
 <!-- 1. SINGLE LOCAL FALLBACK IMAGE INTERCEPTOR -->
 <!-- 1. LOCAL FILE ERROR SUPPRESSOR (RUNS BEFORE WIDGET) -->
 <!-- ========================================== -->
@@ -2476,9 +2569,9 @@ Sustainable Development Goals (SDGs), Quantum double-field (QDF), State transiti
       set: function(val) {
         if (typeof val === 'string') {
           // Rewrite missing image paths to the fallback image
-          val = val.replace(/src=["'][^"']*(sdg_icon_[\w-]+\.png|aurora_logo\.png)["']/gi, `src="${fallbackImage}"`);
+         val = val.replace(/src=["'][^"']*(sdg_icon_[\w-]+\.png|aurora_logo\.png)["']/gi, 'src="' + fallbackImage + '"');
           // Rewrite missing CSS paths to the blank data stream
-          val = val.replace(/href=["'][^"']*(widget\.css)["']/gi, `href="${blankCss}"`);
+          val = val.replace(/href=["'][^"']*(widget\.css)["']/gi, 'href="' + blankCss + '"');
         }
         return origInnerHTML.set.call(this, val);
       },
@@ -2603,7 +2696,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 </script>
-<!-- EOScripts --!>
+<!-- EOScripts -->
 
 
   <!-- Accordion Item 4 (Duplicate this structure for more papers) -->
@@ -2737,7 +2830,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const dashboardUrl = "https://phibal12.github.io/QFLC-Dashboard/";
   const qflchUrl = "https://phibal12.github.io/QFLC-Dashboard/labs/QFLCH";
   const qflcsUrl = "https://codeocean.com/capsule/6853712/tree/v2?run=run";
-  
+  const qdflensUrl = "https://phibal12.github.io/QFLC-Dashboard/labs/QDF-Lens";
+  const qubabeUrl = "https://phibal12.github.io/QFLC-Dashboard/systems/2xQuBABE/QuBABE_CNT-Lattice-QDF_Demo-v1";
+  const qusoleUrl = "https://phibal12.github.io/QFLC-Dashboard/labs/QuSole_GAbstract_v1";
+
   let isAutoTyping = false; 
   
   
@@ -2814,6 +2910,14 @@ document.addEventListener("DOMContentLoaded", () => {
         window.open(qflchUrl, '_blank'); 
 		// NEW SUCCESS NOTIFICATION LINE: Fires right after the new tab drops open
         appendHistoryLine("Session branched to virtual pipeline successfully. Monitoring active QFLCH/hypercube sim port context...", "#79c0ff");
+		}, 1000);
+    }else if (lowerCommand === "execute --qubabe --map-scalar-fields" || lowerCommand ==="execute --2xqubabe.sys" || lowerCommand ==="execute --qubabe.sys") {
+      // Print the success line directly without running the typing animation again
+      appendHistoryLine("Run 2xQuBABE system for scalar field mapping environment... Done.", "pink");
+	  setTimeout(() => { 
+        window.open(qubabeUrl, '_blank'); 
+		// NEW SUCCESS NOTIFICATION LINE: Fires right after the new tab drops open
+        appendHistoryLine("Session branched to virtual pipeline successfully. Monitoring active 2xQuBABE™ system sim port context...", "#79c0ff");
 		}, 1000);
     }
 	else if (lowerCommand === "exit") {
@@ -2895,7 +2999,7 @@ document.addEventListener("DOMContentLoaded", () => {
           // Print your requested successful execution logs safely
           appendHistoryLine("Mapping scalar fields to QFLC environment... Done. \n" + "\r \n Exactly execute command with init a QFLC environment name!", "orange");
 		  // Print your requested successful execution logs safely
-          appendHistoryLine("Examples [qflc-algorithm name]:  qflch, qflcs, qdf-algorithm, qdf-game, qdf-lens, qusole-algorithm, ...", "yellow");
+          appendHistoryLine("Examples [qflc-algorithm name]:  qflch, qflcs, qdf-algorithm, qdf-game, qdf-lens, qusole-algorithm, qubabe, qubabe.sys, 2xqubabe.sys, ...", "yellow");
           
           isAutoTyping = false;
           hiddenInput.focus(); // Re-open standard keyboard capture
@@ -2964,13 +3068,15 @@ document.addEventListener("DOMContentLoaded", () => {
         this.setAttribute("aria-expanded", !isExpanded);
 
         if (contentBlock) {
-          if (!isExpanded) {
-            // Unlocks dynamic vertical space matching text abstract constraints
-            contentBlock.style.maxHeight = contentBlock.scrollHeight + "px";
-          } else {
-            contentBlock.style.maxHeight = "0px";
-          }
-        }
+  if (!isExpanded) {
+    contentBlock.style.maxHeight = "5000px";
+    contentBlock.style.overflow = "visible";
+  } else {
+    contentBlock.style.maxHeight = "0px";
+    contentBlock.style.overflow = "hidden";
+  }
+}
+
       });
     });
   }
@@ -3145,9 +3251,38 @@ window.addEventListener('DOMContentLoaded', () => {
 });
 </script>
 
-<!--
+
+<script>
+/* This lightweight observer watches every .sdg-wheel. As long as the server is down, the note stays visible. The moment aurora-sdg.labs.vu.nl comes back online and injects the SVG/widget inside .sdg-wheel, the script automatically hides the note */
+document.addEventListener("DOMContentLoaded", () => {
+  function checkGlobalSdgStatus() {
+    const wheels = document.querySelectorAll(".sdg-wheel");
+    const globalNotes = document.querySelectorAll(".sdg-server-note");
+    if (globalNotes.length === 0) return;
+
+    // Check if ANY wheel on the page has loaded its SVG/canvas/widget
+    const anyWheelLoaded = Array.from(wheels).some(
+      wheel => wheel.querySelector("svg, canvas, .aurora-sdg-widget, div") !== null
+    );
+
+    globalNotes.forEach(note => {
+      note.style.display = anyWheelLoaded ? "none" : "block";
+    });
+  }
+
+  checkGlobalSdgStatus();
+  [1000, 2500, 5000].forEach(ms => setTimeout(checkGlobalSdgStatus, ms));
+
+  const observer = new MutationObserver(checkGlobalSdgStatus);
+  document.querySelectorAll(".sdg-wheel").forEach(wheel => {
+    observer.observe(wheel, { childList: true, subtree: true });
+  });
+});
+</script>
+
+
+
+
+
 </body>
-</html> -->
-
-
-
+</html>

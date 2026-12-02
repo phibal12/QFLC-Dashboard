@@ -194,7 +194,7 @@ This collection serves as a unified portfolio, translating the theoretical frame
 ### Official Research Citation
 > “Dr. Alipour studied how quantum computers can be used to model and simulate complex physical and thermal systems. He developed a new approach [framing system interactions as data-focusing lenses] that improves [significantly] the ability to predict how these systems behave. His work could help guide the design of more energy-efficient quantum computers and reduce environmental impacts in large urban building networks.”
 >
-> **Citation Source:** University of Victoria (UVic) Fall Convocation 2026, Official Webcast (Nov. 9, 2026), Timestamped `[00:45:00 – 00:46:12]` — [Watch on YouTube](https://youtube.com)
+> **Citation Source:** University of Victoria (UVic) Fall Convocation 2026, Official Webcast (Nov. 9, 2026), Timestamped `[00:45:00 – 00:46:12]` — [Watch on YouTube](https://www.youtube.com/watch?v=wkdgkiXsrgQ&t=2700s)
 </details>
 ---
 
