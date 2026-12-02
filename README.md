@@ -210,10 +210,11 @@ The core innovation of the **Quantum Field Lens Coding (QF-LC)** framework lies 
 This result is documented in Dr. Alipour's QF-LC dissertation and validated via the **QF-LCS** (Simulator) and QDF datasets, providing a 100% correlation between the theoretical QDF model and observed measurement outcomes on $N$-qubit systems.
 
 <details>
+<summary><strong>Click to expand: QF-LCA Interactive Gateway Guide</strong></summary>
 
-<summary><strong>Click to expand: QF-LCA Interactive Gateway Widget Guide</strong></summary>
 
 ### Overview of the QF-LCA Gateway Zones
+
 The **QF-LCA Gateway** module visually maps how a baseline **Single Field (SF)** state transforms across a quantum-classical boundary into a high-probability **Quantum Double-Field (QDF)** target state (TS). Hovering over any region highlights the active physical boundary and reveals direct links to its underlying computational tools:
 
 * **Header Banner (`QF-LCA: Quantum Field Lens Coding Algorithm`):** Hover for a left-to-right beam scan, or click to view the overarching algorithmic architecture and documentation.
@@ -226,8 +227,9 @@ The **QF-LCA Gateway** module visually maps how a baseline **Single Field (SF)**
   * **`P_QDF` Equation Box (Bottom Center):** Links to the formal probability-doubling derivation and analytical benchmarks.
   * **3-Qubit Qiskit Quantum Circuit (Bottom Right):** Launches the executable quantum circuit implementation for three-way particle entanglement and readout.
   * **Tripertite ABE (Bottom Left):** Launches the executable quantum tripertite entanglement model of the decoder Eve as the vital 3rd party, the encoder Alice who hides the prize/target state via superposition between probable boxes/traps of $\leq$ 1/3. Bob the guest/target receiver trying to predict where the prize is of these boxes? All game participants are to win or lose by revealing their hidden Bell state information via entanglement for/against one another.
->
+
 > **Runtime Note:** Interactive modules powered by browser-native Python/PyScript kernels may require **5–15 seconds** on initial load to compile numerical matrices before simulation controls become active.
+
 </details>
 
 ---
