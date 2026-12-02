@@ -162,7 +162,7 @@ body.standalone-page #main_content td {
     blockquote > ul > li,
     blockquote > ol > li,
     blockquote > span {
-      color: #e5e7eb !important; /* Muted off-white text color */
+      color: #1e2c47 !important; /* Muted off-white text color */
     }
 
     /* Keeps bold section titles pure white */
@@ -579,7 +579,14 @@ details code {
   color: #ffa500 !important; /* Uses a standard high-visibility orange hex code */
   font-style: italic !important;
 }
-  
+
+
+summary {
+  cursor: pointer;
+  user-select: none; /* Prevents accidental text selection when double-clicking to open/close */
+}
+
+
 </style>
 </head>
 

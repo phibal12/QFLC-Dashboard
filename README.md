@@ -210,7 +210,7 @@ The core innovation of the **Quantum Field Lens Coding (QF-LC)** framework lies 
 This result is documented in Dr. Alipour's QF-LC dissertation and validated via the **QF-LCS** (Simulator) and QDF datasets, providing a 100% correlation between the theoretical QDF model and observed measurement outcomes on $N$-qubit systems.
 
 <details markdown="block">
-<summary><strong>Click to expand: QF-LCA Interactive Gateway Guide</strong></summary>
+<summary style="cursor: pointer;"><strong>Click to expand: QF-LCA Interactive Gateway Guide</strong></summary>
 
 
 ### Overview of the QF-LCA Gateway Zones
