@@ -581,9 +581,19 @@ details code {
 }
 
 
+summary {
+  cursor: pointer;
+  user-select: none; /* Prevents accidental text selection when double-clicking to open/close */
+}
 
-
-
+@media (prefers-color-scheme: dark) {
+  #main_content blockquote > p,
+  #main_content blockquote > ul > li,
+  #main_content blockquote > ol > li,
+  #main_content blockquote > span {
+    color: #e6edf3 !important;
+  }
+}
 </style>
 </head>
 
