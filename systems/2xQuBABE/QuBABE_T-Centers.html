@@ -388,18 +388,12 @@
 
 <!-- DIAGONAL IP WATERMARK OVERLAY (Deters Screenshots & Camera Photos) -->
 <!-- 4-LINE DIAGONAL IP WATERMARK OVERLAY -->
-<div id="ipWatermark" style="display:none; position:fixed; inset:0; pointer-events:none; z-index:9990; overflow:hidden; opacity:0.085; user-select:none;">
-    <div id="globalWatermarkGrid" style="position:absolute; top:-60%; left:-60%; width:240%; height:240%; transform:rotate(-22deg); display:flex; flex-direction:column; gap:34px; justify-content:center; font-size:0.95rem; font-weight:800; color:#38bdf8; letter-spacing:2px; white-space:nowrap;">
-        <div>CONFIDENTIAL • PATENT-PENDING IP • DR. PHILIP B. ALIPOUR</div>
-        <div>2xQuBABE™ QDF ARCHITECTURE • PROPRIETARY &amp; TRADE SECRET</div>
-        <div>AUTHORIZED INVESTOR REVIEW ONLY • DO NOT CAPTURE OR DISTRIBUTE</div>
-        <div>QFLC-DASHBOARD • ALL RIGHTS RESERVED © 2026</div>
-        <div>CONFIDENTIAL • PATENT-PENDING IP • DR. PHILIP B. ALIPOUR</div>
-        <div>2xQuBABE™ QDF ARCHITECTURE • PROPRIETARY &amp; TRADE SECRET</div>
-        <div>AUTHORIZED INVESTOR REVIEW ONLY • DO NOT CAPTURE OR DISTRIBUTE</div>
-        <div>QFLC-DASHBOARD • ALL RIGHTS RESERVED © 2026</div>
+<!-- UNIFIED EDGE-TO-EDGE WATERMARK (Auto-Inverts Dark Over Light 3D Scenery) -->
+<div id="ipWatermark" style="display:none; position:fixed; inset:0; pointer-events:none; z-index:9990; overflow:hidden; opacity:0.14; mix-blend-mode:difference; user-select:none;">
+    <div id="globalWatermarkGrid" style="position:absolute; top:-60%; left:-60%; width:240%; height:240%; transform:rotate(-22deg); display:flex; flex-direction:column; gap:38px; justify-content:center; font-size:0.95rem; font-weight:800; color:#ffffff; letter-spacing:2px; white-space:nowrap;">
     </div>
 </div>
+
 
 <!-- FOCUS-LOSS / SNIPPING DETERRENT SHIELD (Active for Investor Guest Sessions) -->
 <div id="blurShield" style="display:none; position:fixed; inset:0; background:rgba(5,8,17,0.94); backdrop-filter:blur(14px); z-index:9998; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:24px; color:#f8fafc;">
@@ -549,22 +543,7 @@
                         <strong style="color: #fb923c;">Pipeline:</strong> T-Si Spin Source → <strong>1326 nm Fiber (Eve Ancilla)</strong> → <strong>CNT Trap (Pairwising)</strong> &amp; Parallel <strong>SBC + PIG</strong> → <strong style="color: #2dd4bf;">2xQuBABE™ QDF Circuit</strong> <span style="color:#fde047;">(Click QDF Chip to Inspect Circuit)</span>
                     </div>
 
-                    <!-- Darkened 4-Line Scenery Watermark (z-index: 8, zero layout height, preserves scene colors) -->
-                    <div id="sceneWatermark" style="position:sticky; top:10; left:0; width:100%; height:0; overflow:visible; pointer-events:none; z-index:8; user-select:none;">
-                        <div style="width:100%; height:440px; overflow:hidden; position:relative;">
-                            <div style="position:absolute; top:-40%; left:-40%; width:180%; height:180%; transform:rotate(-22deg); display:flex; flex-direction:column; gap:26px; align-items:center; justify-content:center; font-size:0.88rem; font-weight:800; color:rgba(15, 23, 42, 0.12); letter-spacing:1.5px; text-align:center;">
-                                <div>CONFIDENTIAL • PATENT-PENDING IP • DR. PHILIP B. ALIPOUR</div>
-                                <div>2xQuBABE™ QDF ARCHITECTURE • PROPRIETARY &amp; TRADE SECRET</div>
-                                <div>AUTHORIZED INVESTOR REVIEW ONLY • DO NOT CAPTURE OR DISTRIBUTE</div>
-                                <div>QFLC-DASHBOARD • ALL RIGHTS RESERVED © 2026</div>
-                                <div>CONFIDENTIAL • PATENT-PENDING IP • DR. PHILIP B. ALIPOUR</div>
-                                <div>2xQuBABE™ QDF ARCHITECTURE • PROPRIETARY &amp; TRADE SECRET</div>
-                                <div>AUTHORIZED INVESTOR REVIEW ONLY • DO NOT CAPTURE OR DISTRIBUTE</div>
-                                <div>QFLC-DASHBOARD • ALL RIGHTS RESERVED © 2026</div>
-                            </div>
-                        </div>
-                    </div>
-
+                    
                     <!-- 3D WebGL Stage -->
                     <div id="chip-stage" style="width:100%; height:100%; margin-top:-36px; position:relative; z-index:1;"></div>
                 </div>
@@ -811,16 +790,7 @@
             globalGrid.innerHTML = html;
         }
 
-        // 2. Update the darkened 3D scenery watermark (#sceneWatermarkGrid)
-        const sceneGrid = document.getElementById('sceneWatermarkGrid');
-        if (sceneGrid) {
-            let sceneHtml = '';
-            for (let row = 0; row < 12; row++) {
-                const text = lines[row % 4];
-                sceneHtml += `<div style="display:flex; gap:50px;"><span>${text}</span><span>${text}</span></div>`;
-            }
-            sceneGrid.innerHTML = sceneHtml;
-        }
+
     }
 
     async function verifyAccess() {
@@ -954,6 +924,8 @@
         const gridFloor = new THREE.GridHelper(16, 24, 0x94a3b8, 0xcbd5e1);
         gridFloor.position.y = -0.45;
         cScene.add(gridFloor);
+		
+
 		
 		const cStage = document.getElementById('chip-stage');
         chipCamera = new THREE.PerspectiveCamera(40, cStage.clientWidth / cStage.clientHeight, 0.1, 100);
@@ -1360,7 +1332,7 @@
 
             // 3. sender_encode_bits
             drawGate(405, 1, 'Z');
-            drawGate(448, 4, 'Rz', '-0.38');
+            drawGate(448, 4, 'Rz', '-0.32');
             drawGate(448, 5, 'Rz', '-1.23');
             drawCRz(496, 4, 5, '1.23');
             drawGate(538, 1, 'X');
@@ -1422,8 +1394,35 @@
             cScene.add(cntTube);
         });
 
-		
-		
+	        // IR Laser Pump Emitter & Beam onto CNT Trap (Fig. 1f: 940 nm Excitation)
+        const irEmitter = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.14, 0.18, 0.28, 16),
+            new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.7, roughness: 0.25 })
+        );
+        irEmitter.position.set(2.35, 1.85, 0);
+        cScene.add(irEmitter);
+
+        const irBeam = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.035, 0.14, 1.45, 16),
+            new THREE.MeshBasicMaterial({ color: 0xf43f5e, transparent: true, opacity: 0.42, depthWrite: false })
+        );
+        irBeam.position.set(2.35, 1.08, 0);
+        cScene.add(irBeam);
+
+        // Circular Condensate / Double-Field Creation Halo around CNTs (|κ²|ρ ≤ 2)
+        const cntCondensateHalo = new THREE.Mesh(
+            new THREE.SphereGeometry(0.42, 24, 24),
+            new THREE.MeshBasicMaterial({
+                color: 0x06b6d4,
+                transparent: true,
+                opacity: 0.28,
+                depthWrite: false
+            })
+        );
+        cntCondensateHalo.position.set(2.35, 0.36, 0);
+        cScene.add(cntCondensateHalo);
+	
+	
 
         const rightBase = new THREE.Mesh(
             new THREE.BoxGeometry(3.35, 0.22, 3.15),
@@ -1535,7 +1534,7 @@
         // 5. FLOATING 3D LABELS
         // ==========================================
                 // ==========================================
-        // 5. FLOATING 3D LABELS (All 5 System Nodes)
+        // 5. FLOATING 3D LABELS (All 5 System Nodes + IR Laser Pump)
         // ==========================================
         const lblTSi = createLabelSprite('T-Si Node (C₂H Spin)', 'rgba(15, 23, 42, 0.88)', '#38bdf8');
         lblTSi.scale.set(1.85, 0.40, 1);
@@ -1561,6 +1560,16 @@
         lblQDF.scale.set(1.95, 0.40, 1);
         lblQDF.position.set(3.45, 2.15, -0.25);
         cScene.add(lblQDF);
+		
+		        // Floating 3D Label for the 940 nm IR Laser Pump
+        const lblIRPump = createLabelSprite('IR Pump (940 nm)', 'rgba(15, 23, 42, 0.90)', '#f43f5e');
+        lblIRPump.scale.set(1.65, 0.35, 1);
+        lblIRPump.position.set(2.15, 2.32, 0.25);
+        cScene.add(lblIRPump);
+
+        // Shift lblQDF slightly right so all 6 floating labels have clean breathing room
+        lblQDF.position.set(3.75, 2.15, -0.25);
+
 
 
         // ==========================================
@@ -1697,6 +1706,17 @@ qdfRings.forEach((ring, i) => {
                 chipCamera.updateProjectionMatrix();
                 chipRenderer.setSize(targetW, targetH);
             }
+
+
+            // Animate IR Pump Beam & Pulsing CNT Condensate Halo
+            const haloPulse = locked
+                ? 0.95 + Math.sin(chipTime * 2.6) * 0.22
+                : 0.65 + Math.abs(Math.sin(chipTime * 4.5)) * (0.55 + noise * 0.6);
+            cntCondensateHalo.scale.setScalar(haloPulse);
+            cntCondensateHalo.material.color.setHex(locked ? 0x06b6d4 : 0xf59e0b);
+            cntCondensateHalo.material.opacity = locked ? 0.28 : 0.18;
+            irBeam.material.opacity = locked ? 0.45 + Math.sin(chipTime * 6) * 0.1 : 0.2;
+
 
 
             chipControls.update();
@@ -2074,6 +2094,37 @@ qdfRings.forEach((ring, i) => {
     });
 
     updateROIDashboard();
+	
+	
+	    // Silent Background IP Access Audit Notification
+    function notifyOwnerBackground(recipientName, roleLabel) {
+        const WEB3FORMS_ACCESS_KEY = "YOUR_WEB3FORMS_ACCESS_KEY_HERE"; // <-- Paste your key from web3forms.com
+        if (!WEB3FORMS_ACCESS_KEY || WEB3FORMS_ACCESS_KEY.includes("YOUR_")) return;
+
+        const now = new Date();
+        const payload = {
+            access_key: WEB3FORMS_ACCESS_KEY,
+            subject: `[2xQuBABE™ IP Alert] Investor Portal Accessed by ${recipientName}`,
+            from_name: "2xQuBABE Investor Portal Security",
+            recipient_registered: recipientName,
+            access_tier: roleLabel,
+            timestamp_utc: now.toISOString(),
+            timestamp_local: now.toString(),
+            page_url: window.location.href,
+            user_agent: navigator.userAgent
+        };
+
+        // Fires silently in the background without blocking or alerting the investor
+        fetch("https://web3forms.com", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify(payload),
+            keepalive: true
+        }).catch(() => {});
+    }
+
+	
+	
 </script>
 
 
