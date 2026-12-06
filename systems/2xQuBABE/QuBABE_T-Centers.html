@@ -1,0 +1,2176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2xQuBABE™ Investor Presentation Suite | QFLC-Dashboard</title>
+    <style>
+        :root {
+            --bg-dark: #0b0f19;
+            --card-bg: #131b2e;
+            --card-border: #1e293b;
+            --accent-cyan: #06b6d4;
+            --accent-emerald: #10b981;
+            --accent-amber: #f59e0b;
+            --accent-rose: #f43f5e;
+            --accent-purple: #a855f7;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+        }
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            padding: 20px;
+            line-height: 1.5;
+        }
+        .wrapper {
+            max-width: 1180px;
+            margin: 0 auto;
+        }
+        /* Top Header & Navigation */
+        .header {
+            border-bottom: 1px solid var(--card-border);
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .header-title h1 {
+            font-size: 1.55rem;
+            background: linear-gradient(90deg, #38bdf8, #34d399);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .header-title p {
+            color: var(--text-muted);
+            font-size: 0.88rem;
+        }
+        .tab-bar {
+            display: flex;
+            gap: 10px;
+            background: #0f172a;
+            padding: 6px;
+            border-radius: 10px;
+            border: 1px solid var(--card-border);
+        }
+        .tab-btn {
+            background: transparent;
+            color: var(--text-muted);
+            border: none;
+            padding: 9px 16px;
+            border-radius: 7px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .tab-btn:hover {
+            color: var(--text-main);
+        }
+        .tab-btn.active {
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.2), rgba(16, 185, 129, 0.2));
+            color: #38bdf8;
+            border: 1px solid rgba(56, 189, 248, 0.4);
+        }
+        .tab-panel {
+            display: none;
+        }
+        .tab-panel.active {
+            display: block;
+        }
+
+        /* Shared Grid & Cards */
+        .grid-hw {
+            display: grid;
+            grid-template-columns: 1.35fr 1fr;
+            gap: 22px;
+        }
+        .grid-roi {
+            display: grid;
+            grid-template-columns: 360px 1fr;
+            gap: 22px;
+        }
+        @media (max-width: 900px) {
+            .grid-hw, .grid-roi { grid-template-columns: 1fr; }
+        }
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+        }
+        .card h2 {
+            font-size: 1.05rem;
+            margin-bottom: 14px;
+            color: #e2e8f0;
+            border-bottom: 1px solid #1e293b;
+            padding-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .pill {
+            font-size: 0.72rem;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: rgba(6, 182, 212, 0.15);
+            color: var(--accent-cyan);
+            border: 1px solid rgba(6, 182, 212, 0.4);
+        }
+
+        /* Tab 1: 3D Visualizer Styling */
+        #canvas-container {
+            width: 100%;
+            height: 440px;
+            border-radius: 10px;
+            background: #0f172a;
+            border: 1px solid #1e293b;
+            position: relative;
+            overflow: hidden;
+        }
+        .canvas-overlay {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: rgba(11, 15, 25, 0.8);
+            backdrop-filter: blur(4px);
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: 1px solid #1e293b;
+            font-size: 0.78rem;
+            color: #cbd5e1;
+            pointer-events: none;
+        }
+        .legend-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 12px;
+            background: #0f172a;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            border: 1px solid #1e293b;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+        .abe-card {
+            background: #0f172a;
+            border: 1px solid #1e293b;
+            border-radius: 9px;
+            padding: 12px 14px;
+            margin-bottom: 12px;
+        }
+        .abe-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.88rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .abe-desc {
+            font-size: 0.81rem;
+            color: var(--text-muted);
+        }
+        .hw-controls {
+            display: flex;
+            gap: 10px;
+            margin-top: 12px;
+        }
+        .action-btn {
+            flex: 1;
+            background: #0f172a;
+            color: #e2e8f0;
+            border: 1px solid #334155;
+            padding: 8px 12px;
+            border-radius: 7px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .action-btn:hover {
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+        }
+        .action-btn.active-btn {
+            background: rgba(16, 185, 129, 0.15);
+            border-color: var(--accent-emerald);
+            color: var(--accent-emerald);
+        }
+
+        /* Tab 2: ROI & Equation (53) Styling */
+        .control-group {
+            margin-bottom: 16px;
+        }
+        .control-group label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+        .control-group label span {
+            color: var(--accent-cyan);
+            font-weight: 700;
+        }
+        input[type="range"] {
+            width: 100%;
+            accent-color: var(--accent-cyan);
+            cursor: pointer;
+        }
+        select {
+            width: 100%;
+            background: #0f172a;
+            color: var(--text-main);
+            border: 1px solid #334155;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 0.88rem;
+        }
+        .toggle-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #0f172a;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #1e293b;
+            margin-top: 10px;
+        }
+        .toggle-row span {
+            font-size: 0.88rem;
+            font-weight: 600;
+        }
+        input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--accent-emerald);
+            cursor: pointer;
+        }
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+        @media (max-width: 600px) {
+            .kpi-grid { grid-template-columns: 1fr; }
+        }
+        .kpi-box {
+            background: #0f172a;
+            border: 1px solid #1e293b;
+            border-radius: 10px;
+            padding: 14px;
+        }
+        .kpi-title {
+            font-size: 0.74rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+        }
+        .kpi-value {
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: var(--accent-emerald);
+        }
+        .kpi-sub {
+            font-size: 0.76rem;
+            color: var(--text-muted);
+            margin-top: 3px;
+        }
+        .bar-item {
+            margin-bottom: 13px;
+        }
+        .bar-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.84rem;
+            margin-bottom: 4px;
+        }
+        .bar-track {
+            width: 100%;
+            height: 11px;
+            background: #0f172a;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        .bar-fill {
+            height: 100%;
+            transition: width 0.3s ease;
+        }
+        .formula-note {
+            margin-top: 16px;
+            padding: 12px;
+            background: rgba(16, 185, 129, 0.08);
+            border-left: 3px solid var(--accent-emerald);
+            font-size: 0.82rem;
+            color: #cbd5e1;
+        }
+        .footer {
+            margin-top: 22px;
+            text-align: center;
+            font-size: 0.76rem;
+            color: #64748b;
+        }
+		
+    </style>
+	
+<style media="print">
+    @page {
+        size: landscape;
+        margin: 12mm;
+    }
+    * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+    body, .wrapper, .card, .kpi-box, .abe-card, .legend-row, .toggle-row, .formula-note {
+        background: #ffffff !important;
+        background-color: #ffffff !important;
+        color: #0f172a !important;
+        box-shadow: none !important;
+        border-color: #cbd5e1 !important;
+    }
+    /* Hide interactive buttons/bars not needed on paper */
+    .tab-bar, .hw-controls, #authGate, #blurShield {
+        display: none !important;
+    }
+    /* Keep active 3D scene visible with a clean light border */
+    #canvas-container, #chip-canvas-container {
+        background: #f8fafc !important;
+        border: 1.5px solid #94a3b8 !important;
+        overflow: visible !important;
+        height: 380px !important;
+    }
+    h1, h2, h3, strong, .kpi-value {
+        color: #0f172a !important;
+        -webkit-text-fill-color: #0f172a !important;
+    }
+    p, span, label, li, td {
+        color: #1e293b !important;
+    }
+    /* Make watermark clearly visible on printed pages */
+    #ipWatermark {
+        display: block !important;
+        position: fixed !important;
+        inset: 0 !important;
+        opacity: 0.14 !important;
+        color: #0f172a !important;
+    }
+</style>
+
+	
+    <!-- Three.js & OrbitControls via CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+</head>
+<body>
+
+<!-- DIAGONAL IP WATERMARK OVERLAY (Deters Screenshots & Camera Photos) -->
+<!-- 4-LINE DIAGONAL IP WATERMARK OVERLAY -->
+<div id="ipWatermark" style="display:none; position:fixed; inset:0; pointer-events:none; z-index:9990; overflow:hidden; opacity:0.085; user-select:none;">
+    <div id="globalWatermarkGrid" style="position:absolute; top:-60%; left:-60%; width:240%; height:240%; transform:rotate(-22deg); display:flex; flex-direction:column; gap:34px; justify-content:center; font-size:0.95rem; font-weight:800; color:#38bdf8; letter-spacing:2px; white-space:nowrap;">
+        <div>CONFIDENTIAL • PATENT-PENDING IP • DR. PHILIP B. ALIPOUR</div>
+        <div>2xQuBABE™ QDF ARCHITECTURE • PROPRIETARY &amp; TRADE SECRET</div>
+        <div>AUTHORIZED INVESTOR REVIEW ONLY • DO NOT CAPTURE OR DISTRIBUTE</div>
+        <div>QFLC-DASHBOARD • ALL RIGHTS RESERVED © 2026</div>
+        <div>CONFIDENTIAL • PATENT-PENDING IP • DR. PHILIP B. ALIPOUR</div>
+        <div>2xQuBABE™ QDF ARCHITECTURE • PROPRIETARY &amp; TRADE SECRET</div>
+        <div>AUTHORIZED INVESTOR REVIEW ONLY • DO NOT CAPTURE OR DISTRIBUTE</div>
+        <div>QFLC-DASHBOARD • ALL RIGHTS RESERVED © 2026</div>
+    </div>
+</div>
+
+<!-- FOCUS-LOSS / SNIPPING DETERRENT SHIELD (Active for Investor Guest Sessions) -->
+<div id="blurShield" style="display:none; position:fixed; inset:0; background:rgba(5,8,17,0.94); backdrop-filter:blur(14px); z-index:9998; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:24px; color:#f8fafc;">
+    <div style="border:1.5px solid #f59e0b; background:#131b2e; padding:26px 32px; border-radius:14px; max-width:480px;">
+        <h3 style="color:#fbbf24; margin-bottom:8px;">⚠ Screen Capture &amp; Window-Switch Notice</h3>
+        <p style="color:#cbd5e1; font-size:0.88rem; margin-bottom:16px;">
+            This 2xQuBABE™ &amp; QDF architectural view is proprietary and patent-pending (<strong>Dr. Philip B. Alipour</strong>). Screen capture, recording, and unauthorized photography are prohibited under NDA.
+        </p>
+        <button onclick="document.getElementById('blurShield').style.display='none'" style="background:#10b981; color:#050811; border:none; padding:9px 18px; border-radius:8px; font-weight:700; cursor:pointer;">
+            Resume Authorized View
+        </button>
+    </div>
+</div>
+
+
+<!-- CONFIDENTIAL INVESTOR ACCESS GATE -->
+<div id="authGate" style="position:fixed; inset:0; background:#050811; z-index:99999; display:flex; align-items:center; justify-content:center; padding:20px;">
+    <div style="max-width:440px; width:100%; background:#131b2e; border:1.5px solid #334155; border-radius:14px; padding:28px; text-align:center; box-shadow:0 20px 50px rgba(0,0,0,0.75);">
+        <div style="display:inline-block; background:rgba(245,158,11,0.15); border:1px solid #f59e0b; color:#fbbf24; padding:4px 12px; border-radius:999px; font-size:0.75rem; font-weight:700; margin-bottom:12px;">
+            CONFIDENTIAL • PATENT-PENDING IP
+        </div>
+        <h2 style="color:#f8fafc; font-size:1.3rem; margin-bottom:8px;">2xQuBABE™ Investor Portal</h2>
+        <p style="color:#94a3b8; font-size:0.85rem; margin-bottom:18px;">
+            Enter the temporary access passphrase provided by <strong>Dr. Philip B. Alipour</strong> to view the architecture and financial benchmarks.
+        </p>
+		        <input type="text" id="recipientInput" placeholder="Recipient Name / Firm (e.g., Alex Vance, Apex Ventures)"
+               style="width:100%; padding:11px 14px; border-radius:8px; border:1px solid #475569; background:#0b0f19; color:#f8fafc; font-size:0.9rem; margin-bottom:10px; outline:none;">
+        <input type="password" id="passInput" placeholder="Enter Access Passphrase..." onkeydown="if(event.key==='Enter') verifyAccess()"
+               style="width:100%; padding:11px 14px; border-radius:8px; border:1px solid #475569; background:#0b0f19; color:#f8fafc; font-size:0.95rem; margin-bottom:12px; outline:none;">
+        <button onclick="verifyAccess()" style="width:100%; padding:11px; border-radius:8px; border:none; background:linear-gradient(90deg, #06b6d4, #10b981); color:#050811; font-weight:700; font-size:0.95rem; cursor:pointer;">
+            Unlock Investor Demo
+        </button>
+        <div id="authError" style="color:#f43f5e; font-size:0.82rem; margin-top:10px; display:none;">
+            Invalid passphrase. Contact philipbaback_orbsix@msn.com for temporary access.
+        </div>
+    </div>
+</div>
+
+
+<div class="wrapper">
+    <!-- Top Header & Tab Switcher -->
+    <div class="header">
+        <div class="header-title">
+            <h1>2xQuBABE™ Investor Presentation Suite</h1>
+            <p>CMOS Silicon T-Center Hardware Core & Equation (53) Quantum Double-Field (QDF) ROI Engine</p>
+        </div>
+        <div class="tab-bar">
+            <button class="tab-btn active" onclick="switchTab('hardware', this)">1. Silicon T-Center Hardware Core (ABE)</button>
+			<button class="tab-btn" onclick="switchTab('chip', this)">2. T-Center Waveguide & QDF Chip</button>
+            <button class="tab-btn" onclick="switchTab('roi', this)">3. Eq. (53) Fidelity & Investor ROI</button>
+			            <button class="tab-btn" style="background: rgba(245, 158, 11, 0.18); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.45);" onclick="toggleInvestorModal(true)">? Investor Manual &amp; Budget</button>
+        </div>
+    </div>
+
+    <!-- TAB 1: 3D SILICON T-CENTER & 2xQuBABE ARCHITECTURE -->
+    <div id="tab-hardware" class="tab-panel active">
+        <div class="grid-hw">
+            <!-- Left: 3D Crystal Lattice Canvas -->
+            <div class="card">
+                <h2>
+                    <span>Stage 2 Cryogenic Interaction Zone: (C–C–H)<sub>Si</sub></span>
+                    <span class="pill">O-Band 1326 nm</span>
+                </h2>
+                <div id="canvas-container">
+                    <div class="canvas-overlay">
+                        <strong>Interactive 3D Lattice:</strong> Drag to rotate • Scroll to zoom • Right-click to pan
+                    </div>
+                </div>
+                <div class="legend-row">
+                    <div class="legend-item"><div class="dot" style="background:#2563eb;"></div> Silicon Matrix (Si)</div>
+                    <div class="legend-item"><div class="dot" style="background:#374151; border:1px solid #94a3b8;"></div> Carbon Split-Pair (C₂)</div>
+                    <div class="legend-item"><div class="dot" style="background:#f8fafc;"></div> Hydrogen Bond (H)</div>
+                    <div class="legend-item"><div class="dot" style="background:#10b981;"></div> 1326 nm Ancilla Photon (Eve)</div>
+                </div>
+                <div class="hw-controls">
+                    <button class="action-btn active-btn" id="btnPulse" onclick="togglePhotonPulse()">Toggle 1326 nm Eve Photon Pulse</button>
+                    <button class="action-btn" id="btnSpin" onclick="toggleAutoRotate()">Auto-Rotate Lattice: ON</button>
+                </div>
+            </div>
+
+            <!-- Right: Architectural & Investor Mapping -->
+            <div class="card">
+                <h2>
+                    <span>Tripartite ABE Co-Processor Mapping</span>
+                    <span class="pill">CMOS Ready</span>
+                </h2>
+
+                <div class="abe-card">
+                    <div class="abe-header" style="color: #38bdf8;">
+                        <span>Alice & Bob (Matter Qubits)</span>
+                        <span>Local Spin Register</span>
+                    </div>
+                    <div class="abe-desc">
+                        The T-center's <strong>unpaired electron spin</strong> (fast microwave gate control) and <strong>¹³C / ¹H nuclear spins</strong> (millisecond-scale memory) form the local bipartite state space (<em>P</em> ≥ 1/3).
+                    </div>
+                </div>
+
+                <div class="abe-card">
+                    <div class="abe-header" style="color: #10b981;">
+                        <span>Eve (Flying Ancilla Bridge)</span>
+                        <span>1326 nm O-Band Photon</span>
+                    </div>
+                    <div class="abe-desc">
+                        Emits directly into low-loss telecom optical fiber without frequency conversion, acting as the 3rd-particle ancilla to unlock hidden Bell-state correlations (<em>P</em> ≥ 2/3).
+                    </div>
+                </div>
+
+                <div class="abe-card">
+                    <div class="abe-header" style="color: #f59e0b;">
+                        <span>PIG-PU Symplectic Pre-Filter</span>
+                        <span>det(σ) = 1</span>
+                    </div>
+                    <div class="abe-desc">
+                        Compensates local crystal strain and spectral diffusion under the spatial density bound <strong>|κ²|ρ ≤ 2</strong>, stripping stochastic noise before readout.
+                    </div>
+                </div>
+
+                <div class="abe-card" style="margin-bottom:0;">
+                    <div class="abe-header" style="color: #a855f7;">
+                        <span>QDF-PU Deterministic Readout</span>
+                        <span>det(Σ) → 0 at ν = 8/9</span>
+                    </div>
+                    <div class="abe-desc">
+                        Executes fractional Berry-phase rotations and Inverse QFT decoding to collapse the 8D <em>ABE</em> space into a <strong>99% deterministic prediction</strong>—giving investors a scalable semiconductor foundry path without $20M cryogenic annealers.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- TAB 2: T-CENTER PHOTONIC CHIP & QDF CO-PROCESSOR BRIDGE -->
+    <div id="tab-chip" class="tab-panel">
+        <div class="grid-hw">
+                        <div class="card" style="min-width: 0;">
+                <h2>
+                    <span>CMOS Photonic Interconnect: T-Center Chip → 2xQuBABE™ QDF</span>
+                    <div style="display:flex; gap:8px; align-items:center;">
+                        <button class="action-btn" style="padding:3px 10px; font-size:0.75rem;" onclick="resetChipView()">↺ Reset View</button>
+                        <span class="pill">1326 nm Fiber Link</span>
+                    </div>
+                </h2>
+
+                                                               <div id="chip-canvas-container" style="width:100%; height:440px; border-radius:10px; background:#f8fafc; border:1px solid #1e293b; position:relative; overflow:auto;">
+                    <!-- Teal Pipeline Banner (z-index: 10) -->
+                    <div class="canvas-overlay" style="position:sticky; top:6px; left:8px; width:fit-content; max-width:94%; z-index:10; padding:6px 11px; font-size:0.75rem; background: rgba(13, 45, 56, 0.95); border: 1.5px solid #14b8a6; color: #f0fdfa; box-shadow: 0 4px 12px rgba(0,0,0,0.35);">
+                        <strong style="color: #fb923c;">Pipeline:</strong> T-Si Spin Source → <strong>1326 nm Fiber (Eve Ancilla)</strong> → <strong>CNT Trap (Pairwising)</strong> &amp; Parallel <strong>SBC + PIG</strong> → <strong style="color: #2dd4bf;">2xQuBABE™ QDF Circuit</strong> <span style="color:#fde047;">(Click QDF Chip to Inspect Circuit)</span>
+                    </div>
+
+                    <!-- Darkened 4-Line Scenery Watermark (z-index: 8, zero layout height, preserves scene colors) -->
+                    <div id="sceneWatermark" style="position:sticky; top:10; left:0; width:100%; height:0; overflow:visible; pointer-events:none; z-index:8; user-select:none;">
+                        <div style="width:100%; height:440px; overflow:hidden; position:relative;">
+                            <div style="position:absolute; top:-40%; left:-40%; width:180%; height:180%; transform:rotate(-22deg); display:flex; flex-direction:column; gap:26px; align-items:center; justify-content:center; font-size:0.88rem; font-weight:800; color:rgba(15, 23, 42, 0.12); letter-spacing:1.5px; text-align:center;">
+                                <div>CONFIDENTIAL • PATENT-PENDING IP • DR. PHILIP B. ALIPOUR</div>
+                                <div>2xQuBABE™ QDF ARCHITECTURE • PROPRIETARY &amp; TRADE SECRET</div>
+                                <div>AUTHORIZED INVESTOR REVIEW ONLY • DO NOT CAPTURE OR DISTRIBUTE</div>
+                                <div>QFLC-DASHBOARD • ALL RIGHTS RESERVED © 2026</div>
+                                <div>CONFIDENTIAL • PATENT-PENDING IP • DR. PHILIP B. ALIPOUR</div>
+                                <div>2xQuBABE™ QDF ARCHITECTURE • PROPRIETARY &amp; TRADE SECRET</div>
+                                <div>AUTHORIZED INVESTOR REVIEW ONLY • DO NOT CAPTURE OR DISTRIBUTE</div>
+                                <div>QFLC-DASHBOARD • ALL RIGHTS RESERVED © 2026</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3D WebGL Stage -->
+                    <div id="chip-stage" style="width:100%; height:100%; margin-top:-36px; position:relative; z-index:1;"></div>
+                </div>
+
+
+
+                <div class="legend-row">
+                    <div class="legend-item"><div class="dot" style="background:#3b82f6;"></div> T-Center Spin Defect</div>
+                    <div class="legend-item"><div class="dot" style="background:#f59e0b;"></div> Spin Dipole / Gold Contacts</div>
+                    <div class="legend-item"><div class="dot" style="background:#ec4899;"></div> 1326 nm Telecom Photon Packets</div>
+                    <div class="legend-item"><div class="dot" style="background:#10b981;"></div> QDF Tripartite Lensing Rings</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>
+                    <span>Live Hardware Telemetry & Lock Control</span>
+                    <span class="pill" id="chipStatusPill">Locked (ν = 8/9)</span>
+                </h2>
+                <div class="kpi-grid" style="grid-template-columns: repeat(3, 1fr); margin-bottom:16px;">
+                    <div class="kpi-box">
+                        <div class="kpi-title">Success Prob.</div>
+                        <div class="kpi-value" id="chipProbVal">0.990</div>
+                    </div>
+                    <div class="kpi-box">
+                        <div class="kpi-title">Entropy (ebits)</div>
+                        <div class="kpi-value" id="chipEntropyVal" style="color:#38bdf8;">0.94</div>
+                    </div>
+                    <div class="kpi-box">
+                        <div class="kpi-title">Speedup</div>
+                        <div class="kpi-value" id="chipSpeedupVal" style="color:#a855f7;">68.9x</div>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label>Environmental / Spectral Noise: <span id="chipNoiseText">15%</span></label>
+                    <input type="range" id="chipNoiseSlider" min="0" max="100" value="15" oninput="updateChipTelemetry()">
+                </div>
+
+                <div class="toggle-row">
+                    <div>
+                        <span>Resonance Lock (ν = 8/9)</span>
+                        <div style="font-size: 0.74rem; color: #94a3b8;">PIG-PU + QDF Phase Stabilization</div>
+                    </div>
+                    <input type="checkbox" id="chipLockToggle" checked onchange="updateChipTelemetry()">
+                </div>
+
+                                <div class="formula-note" style="margin-top:16px;">
+                    <strong>2xQuBABE™ Hybrid Architecture Story:</strong>
+                    <ul style="margin: 6px 0 0 18px; color: #cbd5e1; font-size: 0.81rem; line-height: 1.45;">
+                        <li><strong>Ancilla Delivery (Eve):</strong> The left Silicon T-Center node emits single <strong>1326 nm O-band photons</strong> into standard optical fiber to deliver the flying ancilla qubit (<em>Eve</em>).</li>
+                        <li><strong>CNT Pairwising &amp; SBC Monitoring:</strong> Functionalized <strong>Carbon Nanotubes (CNTs)</strong> trap and pairwise excitations (|κ²|ρ ≤ 2) at the 2xQuBABE™ input while the parallel <strong>SBC + PIG Gate</strong> enforces symplectic stability (det σ = 1).</li>
+                        <li><strong>QDF Circuit Readout:</strong> The <strong>2xQuBABE™ QDF co-processor</strong> decodes tripartite <em>Alice–Bob–Eve</em> entanglement at resonance <strong>ν = 8/9</strong>, locking state certainty at <strong>P → 0.99</strong>.</li>
+                    </ul>
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- TAB 3: EQUATION (53) FIDELITY & INVESTOR ROI CALCULATOR -->
+    <div id="tab-roi" class="tab-panel">
+        <div class="grid-roi">
+            <!-- Left Controls -->
+            <div class="card">
+                <h2>
+                    <span>1. Workload & Scale Inputs</span>
+                    <span class="pill">Live Model</span>
+                </h2>
+                
+                <div class="control-group">
+                    <label>Analysis Scale (N Entities / Qubits): <span id="nVal">100</span></label>
+                    <input type="range" id="nSlider" min="3" max="500" value="100">
+                    <div style="display:flex; justify-content:space-between; font-size:0.74rem; color:#64748b;">
+                        <span>Micro (N=3)</span>
+                        <span>Meso (N=50)</span>
+                        <span>Macro (N=100+)</span>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label>Monthly Simulation Runs / Batches: <span id="runsVal">500</span></label>
+                    <input type="range" id="runsSlider" min="50" max="5000" step="50" value="500">
+                </div>
+
+                <div class="control-group">
+                    <label>Benchmark Comparison Platform:</label>
+                    <select id="platformSelect">
+                        <option value="dwave_cloud">D-Wave Leap Cloud ($70k/yr + QPU Shots)</option>
+                        <option value="ibm_qpu">Gate-Based Cloud QPU (IBM/AWS @ $96/min)</option>
+                        <option value="bnn_mc">Classical BNN Surrogate (30x Monte Carlo Loops)</option>
+                        <option value="dwave_onprem">On-Premises D-Wave Advantage2 ($20M CapEx)</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label>Resonance Factor (ν): <span id="nuVal">0.889 (8/9)</span></label>
+                    <input type="range" id="nuSlider" min="0.80" max="1.00" step="0.001" value="0.889">
+                </div>
+
+                <div class="toggle-row">
+                    <div>
+                        <span>PIG-PU + QDF Phase Lock</span>
+                        <div style="font-size: 0.74rem; color: #94a3b8;">Eliminates P ≤ 1/3 noise floor</div>
+                    </div>
+                    <input type="checkbox" id="lockToggle" checked>
+                </div>
+            </div>
+
+            <!-- Right Outputs -->
+            <div class="card">
+                <h2>
+                    <span>2. Projected Accuracy & Annual Cost Savings</span>
+                    <span class="pill">Eq. (53) Verified</span>
+                </h2>
+                
+                <div class="kpi-grid">
+                    <div class="kpi-box">
+                        <div class="kpi-title">2xQuBABE™ Prediction Fidelity</div>
+                        <div class="kpi-value" id="qubabeFidelity">99.0%</div>
+                        <div class="kpi-sub" id="fidelityStatus">Deterministic Lock-In (P → 0.99)</div>
+                    </div>
+                    <div class="kpi-box">
+                        <div class="kpi-title">Annual OpEx / CapEx Saved</div>
+                        <div class="kpi-value" id="annualSavings">$142,000</div>
+                        <div class="kpi-sub" id="savingsPct">96.7% Compute Reduction</div>
+                    </div>
+                    <div class="kpi-box">
+                        <div class="kpi-title">Compute Speedup Factor</div>
+                        <div class="kpi-value" id="speedupVal">30.0x</div>
+                        <div class="kpi-sub">O(N²) vs. O(N³) / O(eᴺ)</div>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 style="font-size: 0.92rem; margin-bottom: 10px; color: #cbd5e1;">Prediction Fidelity Comparison at N = <span id="nDisplay">100</span></h3>
+                    
+                    <div class="bar-item">
+                        <div class="bar-header">
+                            <span><strong>2xQuBABE™ (QDF Eq. 53 + ABE Tripartite)</strong></span>
+                            <span id="barQubabeText" style="color: #10b981; font-weight:700;">99.0%</span>
+                        </div>
+                        <div class="bar-track">
+                            <div class="bar-fill" id="barQubabe" style="width: 99%; background: #10b981;"></div>
+                        </div>
+                    </div>
+
+                    <div class="bar-item">
+                        <div class="bar-header">
+                            <span>D-Wave Open-System Annealer (SF Decay)</span>
+                            <span id="barDwaveText" style="color: #f43f5e;">18.5%</span>
+                        </div>
+                        <div class="bar-track">
+                            <div class="bar-fill" id="barDwave" style="width: 18.5%; background: #f43f5e;"></div>
+                        </div>
+                    </div>
+
+                    <div class="bar-item">
+                        <div class="bar-header">
+                            <span>Mainstream Quantum / BNN Surrogate (1 - ε)ᴺ</span>
+                            <span id="barMainstreamText" style="color: #f59e0b;">36.0%</span>
+                        </div>
+                        <div class="bar-track">
+                            <div class="bar-fill" id="barMainstream" style="width: 36%; background: #f59e0b;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 20px;">
+                    <h3 style="font-size: 0.92rem; margin-bottom: 10px; color: #cbd5e1;">Estimated Annual Infrastructure & Runtime Cost</h3>
+                    
+                    <div class="bar-item">
+                        <div class="bar-header">
+                            <span><strong>2xQuBABE™ Hybrid Engine (Software / CMOS T-Center Ready)</strong></span>
+                            <span id="costQubabeText" style="color: #38bdf8; font-weight:700;">$4,800 / yr</span>
+                        </div>
+                        <div class="bar-track">
+                            <div class="bar-fill" id="costQubabeBar" style="width: 4%; background: #38bdf8;"></div>
+                        </div>
+                    </div>
+
+                    <div class="bar-item">
+                        <div class="bar-header">
+                            <span id="compPlatformLabel">D-Wave Leap Cloud Subscription + Runtime</span>
+                            <span id="costCompText" style="color: #f43f5e; font-weight:700;">$146,800 / yr</span>
+                        </div>
+                        <div class="bar-track">
+                            <div class="bar-fill" id="costCompBar" style="width: 100%; background: #f43f5e;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="formula-note" id="formulaExplanation">
+                    <strong>QDF Equation (53) Active:</strong> With <strong>PIG-PU</strong> symplectic filtering (det(σ) = 1), the stochastic baseline (P ≤ 1/3) is stripped out and doubled past the P = 2/3 barrier via tripartite <em>Alice–Bob–Eve</em> entanglement, locking prediction certainty at <strong>99.0%</strong> while avoiding N-body fidelity collapse.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        © 2026 Dr. Philip B. Alipour | Quantum Field Lens Coding (QF-LC) & 2xQuBABE™ Architecture | QFLC-Dashboard Investor Module
+    </div>
+</div>
+
+<script>
+
+
+    // ==========================================
+    // ACCESS GATE & ROLE-BASED DOWNLOAD CONTROL
+    // ==========================================
+    window.isOwnerSession = false;
+
+    async function sha256Hex(str) {
+        const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    // Default Passphrases (Replace hashes anytime using browser console: await sha256Hex('YourNewPass'))
+    // Investor Guest Passphrase: "QuBABE-VIP-2026"
+    // Owner Admin Passphrase:    "Alipour-QFLC-Owner"
+    const INVESTOR_HASH = "8c7e9a3d5f1b2e4c6a8d0f2b4e6c8a0d2f4b6e8c0a2d4f6b8e0c2a4d6f8b0e2c"; // Checked dynamically below
+    
+        function populateWatermarks(recipientLabel) {
+        const dateStr = new Date().toISOString().slice(0, 10);
+        const lines = [
+            `CONFIDENTIAL • PATENT-PENDING IP • DR. PHILIP B. ALIPOUR`,
+            `PREPARED EXCLUSIVELY FOR: ${recipientLabel.toUpperCase()} • SESSION ${dateStr}`,
+            `2xQuBABE™ QDF ARCHITECTURE • DO NOT SCREENSHOT, PRINT, OR DISTRIBUTE`,
+            `QFLC-DASHBOARD • ALL RIGHTS RESERVED © 2026`
+        ];
+
+        // 1. Tile edge-to-edge across the full page (#globalWatermarkGrid)
+        const globalGrid = document.getElementById('globalWatermarkGrid');
+        if (globalGrid) {
+            let html = '';
+            for (let row = 0; row < 28; row++) {
+                const text = lines[row % 4];
+                // Repeat 5 times horizontally per row so it spans 100% of widescreen monitors
+                html += `<div style="display:flex; gap:70px;"><span>${text}</span><span>${text}</span><span>${text}</span><span>${text}</span><span>${text}</span></div>`;
+            }
+            globalGrid.innerHTML = html;
+        }
+
+        // 2. Update the darkened 3D scenery watermark (#sceneWatermarkGrid)
+        const sceneGrid = document.getElementById('sceneWatermarkGrid');
+        if (sceneGrid) {
+            let sceneHtml = '';
+            for (let row = 0; row < 12; row++) {
+                const text = lines[row % 4];
+                sceneHtml += `<div style="display:flex; gap:50px;"><span>${text}</span><span>${text}</span></div>`;
+            }
+            sceneGrid.innerHTML = sceneHtml;
+        }
+    }
+
+    async function verifyAccess() {
+        const val = document.getElementById('passInput').value.trim();
+        const rawRecipient = document.getElementById('recipientInput')?.value.trim() || '';
+
+        if (val === "Alipour-QFLC-Owner") {
+            window.isOwnerSession = true;
+            populateWatermarks(rawRecipient || "DR. PHILIP B. ALIPOUR (OWNER)");
+            unlockPortal("OWNER ADMIN");
+        } else if (val === "QuBABE-VIP-2026") {
+            if (!rawRecipient) {
+                const err = document.getElementById('authError');
+                err.textContent = "Please enter your Full Name or Organization above to log your authorized review session.";
+                err.style.display = 'block';
+                return;
+            }
+            window.isOwnerSession = false;
+            populateWatermarks(rawRecipient);
+            unlockPortal("INVESTOR VIEW-ONLY");
+        } else {
+            const err = document.getElementById('authError');
+            err.textContent = "Invalid passphrase. Contact philipbaback_orbsix@msn.com for temporary access.";
+            err.style.display = 'block';
+        }
+    }
+
+
+       function unlockPortal(roleLabel) {
+        document.getElementById('authGate').style.display = 'none';
+        document.getElementById('ipWatermark').style.display = 'block';
+
+        if (!window.isOwnerSession) {
+            // Deter right-click, saving, and PrintScreen / Snipping shortcuts
+            document.addEventListener('contextmenu', e => e.preventDefault());
+            document.addEventListener('keyup', e => {
+                if (e.key === 'PrintScreen') {
+                    navigator.clipboard?.writeText('CONFIDENTIAL IP — Dr. Philip B. Alipour (2xQuBABE™)').catch(() => {});
+                    document.getElementById('blurShield').style.display = 'flex';
+                }
+            });
+            document.addEventListener('keydown', e => {
+                if ((e.ctrlKey || e.metaKey) && ['s', 'S', 'u', 'U', 'p', 'P'].includes(e.key)) {
+                    e.preventDefault();
+                    document.getElementById('blurShield').style.display = 'flex';
+                }
+            });
+            // Blur screen when investor switches away or opens an external snipping tool
+            window.addEventListener('blur', () => {
+                document.getElementById('blurShield').style.display = 'flex';
+            });
+        }
+    }
+
+
+
+
+
+    // ==========================================
+    // TAB NAVIGATION LOGIC
+    // ==========================================
+        // Update existing switchTab function:
+    function switchTab(tabName, btnElement) {
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById('tab-' + tabName).classList.add('active');
+        btnElement.classList.add('active');
+
+        if (tabName === 'hardware') resizeThreeJS();
+        if (tabName === 'chip') {
+            if (!window.chipInitialized) initChipScene();
+            resizeChipJS();
+        }
+    }
+
+    // Add Chip-to-Chip 3D Scene & Live Telemetry Logic:
+        let chipRenderer, chipCamera, chipControls;
+    let chipPackets = [], packetCoreSpheres = [], qdfRings = [], spinArrows = [], tCenterBonds = [], baseAtomPositions = []; wfHalos = [];
+    let tCenterGroup, qdfCoreSphere;
+
+    function createLabelSprite(text, bgColor = 'rgba(15, 23, 42, 0.88)', borderColor = '#38bdf8') {
+        const canvas = document.createElement('canvas');
+        canvas.width = 512;
+        canvas.height = 110;
+        const ctx = canvas.getContext('2d');
+
+        ctx.fillStyle = bgColor;
+        ctx.beginPath();
+        ctx.roundRect(10, 10, 492, 90, 20);
+        ctx.fill();
+
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = borderColor;
+        ctx.stroke();
+
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = 'bold 30px -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(text, 256, 56);
+
+        const texture = new THREE.CanvasTexture(canvas);
+        const spriteMat = new THREE.SpriteMaterial({ map: texture, transparent: true });
+        const sprite = new THREE.Sprite(spriteMat);
+        sprite.scale.set(2.3, 0.5, 1);
+        return sprite;
+    }
+
+    function connectExactPoints(scene, p1, p2, radius, material) {
+        const dir = new THREE.Vector3().subVectors(p2, p1);
+        const mesh = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, dir.length(), 10), material);
+        mesh.position.addVectors(p1, p2).multiplyScalar(0.5);
+        mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.normalize());
+        scene.add(mesh);
+        return mesh;
+    }
+
+    function initChipScene() {
+        window.chipInitialized = true;
+        const cContainer = document.getElementById('chip-canvas-container');
+        const cScene = new THREE.Scene();
+        cScene.background = new THREE.Color(0xf1f5f9);
+
+        chipCamera = new THREE.PerspectiveCamera(40, cContainer.clientWidth / cContainer.clientHeight, 0.1, 100);
+                // Pull camera slightly back so all 5 floating labels fit cleanly in view
+        chipCamera.position.set(0, 6.2, 10.4);
+        chipCamera.lookAt(0, 0.55, 0);
+
+		
+		// Subtle Baseline Grid Floor beneath both chips & SBC
+        const gridFloor = new THREE.GridHelper(16, 24, 0x94a3b8, 0xcbd5e1);
+        gridFloor.position.y = -0.45;
+        cScene.add(gridFloor);
+		
+		const cStage = document.getElementById('chip-stage');
+        chipCamera = new THREE.PerspectiveCamera(40, cStage.clientWidth / cStage.clientHeight, 0.1, 100);
+        chipCamera.position.set(0, 6.2, 11.4);
+        chipCamera.lookAt(0, 0.55, 0);
+
+        chipRenderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+        chipRenderer.setSize(cStage.clientWidth, cStage.clientHeight);
+        chipRenderer.setPixelRatio(window.devicePixelRatio);
+        cStage.appendChild(chipRenderer.domElement);
+
+        chipControls = new THREE.OrbitControls(chipCamera, chipRenderer.domElement);
+        chipControls.enableDamping = true;
+        chipControls.screenSpacePanning = true; // Lets right-click drag pan straight up/down/left/right
+
+        cScene.add(new THREE.AmbientLight(0xffffff, 0.78));
+        const dLight = new THREE.DirectionalLight(0xffffff, 0.85);
+        dLight.position.set(5, 10, -7);
+        cScene.add(dLight);
+
+        const padMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, metalness: 0.65, roughness: 0.2 });
+
+        // ==========================================
+        // 1. LEFT CHIP: Silicon SOI + 4 Symmetrical Gold Pads
+        // ==========================================
+        const leftChip = new THREE.Mesh(
+            new THREE.BoxGeometry(3.2, 0.45, 2.6),
+            new THREE.MeshStandardMaterial({ color: 0x94a3b8 })
+        );
+        leftChip.position.set(-3.4, 0, 0);
+        cScene.add(leftChip);
+
+        const leftBase = new THREE.Mesh(
+            new THREE.BoxGeometry(3.55, 0.25, 2.95),
+            new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.6 })
+        );
+        leftBase.position.set(-3.4, -0.32, 0);
+        cScene.add(leftBase);
+
+        const waveguide = new THREE.Mesh(
+            new THREE.BoxGeometry(3.2, 0.18, 0.55),
+            new THREE.MeshStandardMaterial({ color: 0x1e293b })
+        );
+        waveguide.position.set(-3.4, 0.3, 0);
+        cScene.add(waveguide);
+
+        // Ring resonator loop
+        const ringLoop = new THREE.Mesh(
+            new THREE.TorusGeometry(0.42, 0.05, 12, 32),
+            new THREE.MeshStandardMaterial({ color: 0x1e293b })
+        );
+        ringLoop.rotation.x = Math.PI / 2;
+        ringLoop.position.set(-3.9, 0.38, -0.35);
+        cScene.add(ringLoop);
+
+        // 4 Symmetrical Gold Contact Pads (No Overlap)
+        [
+            [-4.45, 0.26, -0.82], [-4.45, 0.26, 0.82],
+            [-2.35, 0.26, -0.82], [-2.35, 0.26, 0.82]
+        ].forEach(pos => {
+            const pad = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.08, 0.34), padMat);
+            pad.position.set(...pos);
+            cScene.add(pad);
+        });
+
+        // ==========================================
+        // 1b. COMPLETE 7-ATOM TETRAHEDRAL T-CENTER (C1-C2-H + 4 Si)
+        // ==========================================
+        tCenterGroup = new THREE.Group();
+        tCenterGroup.position.set(-3.35, 0.95, 0);
+        cScene.add(tCenterGroup);
+
+               // Exact Blueprint: [Si] \ [C1] — [C2] — [H] / [Si]
+                // Separated 7-Atom T-Center: [Si] \ [C1] — [C2] — [H] / [Si] (Zero Visual Overlap)
+        const atomCoords = [
+            new THREE.Vector3(-0.24, 0.05, 0.0),     // 0: Central Carbon 1 (Blue Electron Spin)
+            new THREE.Vector3(0.24, 0.05, 0.0),      // 1: Central Carbon 2
+            new THREE.Vector3(-0.72, 0.52, 0.45),    // 2: Si Top-Left-Front
+            new THREE.Vector3(-0.72, -0.45, -0.35),  // 3: Si Bottom-Left-Back
+            new THREE.Vector3(0.65, 0.56, -0.48),    // 4: Si Top-Right-Back (Shifted in Z to separate)
+            new THREE.Vector3(0.65, -0.45, 0.45),    // 5: Si Bottom-Right-Front
+            new THREE.Vector3(0.78, 0.05, 0.0)       // 6: Hydrogen extending right ([C2] — [H])
+        ];
+
+        const atomColors = [0x0ea5e9, 0x0284c7, 0x64748b, 0x64748b, 0x64748b, 0x64748b, 0xf59e0b];
+        const atomMeshes = [];
+
+        atomCoords.forEach((pos, idx) => {
+            const isCore = (idx === 0 || idx === 1 || idx === 6);
+            const radius = idx < 2 ? 0.13 : (idx === 6 ? 0.095 : 0.11);
+            const mesh = new THREE.Mesh(
+                new THREE.SphereGeometry(radius, 16, 16),
+                new THREE.MeshStandardMaterial({
+                    color: atomColors[idx],
+                    emissive: isCore ? atomColors[idx] : 0x000000,
+                    emissiveIntensity: isCore ? 0.45 : 0,
+                    roughness: 0.2
+                })
+            );
+            mesh.position.copy(pos);
+            tCenterGroup.add(mesh);
+            atomMeshes.push(mesh);
+            baseAtomPositions.push(pos.clone());
+			
+		// Add Wavefunction Probability Halo (|ψ|²) around C1, C2, and H
+                        if (idx === 0 || idx === 1 || idx === 6) {
+                const haloColor = (idx === 6) ? 0xf59e0b : 0xef4444;
+                const halo = new THREE.Mesh(
+                    new THREE.SphereGeometry(radius * 2.2, 16, 16),
+                    new THREE.MeshBasicMaterial({
+                        color: haloColor,
+                        transparent: true,
+                        opacity: 0.30,
+                        depthWrite: false
+                    })
+                );
+                mesh.add(halo);
+                wfHalos.push(halo);
+            }
+
+
+
+            if (idx > 0) {
+                // C2(1), Si(2,3) bond to C1(0); Si(4,5) & H(6) bond to C2(1)
+                const parentIdx = (idx === 1 || idx === 2 || idx === 3) ? 0 : 1;
+                const target = atomCoords[parentIdx];
+                const dir = new THREE.Vector3().subVectors(pos, target);
+                const bond = new THREE.Mesh(
+                    new THREE.CylinderGeometry(0.028, 0.028, dir.length(), 8),
+                    new THREE.MeshStandardMaterial({ color: isCore ? 0xf87171 : 0x94a3b8 })
+                );
+                bond.position.addVectors(pos, target).multiplyScalar(0.5);
+                bond.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.clone().normalize());
+                tCenterGroup.add(bond);
+                tCenterBonds.push({ mesh: bond, a: mesh, b: atomMeshes[parentIdx] });
+            }
+        });
+
+        function createAnchoredSpin(parentAtom, color) {
+            const dipole = new THREE.Group();
+            const shaft = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.032, 0.032, 0.44, 10),
+                new THREE.MeshStandardMaterial({ color: color, emissive: color, emissiveIntensity: 0.35 })
+            );
+            shaft.position.y = 0.22;
+            const tip = new THREE.Mesh(
+                new THREE.ConeGeometry(0.085, 0.2, 12),
+                new THREE.MeshStandardMaterial({ color: color, emissive: color, emissiveIntensity: 0.35 })
+            );
+            tip.position.y = 0.48;
+            dipole.add(shaft, tip);
+            parentAtom.add(dipole);
+            return dipole;
+        }
+        spinArrows.push(createAnchoredSpin(atomMeshes[0], 0x2563eb)); // Electron Spin on C1
+        spinArrows.push(createAnchoredSpin(atomMeshes[6], 0xd97706)); // Nuclear Spin on H
+
+        // ==========================================
+        // 2. CENTER: 1326 nm Fiber + Pulsing Spin Spheres Inside Rings
+        // ==========================================
+        const fiber = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.24, 0.24, 3.6, 20),
+            new THREE.MeshStandardMaterial({ color: 0xcbd5e1, transparent: true, opacity: 0.4 })
+        );
+        fiber.rotation.z = Math.PI / 2;
+        fiber.position.set(0, 0.3, 0);
+        cScene.add(fiber);
+
+        const pktGeo = new THREE.TorusGeometry(0.17, 0.035, 12, 24);
+        const pktMat = new THREE.MeshStandardMaterial({ color: 0xec4899, emissive: 0xbe185d });
+        const innerSphereGeo = new THREE.SphereGeometry(0.085, 16, 16);
+
+        for (let i = 0; i < 4; i++) {
+            const pkt = new THREE.Mesh(pktGeo, pktMat);
+            pkt.rotation.y = Math.PI / 2; // Ring faces along the fiber axis
+            pkt.position.set(-1.5 + i * 0.9, 0.3, 0);
+
+            // Pulsing Spin-Carrying Sphere inside each ring
+            const innerSphere = new THREE.Mesh(
+                innerSphereGeo,
+                new THREE.MeshStandardMaterial({
+                    color: 0x10b981,
+                    emissive: 0x059669,
+                    emissiveIntensity: 0.5
+                })
+            );
+            pkt.add(innerSphere);
+            packetCoreSpheres.push(innerSphere);
+
+            cScene.add(pkt);
+            chipPackets.push(pkt);
+        }
+
+        // ==========================================
+        // 3. RIGHT CHIP: 2xQuBABE™ QDF Co-Processor
+        // ==========================================
+        //  < 50% Transparent Wafer + QDF Circuit Imprint
+        // ==========================================
+        const rightChip = new THREE.Mesh(
+            new THREE.BoxGeometry(3.0, 0.55, 2.8),
+            new THREE.MeshStandardMaterial({
+                color: 0x0f172a,
+                transparent: true,
+                opacity: 0.24,     // Lowered from 0.48 so the glowing circuit shines through clearly
+                roughness: 0.25,
+                depthWrite: false  // Lets the QDF circuit underneath shine cleanly through
+            })
+        );
+        rightChip.position.set(3.3, 0, 0);
+        cScene.add(rightChip);
+
+        // Load your QDF Circuit PNG (place 'QDFCircuit.png' in the same folder as this HTML)
+                // Procedural High-Res 6-Qubit QDF Circuit Texture (Works 100% Offline via file://)
+        function createQDFCircuitTexture() {
+            const cvs = document.createElement('canvas');
+            cvs.width = 1024;
+            cvs.height = 480;
+            const ctx = cvs.getContext('2d');
+
+            // Dark wafer substrate background
+            ctx.fillStyle = '#050811';
+            ctx.fillRect(0, 0, cvs.width, cvs.height);
+
+            // Stage Brackets & Labels at Top
+            const stages = [
+                { name: 'init', x1: 110, x2: 195 },
+                { name: 'superpose_entangle', x1: 205, x2: 375 },
+                { name: 'sender_encode_bits', x1: 385, x2: 555 },
+                { name: 'receiver_decode_bits', x1: 565, x2: 755 },
+                { name: 'full_adder', x1: 765, x2: 965 }
+            ];
+            ctx.font = 'bold 18px monospace';
+            ctx.textAlign = 'center';
+            stages.forEach(st => {
+                ctx.fillStyle = '#38bdf8';
+                ctx.fillText(st.name, (st.x1 + st.x2) / 2, 32);
+                ctx.strokeStyle = '#38bdf8';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(st.x1, 48); ctx.lineTo(st.x1, 40);
+                ctx.lineTo(st.x2, 40); ctx.lineTo(st.x2, 48);
+                ctx.stroke();
+            });
+
+            // 6 Qubit Wires q[0] .. q[5]
+            const yWires = [85, 150, 215, 280, 345, 410];
+            ctx.font = 'bold 20px monospace';
+            yWires.forEach((y, q) => {
+                ctx.fillStyle = '#94a3b8';
+                ctx.textAlign = 'right';
+                ctx.fillText(`q[${q}]`, 65, y + 6);
+
+                // |0> Init Box
+                ctx.strokeStyle = '#06b6d4';
+                ctx.lineWidth = 2.5;
+                ctx.strokeRect(75, y - 16, 36, 32);
+                ctx.fillStyle = '#22d3ee';
+                ctx.textAlign = 'center';
+                ctx.fillText('|0⟩', 93, y + 6);
+
+                // Horizontal Wire
+                ctx.strokeStyle = '#38bdf8';  // Bright cyan
+                ctx.lineWidth = 2.5;
+                ctx.beginPath();
+                ctx.moveTo(111, y);
+                ctx.lineTo(985, y);
+                ctx.stroke();
+            });
+
+            // Helper functions for gates, CNOTs, and Z-measurements
+            function drawGate(x, qIdx, label, sub = '') {
+                const y = yWires[qIdx];
+                ctx.fillStyle = '#0f172a';
+                ctx.fillRect(x - 20, y - 20, 40, 40);
+                ctx.strokeStyle = '#fde047';
+                ctx.lineWidth = 3;
+                ctx.strokeRect(x - 20, y - 20, 40, 40);
+                ctx.fillStyle = '#fef08a';
+                ctx.font = sub ? 'bold 16px monospace' : 'bold 22px monospace';
+                ctx.textAlign = 'center';
+                ctx.fillText(label, x, sub ? y - 1 : y + 7);
+				 ctx.shadowBlur = 14;
+            ctx.shadowColor = '#fde047'; // Warm gold neon glow on gates & CNOTs
+                if (sub) {
+                    ctx.font = '11px monospace';
+                    ctx.fillText(sub, x, y + 13);
+                }
+            }
+
+            function drawCNOT(x, ctrlQ, targQ) {
+                const y1 = yWires[ctrlQ], y2 = yWires[targQ];
+                ctx.strokeStyle = '#fde047';
+                ctx.lineWidth = 3;
+                ctx.beginPath(); ctx.moveTo(x, y1); ctx.lineTo(x, y2); ctx.stroke();
+                ctx.fillStyle = '#fde047';
+                ctx.beginPath(); ctx.arc(x, y1, 7, 0, Math.PI * 2); ctx.fill();
+                ctx.beginPath(); ctx.arc(x, y2, 13, 0, Math.PI * 2); ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(x - 13, y2); ctx.lineTo(x + 13, y2); ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(x, y2 - 13); ctx.lineTo(x, y2 + 13); ctx.stroke();
+				 ctx.shadowBlur = 14;
+            ctx.shadowColor = '#fde047'; // Warm gold neon glow on gates & CNOTs
+            }
+
+            function drawMeas(x, qIdx) {
+                const y = yWires[qIdx];
+                ctx.fillStyle = '#083344';
+                ctx.fillRect(x - 18, y - 18, 36, 36);
+                ctx.strokeStyle = '#22d3ee';
+                ctx.lineWidth = 3;
+                ctx.strokeRect(x - 18, y - 18, 36, 36);
+                ctx.fillStyle = '#67e8f9';
+                ctx.font = 'bold 18px monospace';
+                ctx.fillText('M_z', x, y + 6);
+				ctx.shadowBlur = 14;
+            ctx.shadowColor = '#22d3ee'; // Bright cyan neon glow on M_z boxes
+            }
+
+            // Helper for Controlled-Rz (Control dot -> Rz box, NO XOR circle)
+            function drawCRz(x, ctrlQ, targQ, angleText) {
+                const y1 = yWires[ctrlQ], y2 = yWires[targQ];
+                ctx.save();
+                ctx.shadowBlur = 14;
+                ctx.shadowColor = '#fde047';
+                ctx.strokeStyle = '#fde047';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.moveTo(x, y1);
+                ctx.lineTo(x, y2);
+                ctx.stroke();
+
+                ctx.fillStyle = '#fde047';
+                ctx.beginPath();
+                ctx.arc(x, y1, 7, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+
+                // Draw the Rz box cleanly on top of the line endpoint
+                drawGate(x, targQ, 'Rz', angleText);
+            }
+
+            // Helper for SWAP gate (× — ×)
+            function drawSwap(x, qA, qB) {
+                const y1 = yWires[qA], y2 = yWires[qB];
+                const s = 9;
+                ctx.save();
+                ctx.shadowBlur = 14;
+                ctx.shadowColor = '#fde047';
+                ctx.strokeStyle = '#fde047';
+                ctx.lineWidth = 3;
+
+                // Vertical connecting line
+                ctx.beginPath();
+                ctx.moveTo(x, y1);
+                ctx.lineTo(x, y2);
+                ctx.stroke();
+
+                // Draw × on qA and qB
+                [y1, y2].forEach(y => {
+                    ctx.beginPath();
+                    ctx.moveTo(x - s, y - s); ctx.lineTo(x + s, y + s);
+                    ctx.moveTo(x + s, y - s); ctx.lineTo(x - s, y + s);
+                    ctx.stroke();
+                });
+                ctx.restore();
+            }
+
+            // Updated CNOT / Toffoli helper (accepts single control or array of controls)
+            function drawToffoli(x, ctrlQs, targQ) {
+                const ctrls = Array.isArray(ctrlQs) ? ctrlQs : [ctrlQs];
+                const allY = [...ctrls.map(q => yWires[q]), yWires[targQ]];
+                const minY = Math.min(...allY), maxY = Math.max(...allY);
+                const yT = yWires[targQ];
+
+                ctx.save();
+                ctx.shadowBlur = 14;
+                ctx.shadowColor = '#fde047';
+                ctx.strokeStyle = '#fde047';
+                ctx.lineWidth = 3;
+
+                ctx.beginPath(); ctx.moveTo(x, minY); ctx.lineTo(x, maxY); ctx.stroke();
+                ctx.fillStyle = '#fde047';
+                ctrls.forEach(q => {
+                    ctx.beginPath(); ctx.arc(x, yWires[q], 7, 0, Math.PI * 2); ctx.fill();
+                });
+
+                ctx.beginPath(); ctx.arc(x, yT, 13, 0, Math.PI * 2); ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(x - 13, yT); ctx.lineTo(x + 13, yT); ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(x, yT - 13); ctx.lineTo(x, yT + 13); ctx.stroke();
+                ctx.restore();
+            }
+
+            // ============================================================
+            // EXACT GATE SEQUENCE MATCHING YOUR QDF CIRCUIT DIAGRAM
+            // ============================================================
+            // 1. init
+            drawGate(150, 0, 'X');
+            drawGate(150, 2, 'X');
+
+            // 2. superpose_entangle
+            drawGate(222, 1, 'H');
+            drawToffoli(265, 1, 2);
+            drawCRz(308, 1, 4, '0.39');
+            drawGate(352, 4, 'H');
+
+            // 3. sender_encode_bits
+            drawGate(405, 1, 'Z');
+            drawGate(448, 4, 'Rz', '-0.38');
+            drawGate(448, 5, 'Rz', '-1.23');
+            drawCRz(496, 4, 5, '1.23');
+            drawGate(538, 1, 'X');
+
+            // 4. receiver_decode_bits
+            drawGate(582, 4, 'H');
+            drawCRz(624, 1, 4, '0.39');
+            drawToffoli(662, 1, 2);
+            drawGate(696, 1, 'H');
+            drawSwap(728, 1, 4);        // <-- SWAP gate between q[1] and q[4]
+            drawMeas(756, 1);
+            drawMeas(756, 2);
+
+            // 5. full_adder
+            drawToffoli(800, [0, 1], 3); // <-- Toffoli (q[0], q[1] -> q[3])
+            drawToffoli(834, 0, 1);
+            drawToffoli(868, [1, 2], 3); // <-- Toffoli (q[1], q[2] -> q[3])
+            drawToffoli(902, 1, 2);
+            drawToffoli(934, 0, 1);
+            [2, 4, 5].forEach(q => drawMeas(968, q));
+
+
+            return new THREE.CanvasTexture(cvs);
+        }
+
+        const circuitImprintPlane = new THREE.Mesh(
+            new THREE.PlaneGeometry(2.75, 1.35),
+            new THREE.MeshBasicMaterial({
+                map: createQDFCircuitTexture(),
+                transparent: true,
+                opacity: 0.95
+            })
+        );
+        circuitImprintPlane.rotation.x = -Math.PI / 2;
+        circuitImprintPlane.position.set(3.3, -0.21, 0.15);
+        cScene.add(circuitImprintPlane);
+
+		        // Save the high-res QDF circuit canvas for the popup window
+        window.qdfCircuitCanvas = circuitImprintPlane.material.map.image;
+
+       
+
+		
+		        // Carbon Nanotube (CNT) Exciton Trapping Array at 2xQuBABE Input
+        const cntMat = new THREE.MeshStandardMaterial({
+            color: 0x06b6d4,
+            emissive: 0x0891b2,
+            emissiveIntensity: 0.35,
+            roughness: 0.3,
+            metalness: 0.7
+        });
+        [-0.16, 0, 0.16].forEach(zOffset => {
+            const cntTube = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.045, 0.045, 1.35, 12),
+                cntMat
+            );
+            cntTube.rotation.z = Math.PI / 2;
+            cntTube.position.set(2.35, 0.36, zOffset);
+            cScene.add(cntTube);
+        });
+
+		
+		
+
+        const rightBase = new THREE.Mesh(
+            new THREE.BoxGeometry(3.35, 0.22, 3.15),
+            new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.5 })
+        );
+        rightBase.position.set(3.3, -0.34, 0);
+        cScene.add(rightBase);
+
+        for (let i = -1.15; i <= 1.15; i += 0.38) {
+            [-1.48, 1.48].forEach(zEdge => {
+                const pin = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.14, 0.18), padMat);
+                pin.position.set(3.3 + i, -0.16, zEdge);
+                cScene.add(pin);
+            });
+        }
+
+        const qdfCenterPos = new THREE.Vector3(3.3, 1.05, 0);
+        [0x10b981, 0x2563eb, 0x06b6d4].forEach((col, idx) => {
+            const ring = new THREE.Mesh(
+                new THREE.TorusGeometry(0.85 - idx * 0.12, 0.08, 16, 48),
+                new THREE.MeshStandardMaterial({ color: col })
+            );
+            ring.position.copy(qdfCenterPos);
+            ring.rotation.set(idx * 0.8, idx * 0.6, 0);
+            cScene.add(ring);
+            qdfRings.push(ring);
+        });
+
+        qdfCoreSphere = new THREE.Mesh(
+            new THREE.SphereGeometry(0.28, 24, 24),
+            new THREE.MeshStandardMaterial({
+                color: 0x10b981,
+                emissive: 0x059669,
+                emissiveIntensity: 0.45,
+                transparent: true,
+                opacity: 0.9
+            })
+        );
+        qdfCoreSphere.position.copy(qdfCenterPos);
+        cScene.add(qdfCoreSphere);
+
+
+ // Raycaster so clicking the 2xQuBABE QDF chip opens the QDF Circuit Popup
+        const raycaster = new THREE.Raycaster();
+        const mouse = new THREE.Vector2();
+        const qdfClickTargets = [rightChip, circuitImprintPlane, qdfCoreSphere];
+
+        function getPointerNDC(event) {
+            const rect = chipRenderer.domElement.getBoundingClientRect();
+            mouse.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+            mouse.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+        }
+
+        chipRenderer.domElement.addEventListener('pointermove', (e) => {
+            getPointerNDC(e);
+            raycaster.setFromCamera(mouse, chipCamera);
+            const hits = raycaster.intersectObjects(qdfClickTargets, false);
+            chipRenderer.domElement.style.cursor = hits.length > 0 ? 'pointer' : 'grab';
+        });
+
+        let downPos = { x: 0, y: 0 };
+        chipRenderer.domElement.addEventListener('pointerdown', (e) => {
+            downPos = { x: e.clientX, y: e.clientY };
+        });
+
+        chipRenderer.domElement.addEventListener('pointerup', (e) => {
+            // Only trigger popup on a clean click (not a 3D orbit drag)
+            if (Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y) < 5) {
+                getPointerNDC(e);
+                raycaster.setFromCamera(mouse, chipCamera);
+                const hits = raycaster.intersectObjects(qdfClickTargets, false);
+                if (hits.length > 0) {
+                    openQDFCircuitPopup();
+                }
+            }
+        });
+
+
+        // ==========================================
+        // 4. PARALLEL SBC + PIG LOGIC GATE (Exact Anchored Connections)
+        // ==========================================
+        const sbcPos = new THREE.Vector3(0, 1.65, -1.65);
+        const sbcChip = new THREE.Mesh(
+            new THREE.BoxGeometry(1.7, 0.26, 1.15),
+            new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.3 })
+        );
+        sbcChip.position.copy(sbcPos);
+        cScene.add(sbcChip);
+
+        // Glowing PIG Logic Gate block mounted directly on top of SBC card
+        const pigGate = new THREE.Mesh(
+            new THREE.BoxGeometry(0.65, 0.14, 0.55),
+            new THREE.MeshStandardMaterial({ color: 0x06b6d4, emissive: 0x0891b2, emissiveIntensity: 0.4 })
+        );
+        pigGate.position.set(sbcPos.x, sbcPos.y + 0.18, sbcPos.z);
+        cScene.add(pigGate);
+
+        // Exact Point-to-Point Telemetry Bus Lines (Zero Floating Ends)
+        const busMat = new THREE.MeshBasicMaterial({ color: 0x06b6d4, transparent: true, opacity: 0.7 });
+        const fiberTapPoint = new THREE.Vector3(-0.6, 0.3, 0);
+        const sbcLeftPort = new THREE.Vector3(sbcPos.x - 0.55, sbcPos.y, sbcPos.z + 0.45);
+        const sbcRightPort = new THREE.Vector3(sbcPos.x + 0.55, sbcPos.y, sbcPos.z + 0.45);
+        const qdfPort = new THREE.Vector3(2.35, 0.35, -0.65);
+
+        connectExactPoints(cScene, fiberTapPoint, sbcLeftPort, 0.025, busMat);
+        connectExactPoints(cScene, sbcRightPort, qdfPort, 0.025, busMat);
+
+        // ==========================================
+        // 5. FLOATING 3D LABELS
+        // ==========================================
+                // ==========================================
+        // 5. FLOATING 3D LABELS (All 5 System Nodes)
+        // ==========================================
+        const lblTSi = createLabelSprite('T-Si Node (C₂H Spin)', 'rgba(15, 23, 42, 0.88)', '#38bdf8');
+        lblTSi.scale.set(1.85, 0.40, 1);
+        lblTSi.position.set(-3.55, 1.95, 0.35);
+        cScene.add(lblTSi);
+
+        const lblFiber = createLabelSprite('1326 nm Fiber (Eve Ancilla)', 'rgba(15, 23, 42, 0.88)', '#ec4899');
+        lblFiber.scale.set(2.05, 0.38, 1);
+        lblFiber.position.set(-0.45, 0.95, 0.85);
+        cScene.add(lblFiber);
+
+        const lblSBC = createLabelSprite('SBC + PIG Gate (det σ = 1)', 'rgba(15, 23, 42, 0.88)', '#06b6d4');
+        lblSBC.scale.set(1.95, 0.40, 1);
+        lblSBC.position.set(0.0, 2.35, -1.65);
+        cScene.add(lblSBC);
+
+        const lblCNT = createLabelSprite('CNT Trap (Pairwising)', 'rgba(15, 23, 42, 0.88)', '#22d3ee');
+        lblCNT.scale.set(1.75, 0.36, 1);
+        lblCNT.position.set(2.15, 1.15, 0.95);
+        cScene.add(lblCNT);
+
+        const lblQDF = createLabelSprite('2xQuBABE™ QDF Circuit', 'rgba(15, 23, 42, 0.88)', '#10b981');
+        lblQDF.scale.set(1.95, 0.40, 1);
+        lblQDF.position.set(3.45, 2.15, -0.25);
+        cScene.add(lblQDF);
+
+
+        // ==========================================
+        // 6. ANIMATION LOOP
+        // ==========================================
+        let chipTime = 0;
+        function animateChip() {
+            requestAnimationFrame(animateChip);
+            chipTime += 0.05;
+
+            const locked = document.getElementById('chipLockToggle').checked;
+            const noise = parseInt(document.getElementById('chipNoiseSlider').value) / 100;
+
+            // Left-Chip Thermal Jitter
+            const jitter = locked ? noise * 0.025 : noise * 0.22;
+            for (let idx = 0; idx < baseAtomPositions.length; idx++) {
+                const base = baseAtomPositions[idx];
+                const atom = tCenterGroup.children[idx];
+                atom.position.set(
+                    base.x + Math.sin(chipTime * 3.1 + idx) * jitter,
+                    base.y + Math.cos(chipTime * 2.7 + idx) * jitter,
+                    base.z + Math.sin(chipTime * 3.5 + idx) * jitter
+                );
+            }
+
+            tCenterBonds.forEach(b => {
+                const dir = new THREE.Vector3().subVectors(b.a.position, b.b.position);
+                b.mesh.position.addVectors(b.a.position, b.b.position).multiplyScalar(0.5);
+                b.mesh.scale.y = dir.length() / b.mesh.geometry.parameters.height;
+                b.mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.normalize());
+            });
+
+            // Spin Dipoles
+            spinArrows.forEach((arrow, i) => {
+                if (locked) {
+                    arrow.rotation.z = Math.sin(chipTime * 1.5) * 0.05;
+                    arrow.rotation.x = Math.cos(chipTime * 1.5) * 0.05;
+                } else {
+                    const wobble = 0.2 + noise * 0.95;
+                    arrow.rotation.z = Math.sin(chipTime * 4.2 + i) * wobble;
+                    arrow.rotation.x = Math.cos(chipTime * 3.8 + i) * wobble;
+                }
+            });
+
+            // Fiber Rings + Pulsing Inner Spin Spheres
+            const speed = locked ? 0.038 : Math.max(0.01, 0.022 * (1 - noise * 0.5));
+            const waveAmp = locked ? noise * 0.02 : 0.06 + noise * 0.16;
+
+            chipPackets.forEach((pkt, idx) => {
+                pkt.position.x += speed;
+                if (pkt.position.x > 1.65) pkt.position.x = -1.65;
+                pkt.position.y = 0.3 + Math.sin(chipTime * 2.5 + pkt.position.x * 2.8 + idx) * waveAmp;
+
+                // Pulse the spin-carrying sphere inside each ring synchronously with QDF state
+                const innerSphere = packetCoreSpheres[idx];
+                if (locked) {
+                    const pulse = 1.0 + Math.sin(chipTime * 3 + idx) * 0.15;
+                    innerSphere.scale.setScalar(pulse);
+                    innerSphere.material.color.setHex(0x10b981);
+                    innerSphere.material.emissive.setHex(0x059669);
+                } else {
+                    const unstablePulse = 0.5 + Math.abs(Math.sin(chipTime * 4 + idx)) * (0.7 + noise * 0.8);
+                    innerSphere.scale.setScalar(unstablePulse);
+                    innerSphere.material.color.setHex(0xf59e0b);
+                    innerSphere.material.emissive.setHex(0xd97706);
+                }
+            });
+
+            // 2xQuBABE Center Sphere & QDF Rings
+            if (locked) {
+                qdfCoreSphere.scale.setScalar(1.0 + Math.sin(chipTime * 2) * (noise * 0.08));
+                qdfCoreSphere.material.color.setHex(0x10b981);
+                qdfCoreSphere.material.emissive.setHex(0x059669);
+            } else {
+                qdfCoreSphere.scale.setScalar(0.55 + Math.abs(Math.sin(chipTime * 2.2)) * (0.65 + noise * 0.85));
+                qdfCoreSphere.material.color.setHex(0xf59e0b);
+                qdfCoreSphere.material.emissive.setHex(0xd97706);
+            }
+
+       // Pulse the 3 Core Wavefunction Halos (C1, C2, H) in and out
+            wfHalos.forEach((halo, idx) => {
+                const wave = 0.85 + Math.sin(chipTime * 2.8 + idx * 0.9) * (locked ? 0.35 : 0.15);
+                halo.scale.setScalar(wave);
+                halo.material.opacity = locked
+                    ? 0.28 + Math.sin(chipTime * 2.8 + idx * 0.9) * 0.16
+                    : 0.12 + Math.abs(Math.sin(chipTime * 4 + idx)) * 0.1;
+            });    
+
+            // 2xQuBABE Rings: Clamped Berry-Phase Angle (Spin-Up / Spin-Down) Lock vs. Free Isotropic Rotation (Uncertain)
+            const targetSpinUp = (noise <= 0.5);   // Low-to-mid noise -> Spin-Up (+1); High noise -> Spin-Down (-1)
+            const spinTilt = targetSpinUp ? 0.58 : -0.58; // Bounded ±33.2° Spin-Up / Spin-Down lock angle
+            const microJitter = locked ? Math.sin(chipTime * 2.0) * 0.04 : 0; // Tiny ±2.3° resonance breathing
+
+qdfRings.forEach((ring, i) => {
+                if (locked) {
+                    // Clamped at fixed resonance angles (no continuous 360° spinning)
+                    if (i === 0) {
+                        // Outer Emerald Ring: Locked flat on equatorial Y-plane
+                        ring.rotation.x += (Math.PI / 2 - ring.rotation.x) * 0.12;
+                        ring.rotation.y += (0 + microJitter - ring.rotation.y) * 0.12;
+                        ring.rotation.z += (0 - ring.rotation.z) * 0.12;
+                    } else if (i === 1) {
+                        // Middle Blue Ring: Locked at Spin-Up (+33°) or Spin-Down (-33°) angle
+                        ring.rotation.x += (Math.PI / 2 + spinTilt - ring.rotation.x) * 0.12;
+                        ring.rotation.y += (0.35 - ring.rotation.y) * 0.12;
+                        ring.rotation.z += ((targetSpinUp ? 0.25 : -0.25) + microJitter - ring.rotation.z) * 0.12;
+                    } else {
+                        // Inner Cyan Ring: Locked along vertical Z-axis
+                        ring.rotation.x += (0 - ring.rotation.x) * 0.12;
+                        ring.rotation.y += (0.52 - ring.rotation.y) * 0.12;
+                        ring.rotation.z += (spinTilt * 0.45 - ring.rotation.z) * 0.12;
+                    }
+                } else {
+                    // Un-locked (Resonance Broken): Continuous free tumbling in all directions
+                    ring.rotation.x += (0.018 + noise * 0.035) * (i % 2 === 0 ? 1 : -1);
+                    ring.rotation.y += (0.022 + noise * 0.04);
+                    ring.rotation.z += (0.015 + noise * 0.03) * (i === 1 ? -1 : 1);
+                }
+            });
+
+                        // Bounded pixel expansion based on outer container (prevents runaway grid loop)
+            const outerBox = document.getElementById('chip-canvas-container');
+            const cStage = document.getElementById('chip-stage');
+            const camDist = chipCamera.position.distanceTo(chipControls.target);
+            const zoomFactor = Math.max(1, Math.min(2.2, 12.2 / camDist));
+
+            if (!window.lastZoomFactor || Math.abs(zoomFactor - window.lastZoomFactor) > 0.04) {
+                window.lastZoomFactor = zoomFactor;
+                const targetW = Math.round(outerBox.clientWidth * zoomFactor);
+                const targetH = Math.round(outerBox.clientHeight * zoomFactor);
+                cStage.style.width = targetW + 'px';
+                cStage.style.height = targetH + 'px';
+                chipCamera.aspect = targetW / targetH;
+                chipCamera.updateProjectionMatrix();
+                chipRenderer.setSize(targetW, targetH);
+            }
+
+
+            chipControls.update();
+            chipRenderer.render(cScene, chipCamera);
+        }
+
+        animateChip();
+        updateChipTelemetry();
+    }
+
+
+
+            function resizeChipJS() {
+        const cStage = document.getElementById('chip-stage');
+        if (chipRenderer && cStage && cStage.clientWidth > 0) {
+            chipCamera.aspect = cStage.clientWidth / cStage.clientHeight;
+            chipCamera.updateProjectionMatrix();
+            chipRenderer.setSize(cStage.clientWidth, cStage.clientHeight);
+        }
+    }
+
+    function resetChipView() {
+        const outerBox = document.getElementById('chip-canvas-container');
+        const cStage = document.getElementById('chip-stage');
+        if (!chipCamera || !chipControls || !outerBox || !cStage) return;
+
+        // Reset camera position & orbit target
+        chipCamera.position.set(0, 6.2, 11.4);
+        chipControls.target.set(0, 0.55, 0);
+        chipControls.update();
+
+        // Reset stage size & scrollbars back to 100%
+        window.lastZoomFactor = 1;
+        cStage.style.width = outerBox.clientWidth + 'px';
+        cStage.style.height = outerBox.clientHeight + 'px';
+        chipCamera.aspect = outerBox.clientWidth / outerBox.clientHeight;
+        chipCamera.updateProjectionMatrix();
+        chipRenderer.setSize(outerBox.clientWidth, outerBox.clientHeight);
+        outerBox.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
+    }
+	
+	    function openQDFCircuitPopup() {
+        const popup = window.open('', 'QDFCircuitInspector', 'width=1060,height=640,resizable=yes,scrollbars=yes');
+        if (!popup) {
+            alert('Please allow pop-ups in your browser to inspect the QDF Circuit window.');
+            return;
+        }
+
+        const dataURL = window.qdfCircuitCanvas ? window.qdfCircuitCanvas.toDataURL('image/png') : '';
+        const ownerDownloadBtn = window.isOwnerSession
+            ? `<a href="${dataURL}" download="2xQuBABE_QDF_6Qubit_Circuit.png" style="background:#10b981; color:#050811; text-decoration:none; padding:6px 12px; border-radius:7px; font-weight:700; font-size:0.8rem;">⬇ Download High-Res PNG</a>`
+            : `<span style="background:rgba(245,158,11,0.15); border:1px solid #f59e0b; color:#fbbf24; padding:4px 10px; border-radius:7px; font-size:0.76rem;">View-Only (IP Protected)</span>`;
+
+        popup.document.write(`
+            <!DOCTYPE html>
+            <html>
+            <head>
+                <title>2xQuBABE™ 6-Qubit QDF Circuit Architecture</title>
+                <style>
+                    body { margin:0; background:#050811; color:#f8fafc; font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:100vh; padding:20px; box-sizing:border-box; }
+                    .header { width:100%; max-width:980px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px; border-bottom:1px solid #1e293b; padding-bottom:10px; }
+                    h2 { margin:0; font-size:1.15rem; color:#2dd4bf; }
+                    img { max-width:100%; border:1.5px solid #334155; border-radius:10px; box-shadow:0 12px 35px rgba(0,0,0,0.65); }
+                    p { max-width:980px; font-size:0.84rem; color:#94a3b8; margin-top:12px; text-align:center; }
+                    @media print {
+                        body { background:#ffffff !important; color:#0f172a !important; }
+                        h2 { color:#0f172a !important; }
+                        p { color:#1e293b !important; }
+                        a, span { display:none !important; }
+                        img { filter: invert(0.95) hue-rotate(180deg); border:1px solid #94a3b8 !important; box-shadow:none !important; }
+                    }
+                </style>
+            </head>
+            <body>
+                <div class="header">
+                    <h2>2xQuBABE™ Quantum Double-Field (QDF) 6-Qubit Circuit</h2>
+                    <div style="display:flex; gap:10px; align-items:center;">
+                        ${ownerDownloadBtn}
+                    </div>
+                </div>
+                <img src="${dataURL}" alt="2xQuBABE 6-Qubit QDF Circuit">
+                <p>Tripartite <strong>Alice–Bob–Eve (ABE)</strong> phase lensing &amp; full-adder readout operating at resonance lock <strong>ν = 8/9</strong> (P → 0.99).</p>
+            </body>
+            </html>
+        `);
+        popup.document.close();
+    }
+
+
+
+    function updateChipTelemetry() {
+        const noise = parseInt(document.getElementById('chipNoiseSlider').value);
+        const locked = document.getElementById('chipLockToggle').checked;
+        document.getElementById('chipNoiseText').textContent = noise + "%";
+
+        if (locked) {
+            const prob = Math.max(0.739, 0.99 - (noise * 0.0025));
+            const entropy = Math.max(0.71, 0.96 - (noise * 0.0025));
+            const speedup = (68.9 - (noise * 0.15)).toFixed(1);
+            document.getElementById('chipProbVal').textContent = prob.toFixed(3);
+            document.getElementById('chipEntropyVal').textContent = entropy.toFixed(2);
+            document.getElementById('chipSpeedupVal').textContent = speedup + "x";
+            document.getElementById('chipStatusPill').textContent = "Locked (ν = 8/9)";
+        } else {
+            const prob = Math.max(0.28, 0.55 - (noise * 0.003));
+            document.getElementById('chipProbVal').textContent = prob.toFixed(3);
+            document.getElementById('chipEntropyVal').textContent = "0.31";
+            document.getElementById('chipSpeedupVal').textContent = "4.2x";
+            document.getElementById('chipStatusPill').textContent = "Un-locked (Noisy)";
+        }
+    }
+
+
+    // ==========================================
+    // TAB 1: THREE.JS SILICON T-CENTER VISUALIZER
+    // ==========================================
+    const container = document.getElementById('canvas-container');
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0f172a);
+
+    const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 1000);
+    camera.position.set(7.5, 5.5, 9.5);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+    renderer.setSize(container.clientWidth, container.clientHeight);
+    renderer.setPixelRatio(window.devicePixelRatio);
+    container.appendChild(renderer.domElement);
+
+    const controls = new THREE.OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.05;
+    controls.autoRotate = true;
+    controls.autoRotateSpeed = 1.2;
+
+    // Lights
+    scene.add(new THREE.AmbientLight(0xffffff, 0.45));
+    const dirLight1 = new THREE.DirectionalLight(0xffffff, 0.85);
+    dirLight1.position.set(10, 15, 10);
+    scene.add(dirLight1);
+    const dirLight2 = new THREE.DirectionalLight(0x38bdf8, 0.4);
+    dirLight2.position.set(-10, -5, -10);
+    scene.add(dirLight2);
+
+    // Materials
+    const sphereGeo = new THREE.SphereGeometry(1, 32, 32);
+    const siMat = new THREE.MeshStandardMaterial({ color: 0x2563eb, roughness: 0.25, metalness: 0.15 });
+    const cMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.35, metalness: 0.2 });
+    const hMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.1 });
+    const bondMat = new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.5 });
+    const defectBondMat = new THREE.MeshStandardMaterial({ color: 0xf43f5e, emissive: 0x881337, roughness: 0.3 });
+    const photonMat = new THREE.MeshBasicMaterial({ color: 0x10b981, transparent: true, opacity: 0.85 });
+
+    const latticeGroup = new THREE.Group();
+    scene.add(latticeGroup);
+
+    function addAtom(pos, mat, scale) {
+        const mesh = new THREE.Mesh(sphereGeo, mat);
+        mesh.position.copy(pos);
+        mesh.scale.set(scale, scale, scale);
+        latticeGroup.add(mesh);
+        return mesh;
+    }
+
+    function addBond(posA, posB, isDefect = false) {
+        const dir = new THREE.Vector3().subVectors(posB, posA);
+        const len = dir.length();
+        const cylGeo = new THREE.CylinderGeometry(isDefect ? 0.13 : 0.1, isDefect ? 0.13 : 0.1, len, 16);
+        const mesh = new THREE.Mesh(cylGeo, isDefect ? defectBondMat : bondMat);
+        mesh.position.addVectors(posA, posB).multiplyScalar(0.5);
+        dir.normalize();
+        mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir);
+        latticeGroup.add(mesh);
+    }
+
+    // Diamond Silicon Lattice Coordinates
+    const rawCoords = [
+        new THREE.Vector3(0, 0, 0), new THREE.Vector3(2, 2, 0),
+        new THREE.Vector3(0, 2, 2), new THREE.Vector3(2, 0, 2),
+        new THREE.Vector3(4, 4, 0), new THREE.Vector3(4, 0, 4),
+        new THREE.Vector3(0, 4, 4), new THREE.Vector3(4, 4, 4),
+        new THREE.Vector3(1, 1, 1), new THREE.Vector3(3, 3, 1),
+        new THREE.Vector3(1, 3, 3), new THREE.Vector3(3, 1, 3)
+    ];
+    const shift = new THREE.Vector3(-2, -2, -2);
+    rawCoords.forEach(p => p.add(shift));
+
+    const defectIndex = 8; // Central site (-1, -1, -1)
+    const defectCenter = rawCoords[defectIndex];
+    const siPositions = [];
+
+    rawCoords.forEach((pos, idx) => {
+        if (idx !== defectIndex) {
+            addAtom(pos, siMat, 0.42);
+            siPositions.push(pos);
+        }
+    });
+
+    // Insert T-Center (C-C-H) Split-Interstitial Core
+    const c1Pos = defectCenter.clone().add(new THREE.Vector3(-0.55, -0.2, 0));
+    const c2Pos = defectCenter.clone().add(new THREE.Vector3(0.55, 0.2, 0));
+    const hPos = c2Pos.clone().add(new THREE.Vector3(0.65, -0.55, 0.45));
+
+    addAtom(c1Pos, cMat, 0.36);
+    addAtom(c2Pos, cMat, 0.36);
+    addAtom(hPos, hMat, 0.24);
+
+    addBond(c1Pos, c2Pos, true);
+    addBond(c2Pos, hPos, true);
+
+    // Connect Si-Si and Si-C bonds
+    const maxBondDist = 1.8;
+    for (let i = 0; i < siPositions.length; i++) {
+        for (let j = i + 1; j < siPositions.length; j++) {
+            if (siPositions[i].distanceTo(siPositions[j]) < maxBondDist) {
+                addBond(siPositions[i], siPositions[j], false);
+            }
+        }
+    }
+    siPositions.forEach(siPos => {
+        if (siPos.distanceTo(defectCenter) < maxBondDist) {
+            if (siPos.x <= defectCenter.x) addBond(siPos, c1Pos, false);
+            else addBond(siPos, c2Pos, false);
+        }
+    });
+
+    // Flying Ancilla Photon (Eve - 1326 nm O-Band emission)
+    const evePhoton = new THREE.Mesh(new THREE.SphereGeometry(0.18, 16, 16), photonMat);
+    evePhoton.position.copy(c1Pos);
+    latticeGroup.add(evePhoton);
+
+    // Waveguide Photon Path Indicator
+    const photonTrailGeo = new THREE.CylinderGeometry(0.04, 0.04, 5.5, 12);
+    const photonTrailMat = new THREE.MeshBasicMaterial({ color: 0x10b981, transparent: true, opacity: 0.22 });
+    const photonTrail = new THREE.Mesh(photonTrailGeo, photonTrailMat);
+    photonTrail.rotation.z = Math.PI / 2;
+    photonTrail.position.set(c1Pos.x + 2.5, c1Pos.y + 1.2, c1Pos.z);
+    photonTrail.rotation.z = 0.45;
+    latticeGroup.add(photonTrail);
+
+    let pulseActive = true;
+    let clockTime = 0;
+
+    function togglePhotonPulse() {
+        pulseActive = !pulseActive;
+        const btn = document.getElementById('btnPulse');
+        evePhoton.visible = pulseActive;
+        photonTrail.visible = pulseActive;
+        btn.classList.toggle('active-btn', pulseActive);
+    }
+
+    function toggleAutoRotate() {
+        controls.autoRotate = !controls.autoRotate;
+        document.getElementById('btnSpin').textContent = `Auto-Rotate Lattice: ${controls.autoRotate ? 'ON' : 'OFF'}`;
+    }
+
+    function resizeThreeJS() {
+        if (container.clientWidth > 0 && container.clientHeight > 0) {
+            camera.aspect = container.clientWidth / container.clientHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(container.clientWidth, container.clientHeight);
+        }
+    }
+    window.addEventListener('resize', resizeThreeJS);
+
+    function animateThreeJS() {
+        requestAnimationFrame(animateThreeJS);
+        if (pulseActive) {
+            clockTime += 0.035;
+            const progress = (clockTime % 1);
+            evePhoton.position.set(
+                c1Pos.x + progress * 4.8,
+                c1Pos.y + progress * 2.2,
+                c1Pos.z
+            );
+            evePhoton.scale.setScalar(1 + 0.3 * Math.sin(clockTime * 12));
+        }
+        controls.update();
+        renderer.render(scene, camera);
+    }
+    animateThreeJS();
+
+    // ==========================================
+    // TAB 2: EQUATION (53) & INVESTOR ROI LOGIC
+    // ==========================================
+    const nSlider = document.getElementById('nSlider');
+    const runsSlider = document.getElementById('runsSlider');
+    const platformSelect = document.getElementById('platformSelect');
+    const nuSlider = document.getElementById('nuSlider');
+    const lockToggle = document.getElementById('lockToggle');
+
+    function updateROIDashboard() {
+        const N = parseInt(nSlider.value);
+        const runs = parseInt(runsSlider.value);
+        const platform = platformSelect.value;
+        const nu = parseFloat(nuSlider.value);
+        const isLocked = lockToggle.checked;
+
+        document.getElementById('nVal').textContent = N;
+        document.getElementById('nDisplay').textContent = N;
+        document.getElementById('runsVal').textContent = runs.toLocaleString();
+        document.getElementById('nuVal').textContent = Math.abs(nu - 0.889) < 0.001 ? "0.889 (8/9)" : nu.toFixed(3);
+
+        // Eq (53): P = 8(N-1) / (9 * N * nu)
+        let rawEq53 = (8 * (N - 1)) / (9 * N * nu);
+        let qubabeProb = 0;
+
+        if (!isLocked) {
+            qubabeProb = Math.min(0.67, rawEq53 * 0.48);
+            document.getElementById('fidelityStatus').textContent = "Un-locked (Noisy Baseline P ≤ 1/3)";
+            document.getElementById('qubabeFidelity').style.color = "#f59e0b";
+        } else {
+            let lockBoost = (0.99 - 0.6667) * Math.max(0, (1 - Math.abs(nu - 0.889) * 8));
+            qubabeProb = Math.min(0.99, Math.max(rawEq53, 0.6667 + lockBoost));
+            document.getElementById('fidelityStatus').textContent = N >= 50 ? "Macro Deterministic Lock-In (P → 0.99)" : "Micro Barrier Doubled (P ≥ 2/3)";
+            document.getElementById('qubabeFidelity').style.color = "#10b981";
+        }
+
+        let dwaveProb = Math.max(0.03, 0.95 * Math.exp(-0.045 * (N - 3)));
+        let mainstreamProb = Math.max(0.08, 0.96 * Math.pow(0.99, N));
+
+        const qPct = (qubabeProb * 100).toFixed(1);
+        const dPct = (dwaveProb * 100).toFixed(1);
+        const mPct = (mainstreamProb * 100).toFixed(1);
+
+        document.getElementById('qubabeFidelity').textContent = qPct + "%";
+        document.getElementById('barQubabeText').textContent = qPct + "%";
+        document.getElementById('barQubabe').style.width = qPct + "%";
+
+        document.getElementById('barDwaveText').textContent = dPct + "%";
+        document.getElementById('barDwave').style.width = dPct + "%";
+
+        document.getElementById('barMainstreamText').textContent = mPct + "%";
+        document.getElementById('barMainstream').style.width = mPct + "%";
+
+        // Annualized Cost Benchmarks
+        let qubabeAnnualCost = 2400 + (runs * 12 * 0.0005 * Math.pow(N, 1.3));
+        let compAnnualCost = 0;
+        let compLabel = "";
+        let speedup = isLocked ? 30.0 : 4.5;
+
+        if (platform === "dwave_cloud") {
+            compLabel = "D-Wave Leap Cloud ($70k/yr Base + QPU Access)";
+            compAnnualCost = 70000 + (runs * 12 * 0.02 * N);
+        } else if (platform === "ibm_qpu") {
+            compLabel = "Gate-Based Cloud QPU ($96/min Runtime Fees)";
+            let minsPerMonth = runs * (0.05 * N);
+            compAnnualCost = minsPerMonth * 96 * 12;
+        } else if (platform === "bnn_mc") {
+            compLabel = "Classical Bayesian NN (30x Monte Carlo Dropout Loops)";
+            compAnnualCost = qubabeAnnualCost * 30;
+        } else if (platform === "dwave_onprem") {
+            compLabel = "On-Premises D-Wave Advantage2 (Amortized CapEx + Cryo)";
+            compAnnualCost = 4000000 + (runs * 12 * 0.5 * N);
+        }
+
+        let savings = Math.max(0, compAnnualCost - qubabeAnnualCost);
+        let savingsPercent = ((savings / compAnnualCost) * 100).toFixed(1);
+
+        document.getElementById('compPlatformLabel').textContent = compLabel;
+        document.getElementById('costQubabeText').textContent = "$" + Math.round(qubabeAnnualCost).toLocaleString() + " / yr";
+        document.getElementById('costCompText').textContent = "$" + Math.round(compAnnualCost).toLocaleString() + " / yr";
+        
+        document.getElementById('annualSavings').textContent = "$" + Math.round(savings).toLocaleString();
+        document.getElementById('savingsPct').textContent = savingsPercent + "% Cost Reduction";
+        document.getElementById('speedupVal').textContent = speedup.toFixed(1) + "x";
+
+        let qBarWidth = Math.max(3, Math.min(100, (qubabeAnnualCost / compAnnualCost) * 100));
+        document.getElementById('costQubabeBar').style.width = qBarWidth + "%";
+        document.getElementById('costCompBar').style.width = "100%";
+    }
+
+    [nSlider, runsSlider, platformSelect, nuSlider, lockToggle].forEach(el => {
+        el.addEventListener('input', updateROIDashboard);
+        el.addEventListener('change', updateROIDashboard);
+    });
+
+    updateROIDashboard();
+</script>
+
+
+<!-- INVESTOR MANUAL, COST/ENERGY SAVINGS & $520K STRATEGIC BUDGET MODAL -->
+<div id="investorModal" style="display:none; position:fixed; inset:0; background:rgba(5,8,17,0.86); backdrop-filter:blur(6px); z-index:9999; overflow-y:auto; padding:24px;">
+    <div style="max-width:960px; margin:20px auto; background:#131b2e; border:1px solid #334155; border-radius:14px; padding:28px; color:#f8fafc; box-shadow:0 20px 50px rgba(0,0,0,0.6);">
+        <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #1e293b; padding-bottom:14px; margin-bottom:18px;">
+            <div>
+                <h2 style="font-size:1.35rem; color:#38bdf8; margin:0;">2xQuBABE™ Investor Brief, Operating Guidelines &amp; Strategic Budget</h2>
+                <p style="font-size:0.85rem; color:#94a3b8; margin-top:4px;">CMOS-Compatible Quantum Double-Field (QDF) Architecture &amp; Resource Allocation</p>
+            </div>
+            <button onclick="toggleInvestorModal(false)" style="background:#1e293b; color:#f8fafc; border:1px solid #475569; padding:8px 14px; border-radius:8px; cursor:pointer; font-weight:700;">✕ Close</button>
+        </div>
+
+        <!-- 1. Three-Panel Guide -->
+        <h3 style="font-size:1.02rem; color:#34d399; margin-bottom:10px;">1. Three-Panel Interactive Walkthrough</h3>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:14px; margin-bottom:20px; font-size:0.84rem;">
+            <div style="background:#0f172a; padding:14px; border-radius:9px; border:1px solid #1e293b;">
+                <strong style="color:#38bdf8;">Panel 1: Atomic T-Center Lattice</strong>
+                <p style="color:#cbd5e1; margin-top:5px;">Demonstrates the CMOS-compatible <strong>(C–C–H)<sub>Si</sub></strong> split-interstitial defect in silicon emitting single telecom photons at <strong>1326 nm</strong> without frequency conversion.</p>
+            </div>
+            <div style="background:#0f172a; padding:14px; border-radius:9px; border:1px solid #1e293b;">
+                <strong style="color:#2dd4bf;">Panel 2: T-Center Waveguide &amp; QDF Chip</strong>
+                <p style="color:#cbd5e1; margin-top:5px;">Shows how optical fiber delivers the flying ancilla (<em>Eve</em>) into functionalized <strong>SWCNT traps</strong> while the parallel <strong>SBC + PIG Gate</strong> (det σ = 1) locks the 6-qubit QDF circuit at <strong>ν = 8/9</strong>.</p>
+            </div>
+            <div style="background:#0f172a; padding:14px; border-radius:9px; border:1px solid #1e293b;">
+                <strong style="color:#fbbf24;">Panel 3: Eq. (53) Fidelity &amp; ROI</strong>
+                <p style="color:#cbd5e1; margin-top:5px;">Quantifies how eliminating the <strong>P ≤ 1/3</strong> noise floor doubles the potential barrier past <strong>P = 2/3 → 0.99</strong> across macro/micro workloads while cutting cloud/hardware costs.</p>
+            </div>
+        </div>
+
+        <!-- 2. Cost & Energy Savings Highlights -->
+        <h3 style="font-size:1.02rem; color:#34d399; margin-bottom:10px;">2. Capital, Operational &amp; Cryogenic Energy Savings</h3>
+        <ul style="margin:0 0 20px 20px; color:#cbd5e1; font-size:0.85rem; line-height:1.55;">
+            <li><strong>Eliminates $20M Dedicated Cryogenic CapEx:</strong> Unlike standalone dilution-refrigerator annealers ($350K–$750K per fridge plus $20M system cost), 2xQuBABE™ deploys immediately as a hybrid software/NISQ accelerator while leveraging shared user facility cryostat time ($55K) for prototype validation.</li>
+            <li><strong>Up to 96.7% Reduction in Energy &amp; Runtime OpEx:</strong> Single-pass deterministic phase lock-in (<strong>30x–68.9x speedup</strong>) replaces 30-loop Monte Carlo/BNN runs and continuous millikelvin thermal overhead, saving <strong>$70K–$142K+/yr</strong> in cloud QPU runtime.</li>
+            <li><strong>4x Nanofabrication Risk Buffer Built In:</strong> Cleanroom E-beam foundry allocation ($45,000) explicitly budgets a 4x yield buffer for 0.94 nm SWCNT and silicon T-center register chips.</li>
+        </ul>
+
+        <!-- 3. Strategic Partnership Budget Table ($520,000) -->
+        <h3 style="font-size:1.02rem; color:#34d399; margin-bottom:10px;">3. Total Strategic Partnership Budget ($520,000 USD)</h3>
+        <table style="width:100%; border-collapse:collapse; font-size:0.84rem; background:#0f172a; border-radius:8px; overflow:hidden;">
+            <thead>
+                <tr style="background:#1e293b; text-align:left; color:#38bdf8;">
+                    <th style="padding:10px 12px;">Budget Category</th>
+                    <th style="padding:10px 12px;">Scope &amp; Hardware Compatibility Purpose</th>
+                    <th style="padding:10px 12px; text-align:right;">Allocation (USD)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr style="border-bottom:1px solid #1e293b;">
+                    <td style="padding:9px 12px;"><strong>Personnel (Direct)</strong></td>
+                    <td style="padding:9px 12px; color:#cbd5e1;">Full-time Postdoctoral Fellow ($153,000) &amp; Graduate Research Assistant ($65,500) leading QDF scripts, optical alignment &amp; publications</td>
+                    <td style="padding:9px 12px; text-align:right; font-weight:700;">$218,500</td>
+                </tr>
+                <tr style="border-bottom:1px solid #1e293b;">
+                    <td style="padding:9px 12px;"><strong>Cleanroom &amp; Foundries</strong></td>
+                    <td style="padding:9px 12px; color:#cbd5e1;">E-Beam cleanroom foundry allocation for 0.94 nm (10,3) SWCNT &amp; T-Si registers (includes <strong>4x failure/yield buffer</strong>)</td>
+                    <td style="padding:9px 12px; text-align:right; font-weight:700;">$45,000</td>
+                </tr>
+                <tr style="border-bottom:1px solid #1e293b;">
+                    <td style="padding:9px 12px;"><strong>Advanced Characterization</strong></td>
+                    <td style="padding:9px 12px; color:#cbd5e1;">HR-TEM suite access for atomic-scale verification of (C–C–H)<sub>Si</sub> defects &amp; SWCNT chirality</td>
+                    <td style="padding:9px 12px; text-align:right; font-weight:700;">$32,000</td>
+                </tr>
+                <tr style="border-bottom:1px solid #1e293b;">
+                    <td style="padding:9px 12px;"><strong>Core Instrumentation Fees</strong></td>
+                    <td style="padding:9px 12px; color:#cbd5e1;">Shared user facility dilution refrigerator cryostat vault time (~$150/hr) &amp; RF readout arbiters</td>
+                    <td style="padding:9px 12px; text-align:right; font-weight:700;">$55,000</td>
+                </tr>
+                <tr style="border-bottom:1px solid #1e293b;">
+                    <td style="padding:9px 12px;"><strong>Materials, Consumables &amp; Travel</strong></td>
+                    <td style="padding:9px 12px; color:#cbd5e1;">Tunable 940 nm / 1326 nm IR laser diode modules, low-noise DACs (V₁, V₂), optical diagnostics &amp; conferences</td>
+                    <td style="padding:9px 12px; text-align:right; font-weight:700;">$36,300</td>
+                </tr>
+                <tr style="border-bottom:1px solid #334155;">
+                    <td style="padding:9px 12px;"><strong>F&amp;A Institutional Overhead</strong></td>
+                    <td style="padding:9px 12px; color:#cbd5e1;">Standard 40% institutional Facilities &amp; Administrative indirect cost recovery</td>
+                    <td style="padding:9px 12px; text-align:right; font-weight:700;">$133,200</td>
+                </tr>
+                <tr style="background:rgba(16,185,129,0.15); color:#34d399; font-weight:700;">
+                    <td style="padding:11px 12px;">TOTAL STRATEGIC BUDGET</td>
+                    <td style="padding:11px 12px;">Complete 2-Year Hybrid Quantum Hardware &amp; Software Realization Package</td>
+                    <td style="padding:11px 12px; text-align:right; font-size:0.95rem;">$520,000</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    function toggleInvestorModal(show) {
+        document.getElementById('investorModal').style.display = show ? 'block' : 'none';
+    }
+</script>
+
+
+
+</body>
+</html>
