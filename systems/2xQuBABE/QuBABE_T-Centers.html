@@ -377,6 +377,56 @@
         opacity: 0.14 !important;
         color: #0f172a !important;
     }
+	
+	
+	    /* When printing the Investor Manual modal, hide the main dashboard so only the clean white brief prints */
+    body.printing-modal .wrapper {
+        display: none !important;
+    }
+    body.printing-modal #investorModal {
+        display: block !important;
+        position: static !important;
+        inset: auto !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+        overflow: visible !important;
+    }
+    body.printing-modal #investorModal > div {
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 12px !important;
+        background: #ffffff !important;
+        border: none !important;
+        box-shadow: none !important;
+    }
+    body.printing-modal #investorModal button {
+        display: none !important;
+    }
+    body.printing-modal #investorModal table,
+    body.printing-modal #investorModal th,
+    body.printing-modal #investorModal td,
+    body.printing-modal #investorModal tr {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        border: 1px solid #94a3b8 !important;
+    }
+    body.printing-modal #investorModal h2,
+    body.printing-modal #investorModal h3,
+    body.printing-modal #investorModal strong,
+    body.printing-modal #investorModal p,
+    body.printing-modal #investorModal li {
+        color: #0f172a !important;
+        -webkit-text-fill-color: #0f172a !important;
+    }
+
+	    body.printing-modal #investorModal div[style] {
+        background: #ffffff !important;
+        background-color: #ffffff !important;
+        color: #0f172a !important;
+        border-color: #94a3b8 !important;
+    }
+
+	
 </style>
 
 	
@@ -421,8 +471,15 @@
         </p>
 		        <input type="text" id="recipientInput" placeholder="Recipient Name / Firm (e.g., Alex Vance, Apex Ventures)"
                style="width:100%; padding:11px 14px; border-radius:8px; border:1px solid #475569; background:#0b0f19; color:#f8fafc; font-size:0.9rem; margin-bottom:10px; outline:none;">
-        <input type="password" id="passInput" placeholder="Enter Access Passphrase..." onkeydown="if(event.key==='Enter') verifyAccess()"
-               style="width:100%; padding:11px 14px; border-radius:8px; border:1px solid #475569; background:#0b0f19; color:#f8fafc; font-size:0.95rem; margin-bottom:12px; outline:none;">
+                <div style="position:relative; width:100%; margin-bottom:12px;">
+            <input type="password" id="passInput" placeholder="Enter Access Passphrase..." onkeydown="if(event.key==='Enter') verifyAccess()"
+                   style="width:100%; padding:11px 42px 11px 14px; border-radius:8px; border:1px solid #475569; background:#0b0f19; color:#f8fafc; font-size:0.95rem; outline:none;">
+            <button type="button" onclick="togglePassVisibility()" title="Show / Hide Passphrase"
+                    style="position:absolute; right:10px; top:50%; transform:translateY(-50%); background:transparent; border:none; color:#94a3b8; font-size:1.1rem; cursor:pointer; padding:4px;">
+                👁
+            </button>
+        </div>
+
         <button onclick="verifyAccess()" style="width:100%; padding:11px; border-radius:8px; border:none; background:linear-gradient(90deg, #06b6d4, #10b981); color:#050811; font-weight:700; font-size:0.95rem; cursor:pointer;">
             Unlock Investor Demo
         </button>
@@ -446,7 +503,25 @@
             <button class="tab-btn" onclick="switchTab('roi', this)">3. Eq. (53) Fidelity & Investor ROI</button>
 			            <button class="tab-btn" style="background: rgba(245, 158, 11, 0.18); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.45);" onclick="toggleInvestorModal(true)">? Investor Manual &amp; Budget</button>
         </div>
+		<button id="ownerWmToggleBtn" class="tab-btn" style="display:none; background:rgba(56,189,248,0.15); color:#38bdf8; border:1px solid rgba(56,189,248,0.45);" onclick="toggleOwnerWatermark()">👁 Watermark: OFF</button>
     </div>
+	
+	        <div class="header-title" style="display:flex; align-items:center; gap:14px;">
+            <a href="https://phibal12.github.io/QFLC-Dashboard/systems/2xQuBABE/QuBABE_CNT-Lattice-QDF_Demo-v1"
+               target="_blank"
+               rel="noopener noreferrer"
+               title="Launch Public 2xQuBABE™ Macro/Microscopic Sampling Simulator Benchmark"
+               style="display:flex; align-items:center; text-decoration:none; border-radius:11px; padding:3px; border:1.5px solid rgba(56,189,248,0.45); background:#050811; box-shadow:0 0 16px rgba(6,182,212,0.28); transition:transform 0.2s ease;"
+               onmouseover="this.style.transform='scale(1.06)'"
+               onmouseout="this.style.transform='scale(1.0)'">
+                <img src="2xQuBABE_sys_logo.png" alt="2xQuBABE™ ΨΦ Benchmark Seal" style="height:68px; width:auto; border-radius:7px; display:block;">
+            </a>
+            <div>
+                <h1>2xQuBABE™ Investor Presentation Suite</h1>
+                <p>CMOS Silicon T-Center Hardware Core &amp; Equation (53) Quantum Double-Field (QDF) ROI Engine • <a href="https://phibal12.github.io/QFLC-Dashboard/systems/2xQuBABE/QuBABE_CNT-Lattice-QDF_Demo-v1" target="_blank" style="color:#38bdf8; text-decoration:none; font-weight:600;">Open Public 2xQuBABE™ Benchmark ↗</a></p>
+            </div>
+        </div>
+
 
     <!-- TAB 1: 3D SILICON T-CENTER & 2xQuBABE ARCHITECTURE -->
     <div id="tab-hardware" class="tab-panel active">
@@ -463,11 +538,13 @@
                     </div>
                 </div>
                 <div class="legend-row">
-                    <div class="legend-item"><div class="dot" style="background:#2563eb;"></div> Silicon Matrix (Si)</div>
-                    <div class="legend-item"><div class="dot" style="background:#374151; border:1px solid #94a3b8;"></div> Carbon Split-Pair (C₂)</div>
-                    <div class="legend-item"><div class="dot" style="background:#f8fafc;"></div> Hydrogen Bond (H)</div>
-                    <div class="legend-item"><div class="dot" style="background:#10b981;"></div> 1326 nm Ancilla Photon (Eve)</div>
-                </div>
+    <div class="legend-item"><div class="dot" style="background:#3b82f6;"></div> T-Center Spin &amp; Micro-Ring</div>
+    <div class="legend-item"><div class="dot" style="background:#f59e0b;"></div> Spin Dipole / 4 Stark Pads</div>
+    <div class="legend-item"><div class="dot" style="background:#ec4899;"></div> 1326 nm Eve Photon Packets</div>
+    <div class="legend-item"><div class="dot" style="background:#f43f5e;"></div> 940 nm IR Pump &amp; Condensate</div>
+    <div class="legend-item"><div class="dot" style="background:#06b6d4;"></div> Cryostat (&lt; 4 K) &amp; SBC + PIG</div>
+    <div class="legend-item"><div class="dot" style="background:#10b981;"></div> QDF Tripartite Lensing Rings</div>
+</div>
                 <div class="hw-controls">
                     <button class="action-btn active-btn" id="btnPulse" onclick="togglePhotonPulse()">Toggle 1326 nm Eve Photon Pulse</button>
                     <button class="action-btn" id="btnSpin" onclick="toggleAutoRotate()">Auto-Rotate Lattice: ON</button>
@@ -530,7 +607,7 @@
         <div class="grid-hw">
                         <div class="card" style="min-width: 0;">
                 <h2>
-                    <span>CMOS Photonic Interconnect: T-Center Chip → 2xQuBABE™ QDF</span>
+                    <span>CMOS Photonic Interconnect: T-Center Chip → 2xQuBABE™ QDF [Hybrid Model by Dr. P. B. Alipour]</span>
                     <div style="display:flex; gap:8px; align-items:center;">
                         <button class="action-btn" style="padding:3px 10px; font-size:0.75rem;" onclick="resetChipView()">↺ Reset View</button>
                         <span class="pill">1326 nm Fiber Link</span>
@@ -540,7 +617,7 @@
                                                                <div id="chip-canvas-container" style="width:100%; height:440px; border-radius:10px; background:#f8fafc; border:1px solid #1e293b; position:relative; overflow:auto;">
                     <!-- Teal Pipeline Banner (z-index: 10) -->
                     <div class="canvas-overlay" style="position:sticky; top:6px; left:8px; width:fit-content; max-width:94%; z-index:10; padding:6px 11px; font-size:0.75rem; background: rgba(13, 45, 56, 0.95); border: 1.5px solid #14b8a6; color: #f0fdfa; box-shadow: 0 4px 12px rgba(0,0,0,0.35);">
-                        <strong style="color: #fb923c;">Pipeline:</strong> T-Si Spin Source → <strong>1326 nm Fiber (Eve Ancilla)</strong> → <strong>CNT Trap (Pairwising)</strong> &amp; Parallel <strong>SBC + PIG</strong> → <strong style="color: #2dd4bf;">2xQuBABE™ QDF Circuit</strong> <span style="color:#fde047;">(Click QDF Chip to Inspect Circuit)</span>
+                        <strong style="color: #fb923c;">Pipeline:</strong> T-Si Spin Source → <strong>1326 nm Fiber (Eve Ancilla)</strong> → <strong>CNT Trap (Pairwising)</strong> &amp; Parallel <strong>SBC + PIG</strong> → <strong style="color: #2dd4bf;">2xQuBABE™ QDF Circuit</strong> <span style="color:#fde047;">(Click on the QDF Chip to Inspect Circuit)  </span> • [Right-click to pan]
                     </div>
 
                     
@@ -595,7 +672,10 @@
                     <strong>2xQuBABE™ Hybrid Architecture Story:</strong>
                     <ul style="margin: 6px 0 0 18px; color: #cbd5e1; font-size: 0.81rem; line-height: 1.45;">
                         <li><strong>Ancilla Delivery (Eve):</strong> The left Silicon T-Center node emits single <strong>1326 nm O-band photons</strong> into standard optical fiber to deliver the flying ancilla qubit (<em>Eve</em>).</li>
-                        <li><strong>CNT Pairwising &amp; SBC Monitoring:</strong> Functionalized <strong>Carbon Nanotubes (CNTs)</strong> trap and pairwise excitations (|κ²|ρ ≤ 2) at the 2xQuBABE™ input while the parallel <strong>SBC + PIG Gate</strong> enforces symplectic stability (det σ = 1).</li>
+						<li><strong>Micro-Ring Cavity &amp; Gold Stark Contacts:</strong> The on-chip <strong>silicon micro-ring resonator</strong> enhances 1326 nm photon extraction (Purcell effect) into the fiber, while the <strong>4 gold metal pads</strong> apply local Stark-tuning fields and microwave pulses to control the T-center spins.</li>
+						<li><strong>940 nm IR Laser Pump &amp; CNT Trapping:</strong> A focused <strong>940 nm IR laser pump</strong> excites the (10,3) SWCNT array (κ²Ψ → Φ), forming a localized exciton condensate halo (|κ²|ρ ≤ 2) that traps and pairwises incoming excitations for QDF readout.</li>
+						<li><strong>Cryostat (&lt; 4 K) &amp; Parallel SBC + PIG Gate:</strong> The cylindrical <strong>&lt; 1 to 4 K cryostat chamber</strong> suppresses thermal decoherence while the coupled <strong>Symplectic Balancer Card (SBC) + PIG gate</strong> monitors particle flow and enforces phase-space invariance (det σ = 1) in real time.</li>
+                        <li><strong>Cryogenic Feed Pipeline &amp; Parallel SBC Monitoring:</strong> The <strong>&lt; 1 K cryostat</strong> supplies slowed particles via a secondary cryogenic feed conduit directly into the <strong>CNT trap</strong> (merging with the 1326 nm <em>Eve</em> ancilla), while the parallel <strong>SBC + PIG gate</strong> monitors particle flow and enforces symplectic balance (det σ = 1).</li>
                         <li><strong>QDF Circuit Readout:</strong> The <strong>2xQuBABE™ QDF co-processor</strong> decodes tripartite <em>Alice–Bob–Eve</em> entanglement at resonance <strong>ν = 8/9</strong>, locking state certainty at <strong>P → 0.99</strong>.</li>
                     </ul>
                 </div>
@@ -758,6 +838,11 @@
     // ACCESS GATE & ROLE-BASED DOWNLOAD CONTROL
     // ==========================================
     window.isOwnerSession = false;
+	
+	function togglePassVisibility() {
+        const inp = document.getElementById('passInput');
+        inp.type = (inp.type === 'password') ? 'text' : 'password';
+    }
 
     async function sha256Hex(str) {
         const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
@@ -792,14 +877,38 @@
 
 
     }
+	
+        function logVisitToEmail(recipientName, roleLabel) {
+        const now = new Date();
+        const isoTime = now.toISOString();
+        const localTime = now.toLocaleString('en-CA', { timeZoneName: 'short' });
+        const csvRow = `"${isoTime}","${localTime}","${recipientName.replace(/"/g, '""')}","${roleLabel}","${window.location.href}"`;
 
+        const formData = new FormData();
+        formData.append("name", recipientName);
+        formData.append("email", "philipbaback_orbsix@msn.com"); // Satisfies 'email' required field in FormSubmit
+        formData.append("message", `Access: ${roleLabel} | Local: ${localTime} | UTC: ${isoTime} | CSV: ${csvRow}`);
+
+        fetch("https://formsubmit.cloud" + "/f/5f7c0985-705e-48c8-97e8-4332f6c6ab65/", {
+            method: "POST",
+            headers: { "Accept": "application/json" },
+            body: formData,
+            keepalive: true
+        }).catch(() => {});
+    }
+
+
+	
+	
     async function verifyAccess() {
         const val = document.getElementById('passInput').value.trim();
         const rawRecipient = document.getElementById('recipientInput')?.value.trim() || '';
 
         if (val === "Alipour-QFLC-Owner") {
             window.isOwnerSession = true;
+			const ownerLabel = rawRecipient || "DR. PHILIP B. ALIPOUR (OWNER)";
             populateWatermarks(rawRecipient || "DR. PHILIP B. ALIPOUR (OWNER)");
+			logVisitToEmail(ownerLabel, "OWNER ADMIN");   // Log entry and report to owner via email
             unlockPortal("OWNER ADMIN");
         } else if (val === "QuBABE-VIP-2026") {
             if (!rawRecipient) {
@@ -810,6 +919,7 @@
             }
             window.isOwnerSession = false;
             populateWatermarks(rawRecipient);
+			logVisitToEmail(rawRecipient, "INVESTOR VIEW-ONLY"); // Log entry and report to owner via email
             unlockPortal("INVESTOR VIEW-ONLY");
         } else {
             const err = document.getElementById('authError');
@@ -817,11 +927,20 @@
             err.style.display = 'block';
         }
     }
+	
+			function toggleOwnerWatermark() {
+        const wm = document.getElementById('ipWatermark');
+        const btn = document.getElementById('ownerWmToggleBtn');
+        const isHidden = (wm.style.display === 'none');
+        wm.style.display = isHidden ? 'block' : 'none';
+        btn.textContent = isHidden ? '👁 Watermark: ON' : '👁 Watermark: OFF';
+    }
 
 
        function unlockPortal(roleLabel) {
         document.getElementById('authGate').style.display = 'none';
         document.getElementById('ipWatermark').style.display = 'block';
+
 
         if (!window.isOwnerSession) {
             // Deter right-click, saving, and PrintScreen / Snipping shortcuts
@@ -842,12 +961,14 @@
             window.addEventListener('blur', () => {
                 document.getElementById('blurShield').style.display = 'flex';
             });
-        }
+        } else { 
+		    document.getElementById('ipWatermark').style.display = 'none';
+            document.getElementById('ownerWmToggleBtn').style.display = 'inline-block';
+			}
+	
     }
 
-
-
-
+		    
 
     // ==========================================
     // TAB NAVIGATION LOGIC
@@ -868,7 +989,7 @@
 
     // Add Chip-to-Chip 3D Scene & Live Telemetry Logic:
         let chipRenderer, chipCamera, chipControls;
-    let chipPackets = [], packetCoreSpheres = [], qdfRings = [], spinArrows = [], tCenterBonds = [], baseAtomPositions = []; wfHalos = [];
+                let chipPackets = [], packetCoreSpheres = [], qdfRings = [], spinArrows = [], tCenterBonds = [], baseAtomPositions = [], wfHalos = [], cryoParticles = [], cryoFeedParticles = [];
     let tCenterGroup, qdfCoreSphere;
 
     function createLabelSprite(text, bgColor = 'rgba(15, 23, 42, 0.88)', borderColor = '#38bdf8') {
@@ -907,6 +1028,10 @@
         scene.add(mesh);
         return mesh;
     }
+	
+	
+	
+	
 
     function initChipScene() {
         window.chipInitialized = true;
@@ -1000,15 +1125,18 @@
 
                // Exact Blueprint: [Si] \ [C1] — [C2] — [H] / [Si]
                 // Separated 7-Atom T-Center: [Si] \ [C1] — [C2] — [H] / [Si] (Zero Visual Overlap)
+                                // Guaranteed Screen-Separated 7-Atom T-Center: [Si] \ [C1] — [C2] — [H] / [Si]
         const atomCoords = [
-            new THREE.Vector3(-0.24, 0.05, 0.0),     // 0: Central Carbon 1 (Blue Electron Spin)
-            new THREE.Vector3(0.24, 0.05, 0.0),      // 1: Central Carbon 2
-            new THREE.Vector3(-0.72, 0.52, 0.45),    // 2: Si Top-Left-Front
-            new THREE.Vector3(-0.72, -0.45, -0.35),  // 3: Si Bottom-Left-Back
-            new THREE.Vector3(0.65, 0.56, -0.48),    // 4: Si Top-Right-Back (Shifted in Z to separate)
-            new THREE.Vector3(0.65, -0.45, 0.45),    // 5: Si Bottom-Right-Front
-            new THREE.Vector3(0.78, 0.05, 0.0)       // 6: Hydrogen extending right ([C2] — [H])
+            new THREE.Vector3(-0.24, 0.05, 0.0),    // 0: Central Carbon 1 (Blue Electron Spin)
+            new THREE.Vector3(0.24, 0.05, 0.0),     // 1: Central Carbon 2
+            new THREE.Vector3(-0.78, 0.50, 0.12),   // 2: Si Top-Left
+            new THREE.Vector3(-0.78, -0.45, -0.12), // 3: Si Bottom-Left (Strictly on the LEFT)
+            new THREE.Vector3(0.78, 0.50, -0.12),   // 4: Si Top-Right
+            new THREE.Vector3(0.78, -0.45, 0.12),   // 5: Si Bottom-Right (Strictly on the RIGHT)
+            new THREE.Vector3(0.84, 0.02, 0.0)      // 6: Hydrogen extending right ([C2] — [H])
         ];
+
+
 
         const atomColors = [0x0ea5e9, 0x0284c7, 0x64748b, 0x64748b, 0x64748b, 0x64748b, 0xf59e0b];
         const atomMeshes = [];
@@ -1528,7 +1656,119 @@
         const qdfPort = new THREE.Vector3(2.35, 0.35, -0.65);
 
         connectExactPoints(cScene, fiberTapPoint, sbcLeftPort, 0.025, busMat);
+		
+		
+		
         connectExactPoints(cScene, sbcRightPort, qdfPort, 0.025, busMat);
+		
+		        // ==========================================
+        // 4b. CYLINDRICAL CYAN CRYOSTAT TANK (< 1 K) BEHIND SBC
+        // ==========================================
+        const cryoPos = new THREE.Vector3(0, 1.35, -3.55);
+                // Make cylinder wall clearer so inner particles shine brightly
+        const cryoMat = new THREE.MeshStandardMaterial({
+            color: 0x06b6d4,
+            emissive: 0x0891b2,
+            emissiveIntensity: 0.2,
+            roughness: 0.2,
+            metalness: 0.4,
+            transparent: true,
+            opacity: 0.24,
+            depthWrite: false
+        });
+
+
+        // Main Cylindrical Cryostat Chamber
+        const cryoTank = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.68, 0.68, 2.35, 28),
+            cryoMat
+        );
+        cryoTank.position.copy(cryoPos);
+        cScene.add(cryoTank);
+		
+		        // Bottom Particles Inside the Cryostat Cylinder (< 1 K Interaction Zone)
+               const cryoPktGeo = new THREE.SphereGeometry(0.075, 14, 14);
+        for (let i = 0; i < 14; i++) {
+            const angle = (i / 14) * Math.PI * 2 * 2.3;
+            const r = 0.14 + (i % 4) * 0.11;
+            const pMesh = new THREE.Mesh(
+                cryoPktGeo,
+                new THREE.MeshStandardMaterial({
+                    color: 0x00ffff,
+                    emissive: 0x00e5ff,
+                    emissiveIntensity: 1.4, // High glow inside cryostat
+                    roughness: 0.1
+                })
+            );
+            const baseX = cryoPos.x + Math.cos(angle) * r;
+            const baseZ = cryoPos.z + Math.sin(angle) * r;
+            const floorY = cryoPos.y - 0.96;
+            pMesh.position.set(baseX, floorY, baseZ);
+            cScene.add(pMesh);
+            cryoParticles.push({
+                mesh: pMesh,
+                baseX: baseX,
+                baseZ: baseZ,
+                floorY: floorY,
+                phase: i * 0.85,
+                freq: 2.4 + (i % 5) * 0.4
+            });
+        }
+
+
+
+        // Upper & Lower Vacuum Flanges
+        const flangeMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.7, roughness: 0.3 });
+        [1.15, -1.15].forEach(yOff => {
+            const flange = new THREE.Mesh(new THREE.CylinderGeometry(0.78, 0.78, 0.14, 28), flangeMat);
+            flange.position.set(cryoPos.x, cryoPos.y + yOff, cryoPos.z);
+            cScene.add(flange);
+        });
+
+        // Direct Thermal/Telemetry Conduit Connecting Cryostat Tank to SBC Card
+        const cryoFrontPort = new THREE.Vector3(cryoPos.x, sbcPos.y, cryoPos.z + 0.68);
+        const sbcBackPort = new THREE.Vector3(sbcPos.x, sbcPos.y, sbcPos.z - 0.55);
+        connectExactPoints(cScene, cryoFrontPort, sbcBackPort, 0.055, busMat);
+
+		        // Secondary Cryogenic Feed Pipeline: Cryostat (< 1 K) -> CNT Trapping Array
+        const cryoFeedMat = new THREE.MeshStandardMaterial({
+            color: 0x14b8a6,
+            emissive: 0x0f766e,
+            emissiveIntensity: 0.35,
+            transparent: true,
+            opacity: 0.72
+        });
+        const cryoFeedStart = new THREE.Vector3(cryoPos.x + 0.55, 0.52, cryoPos.z + 0.42);
+        const cntFeedPort = new THREE.Vector3(2.05, 0.38, -0.22);
+        connectExactPoints(cScene, cryoFeedStart, cntFeedPort, 0.045, cryoFeedMat);
+
+        // Parallel SBC Sensor Tap Monitoring the Cryogenic Feed Line (det σ = 1)
+        const feedMidpoint = new THREE.Vector3().addVectors(cryoFeedStart, cntFeedPort).multiplyScalar(0.5);
+        connectExactPoints(cScene, sbcRightPort, feedMidpoint, 0.024, busMat);
+        // Animated Particles Traveling Along Cryostat -> CNT Feed Conduit
+        window.cryoFeedStart = cryoFeedStart;
+        window.cntFeedPort = cntFeedPort;
+        const feedPktGeo = new THREE.SphereGeometry(0.058, 12, 12);
+
+        for (let i = 0; i < 4; i++) {
+            const isTeal = (i % 2 === 0);
+            const fMesh = new THREE.Mesh(
+                feedPktGeo,
+                new THREE.MeshStandardMaterial({
+                    color: isTeal ? 0x14b8a6 : 0xf97316,
+                    emissive: isTeal ? 0x0f766e : 0xc2410c,
+                    emissiveIntensity: 0.9,
+                    roughness: 0.15
+                })
+            );
+            cScene.add(fMesh);
+            cryoFeedParticles.push({
+                mesh: fMesh,
+                progress: i * 0.25, // Evenly spaced along the feed line
+                isTeal: isTeal
+            });
+        }
+
 
         // ==========================================
         // 5. FLOATING 3D LABELS
@@ -1570,6 +1810,10 @@
         // Shift lblQDF slightly right so all 6 floating labels have clean breathing room
         lblQDF.position.set(3.75, 2.15, -0.25);
 
+        const lblCryo = createLabelSprite('Cryostat (< 4 K)', 'rgba(15, 23, 42, 0.90)', '#22d3ee');
+        lblCryo.scale.set(1.65, 0.36, 1);
+        lblCryo.position.set(0.0, 2.95, -3.55);
+        cScene.add(lblCryo);
 
 
         // ==========================================
@@ -1587,7 +1831,7 @@
             const jitter = locked ? noise * 0.025 : noise * 0.22;
             for (let idx = 0; idx < baseAtomPositions.length; idx++) {
                 const base = baseAtomPositions[idx];
-                const atom = tCenterGroup.children[idx];
+                const atom = atomMeshes[idx];
                 atom.position.set(
                     base.x + Math.sin(chipTime * 3.1 + idx) * jitter,
                     base.y + Math.cos(chipTime * 2.7 + idx) * jitter,
@@ -1717,6 +1961,62 @@ qdfRings.forEach((ring, i) => {
             cntCondensateHalo.material.opacity = locked ? 0.28 : 0.18;
             irBeam.material.opacity = locked ? 0.45 + Math.sin(chipTime * 6) * 0.1 : 0.2;
 
+            // Cryostat Bottom Particles: High Thermal Bounce (Uncertain) -> Settled Cyan Resonance (Locked)
+                        // Cryostat Particles: Bright Cyan (Locked, scales bounce with noise) vs. Bright Red/Green Mix (Un-locked)
+            cryoParticles.forEach((p, idx) => {
+                                if (locked) {
+                    // Calm superfluid settle at 0% noise; scales up bouncing as uncertainty (noise) rises
+                    const lockedAmp = 0.025 + Math.pow(noise, 1.15) * 0.85;
+                    const lockedFreq = 1.5 + noise * 2.2;
+                    const bounce = Math.abs(Math.sin(chipTime * lockedFreq + p.phase)) * lockedAmp;
+
+                    p.mesh.position.y = p.floorY + bounce;
+                    p.mesh.position.x = p.baseX + Math.sin(chipTime * 1.4 + idx) * (0.015 + noise * 0.05);
+                    p.mesh.position.z = p.baseZ + Math.cos(chipTime * 1.4 + idx) * (0.015 + noise * 0.05);
+
+                    // Softer, less bright Teal & Orange mix when locked
+                    const isTeal = (idx % 2 === 0);
+                    p.mesh.material.color.setHex(isTeal ? 0x14b8a6 : 0xf97316);
+                    p.mesh.material.emissive.setHex(isTeal ? 0x0f766e : 0xc2410c);
+                    p.mesh.material.emissiveIntensity = 0.55; // Lowered from 1.45 for a subtle glow
+                } else {
+                    // Un-locked / High Uncertainty: Capped at ~70% of interior cylinder height (max ~1.30 units out of 1.92 interior height)
+                    const highBounce = Math.abs(Math.sin(chipTime * p.freq + p.phase)) * (0.45 + noise * 0.85);
+                    p.mesh.position.y = p.floorY + highBounce;
+                    p.mesh.position.x = p.baseX + Math.sin(chipTime * 2.8 + idx) * (0.06 + noise * 0.09);
+                    p.mesh.position.z = p.baseZ + Math.cos(chipTime * 2.8 + idx) * (0.06 + noise * 0.09);
+
+                    const isRed = (idx % 2 === 0);
+                    p.mesh.material.color.setHex(isRed ? 0xff1e42 : 0x00ff66);
+                    p.mesh.material.emissive.setHex(isRed ? 0xff0033 : 0x00e65c);
+                    p.mesh.material.emissiveIntensity = 1.5;
+                }
+            });
+
+            // Animate Cryostat -> CNT Feed Particles Joining Eve Ancilla at the Trap
+            if (window.cryoFeedStart && window.cntFeedPort) {
+                // SBC regulates steady cooled delivery when locked; erratic/fast surge when un-locked
+                const feedSpeed = locked
+                    ? 0.0065 + noise * 0.0025
+                    : 0.014 + noise * 0.012;
+
+                cryoFeedParticles.forEach((fp, idx) => {
+                    fp.progress = (fp.progress + feedSpeed) % 1;
+                    fp.mesh.position.lerpVectors(window.cryoFeedStart, window.cntFeedPort, fp.progress);
+
+                    // Subtle convergence pulse as each particle enters the CNT condensate halo (progress > 0.8)
+                    const entryBoost = fp.progress > 0.8 ? 1.25 : 1.0;
+                    fp.mesh.scale.setScalar(entryBoost);
+
+                    if (locked) {
+                        fp.mesh.material.color.setHex(fp.isTeal ? 0x14b8a6 : 0xf97316);
+                        fp.mesh.material.emissive.setHex(fp.isTeal ? 0x0f766e : 0xc2410c);
+                    } else {
+                        fp.mesh.material.color.setHex(fp.isTeal ? 0x00ff66 : 0xff1e42);
+                        fp.mesh.material.emissive.setHex(fp.isTeal ? 0x00e65c : 0xff0033);
+                    }
+                });
+            }
 
 
             chipControls.update();
@@ -2123,7 +2423,16 @@ qdfRings.forEach((ring, i) => {
         }).catch(() => {});
     }
 
-	
+       function smartPrint() {
+        const modal = document.getElementById('investorModal');
+        const isModalOpen = modal && modal.style.display === 'block';
+        document.body.classList.toggle('printing-modal', isModalOpen);
+        window.print();
+        setTimeout(() => {
+            document.body.classList.remove('printing-modal');
+        }, 500);
+    }
+
 	
 </script>
 
@@ -2131,13 +2440,11 @@ qdfRings.forEach((ring, i) => {
 <!-- INVESTOR MANUAL, COST/ENERGY SAVINGS & $520K STRATEGIC BUDGET MODAL -->
 <div id="investorModal" style="display:none; position:fixed; inset:0; background:rgba(5,8,17,0.86); backdrop-filter:blur(6px); z-index:9999; overflow-y:auto; padding:24px;">
     <div style="max-width:960px; margin:20px auto; background:#131b2e; border:1px solid #334155; border-radius:14px; padding:28px; color:#f8fafc; box-shadow:0 20px 50px rgba(0,0,0,0.6);">
-        <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #1e293b; padding-bottom:14px; margin-bottom:18px;">
-            <div>
-                <h2 style="font-size:1.35rem; color:#38bdf8; margin:0;">2xQuBABE™ Investor Brief, Operating Guidelines &amp; Strategic Budget</h2>
-                <p style="font-size:0.85rem; color:#94a3b8; margin-top:4px;">CMOS-Compatible Quantum Double-Field (QDF) Architecture &amp; Resource Allocation</p>
+                    <div style="display:flex; gap:10px; align-items:center;">
+                <button id="universalPrintBtn" class="tab-btn" style="background:rgba(16,185,129,0.18); color:#34d399; border:1px solid #10b981;" onclick="smartPrint()">🖨 Print White View</button>
+                <button onclick="toggleInvestorModal(false)" style="background:#1e293b; color:#f8fafc; border:1px solid #475569; padding:8px 14px; border-radius:8px; cursor:pointer; font-weight:700;">✕ Close</button>
             </div>
-            <button onclick="toggleInvestorModal(false)" style="background:#1e293b; color:#f8fafc; border:1px solid #475569; padding:8px 14px; border-radius:8px; cursor:pointer; font-weight:700;">✕ Close</button>
-        </div>
+
 
         <!-- 1. Three-Panel Guide -->
         <h3 style="font-size:1.02rem; color:#34d399; margin-bottom:10px;">1. Three-Panel Interactive Walkthrough</h3>
@@ -2177,7 +2484,7 @@ qdfRings.forEach((ring, i) => {
             <tbody>
                 <tr style="border-bottom:1px solid #1e293b;">
                     <td style="padding:9px 12px;"><strong>Personnel (Direct)</strong></td>
-                    <td style="padding:9px 12px; color:#cbd5e1;">Full-time Postdoctoral Fellow ($153,000) &amp; Graduate Research Assistant ($65,500) leading QDF scripts, optical alignment &amp; publications</td>
+                    <td style="padding:9px 12px; color:#cbd5e1;">Full-time Postdoctoral Fellow ($153,000) &amp; Graduate Research Assistant ($65,500) leading QDF scripts, optical alignment, hardware assembly, chip fabrication, programming, and publications</td>
                     <td style="padding:9px 12px; text-align:right; font-weight:700;">$218,500</td>
                 </tr>
                 <tr style="border-bottom:1px solid #1e293b;">
