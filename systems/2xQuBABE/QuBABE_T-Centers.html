@@ -529,21 +529,35 @@
             <!-- Left: 3D Crystal Lattice Canvas -->
             <div class="card">
                 <h2>
-                    <span>Stage 2 Cryogenic Interaction Zone: (C–C–H)<sub>Si</sub></span>
+                    <span>Stage 1 → 2 Cryogenic Interaction Zone: (C–C–H)<sub>Si</sub></span>
                     <span class="pill">O-Band 1326 nm</span>
                 </h2>
                 <div id="canvas-container">
                     <div class="canvas-overlay">
                         <strong>Interactive 3D Lattice:</strong> Drag to rotate • Scroll to zoom • Right-click to pan
                     </div>
+					
+					 <!-- Lower-Left T-Center Blueprint & Bond Metrics Overlay -->
+                    <div class="canvas-overlay" style="top: auto; bottom: 12px; left: 12px; background: rgba(11, 15, 25, 0.78); backdrop-filter: blur(5px); border: 1px solid rgba(56, 189, 248, 0.35); padding: 10px 14px; border-radius: 9px; font-size: 0.75rem; line-height: 1.4; color: #e2e8f0;">
+                        <div style="color: #38bdf8; font-weight: 700; margin-bottom: 3px;">C₂H Complex (T-Center):</div>
+                        <div style="color: #cbd5e1;">Lattice Structure: C–C Separation = <strong>1.44 Å</strong></div>
+                        <div style="color: #cbd5e1; margin-bottom: 6px;">C–H Bond Line = <strong>1.09 Å</strong></div>
+                        <pre style="margin: 0; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.72rem; line-height: 1.25; color: #34d399;">      [Si]        [Si]
+        \          /
+         [C] ─── [C] ── [H]  &lt;-- T-Center Complex
+        /          \
+      [Si]        [Si]</pre>
+                    </div>
+					
+					
+					
                 </div>
                 <div class="legend-row">
-    <div class="legend-item"><div class="dot" style="background:#3b82f6;"></div> T-Center Spin &amp; Micro-Ring</div>
-    <div class="legend-item"><div class="dot" style="background:#f59e0b;"></div> Spin Dipole / 4 Stark Pads</div>
-    <div class="legend-item"><div class="dot" style="background:#ec4899;"></div> 1326 nm Eve Photon Packets</div>
-    <div class="legend-item"><div class="dot" style="background:#f43f5e;"></div> 940 nm IR Pump &amp; Condensate</div>
-    <div class="legend-item"><div class="dot" style="background:#06b6d4;"></div> Cryostat (&lt; 4 K) &amp; SBC + PIG</div>
-    <div class="legend-item"><div class="dot" style="background:#10b981;"></div> QDF Tripartite Lensing Rings</div>
+				<div class="legend-item"><div class="dot" style="background:#2563eb;"></div> Silicon Matrix (Si)</div>
+                    <div class="legend-item"><div class="dot" style="background:#374151; border:1px solid #94a3b8;"></div> Carbon Split-Pair (C₂)</div>
+                    <div class="legend-item"><div class="dot" style="background:yellow;"></div> Hydrogen Bond (H)</div>
+                    <div class="legend-item"><div class="dot" style="background:#10b981;"></div> 1326 nm Ancilla Photon (Eve)</div>
+    <div class="legend-item"><div class="dot" style="background:#f43f5e;"></div>Wavefunction |&Psi;|²</div>
 </div>
                 <div class="hw-controls">
                     <button class="action-btn active-btn" id="btnPulse" onclick="togglePhotonPulse()">Toggle 1326 nm Eve Photon Pulse</button>
@@ -625,13 +639,13 @@
                     <div id="chip-stage" style="width:100%; height:100%; margin-top:-36px; position:relative; z-index:1;"></div>
                 </div>
 
-
-
                 <div class="legend-row">
-                    <div class="legend-item"><div class="dot" style="background:#3b82f6;"></div> T-Center Spin Defect</div>
-                    <div class="legend-item"><div class="dot" style="background:#f59e0b;"></div> Spin Dipole / Gold Contacts</div>
-                    <div class="legend-item"><div class="dot" style="background:#ec4899;"></div> 1326 nm Telecom Photon Packets</div>
-                    <div class="legend-item"><div class="dot" style="background:#10b981;"></div> QDF Tripartite Lensing Rings</div>
+                    <div class="legend-item"><div class="dot" style="background:#3b82f6;"></div> T-Center Spin Defect &amp; Micro-Ring</div>
+                    <div class="legend-item"><div class="dot" style="background:#f59e0b;"></div> Spin Dipole / Gold Contacts / 4 Stark Pads</div>
+                    <div class="legend-item"><div class="dot" style="background:#ec4899;"></div> 1326 nm Telecom / Eve Photon Packets</div>
+                   <div class="legend-item"><div class="dot" style="background:#f43f5e;"></div> 940 nm IR Pump &amp; Condensate</div>
+                   <div class="legend-item"><div class="dot" style="background:#06b6d4;"></div> Cryostat (&lt; 4 K) &amp; SBC + PIG</div>
+                   <div class="legend-item"><div class="dot" style="background:#10b981;"></div> QDF Tripartite Lensing Rings</div>
                 </div>
             </div>
 
@@ -908,7 +922,7 @@
             window.isOwnerSession = true;
 			const ownerLabel = rawRecipient || "DR. PHILIP B. ALIPOUR (OWNER)";
             populateWatermarks(rawRecipient || "DR. PHILIP B. ALIPOUR (OWNER)");
-			logVisitToEmail(ownerLabel, "OWNER ADMIN");   // Log entry and report to owner via email
+			// logVisitToEmail(ownerLabel, "OWNER ADMIN");   // Log entry and report to owner via email; !!!Enable this line when all tests of this widget are done!!!
             unlockPortal("OWNER ADMIN");
         } else if (val === "QuBABE-VIP-2026") {
             if (!rawRecipient) {
@@ -992,33 +1006,49 @@
                 let chipPackets = [], packetCoreSpheres = [], qdfRings = [], spinArrows = [], tCenterBonds = [], baseAtomPositions = [], wfHalos = [], cryoParticles = [], cryoFeedParticles = [];
     let tCenterGroup, qdfCoreSphere;
 
-    function createLabelSprite(text, bgColor = 'rgba(15, 23, 42, 0.88)', borderColor = '#38bdf8') {
+         function createLabelSprite(text, bgColor = 'rgba(15, 23, 42, 0.88)', borderColor = '#38bdf8', glowColor = null) {
         const canvas = document.createElement('canvas');
-        canvas.width = 512;
-        canvas.height = 110;
         const ctx = canvas.getContext('2d');
+        const fontStr = 'bold 30px -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif';
 
+        ctx.font = fontStr;
+        const textWidth = ctx.measureText(text).width;
+        canvas.width = Math.max(512, Math.ceil(textWidth + 96));
+        canvas.height = 114;
+
+        // Pill background
         ctx.fillStyle = bgColor;
         ctx.beginPath();
-        ctx.roundRect(10, 10, 492, 90, 20);
+        ctx.roundRect(12, 12, canvas.width - 24, 90, 20);
         ctx.fill();
 
+        // Optional subtle glow on border and text (only active when glowColor is passed)
+        if (glowColor) {
+            ctx.shadowBlur = 16;
+            ctx.shadowColor = glowColor;
+        }
         ctx.lineWidth = 4;
         ctx.strokeStyle = borderColor;
         ctx.stroke();
 
-        ctx.fillStyle = '#f8fafc';
-        ctx.font = 'bold 30px -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif';
+        // Crisp centered text
+        ctx.font = fontStr;
+        ctx.fillStyle = glowColor ? '#ecfdf5' : '#f8fafc';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText(text, 256, 56);
+        ctx.fillText(text, canvas.width / 2, 57);
+        ctx.shadowBlur = 0;
 
         const texture = new THREE.CanvasTexture(canvas);
         const spriteMat = new THREE.SpriteMaterial({ map: texture, transparent: true });
         const sprite = new THREE.Sprite(spriteMat);
-        sprite.scale.set(2.3, 0.5, 1);
+
+        const baseHeight = 0.42;
+        sprite.scale.set(baseHeight * (canvas.width / canvas.height), baseHeight, 1);
         return sprite;
     }
+
+
 
     function connectExactPoints(scene, p1, p2, radius, material) {
         const dir = new THREE.Vector3().subVectors(p2, p1);
@@ -1686,7 +1716,7 @@
         cryoTank.position.copy(cryoPos);
         cScene.add(cryoTank);
 		
-		        // Bottom Particles Inside the Cryostat Cylinder (< 1 K Interaction Zone)
+		        // Bottom Particles Inside the Cryostat Cylinder (< 1 to 4 K Interaction Zone)
                const cryoPktGeo = new THREE.SphereGeometry(0.075, 14, 14);
         for (let i = 0; i < 14; i++) {
             const angle = (i / 14) * Math.PI * 2 * 2.3;
@@ -1814,6 +1844,36 @@
         lblCryo.scale.set(1.65, 0.36, 1);
         lblCryo.position.set(0.0, 2.95, -3.55);
         cScene.add(lblCryo);
+
+        // ==========================================
+        // 5b. GIZMO EFFECT STATUS PLAQUES UNDER EACH CHIP
+        // ==========================================
+        window.lblTSiGizmo = createLabelSprite('Dizzy Gizmo Effect', 'rgba(45, 18, 12, 0.94)', '#f59e0b', 'red');
+        window.lblTSiGizmo.scale.set(2.05, 0.40, 1);
+        window.lblTSiGizmo.position.set(-3.4, -0.25, 3.05);
+        window.lblTSiGizmo.visible = false; // Appears in warm amber when un-locked (uncertainty mode)
+        cScene.add(window.lblTSiGizmo);
+
+        window.lblQDF0Gizmo = createLabelSprite('Stable Gizmo Effect: OFF', 'rgba(45, 18, 12, 0.94)', '#f59e0b', 'red');
+        window.lblQDF0Gizmo.scale.set(2.15, 0.42, 1);
+        window.lblQDF0Gizmo.position.set(3.3, -0.25, 3.05);
+        window.lblQDF0Gizmo.visible = false; //Appears in warm amber when un-locked (uncertainty mode)
+        cScene.add(window.lblQDF0Gizmo);
+
+
+                window.lblQDFGizmo = createLabelSprite(
+            'Stable T-Center → 2xQuBABE™ Gizmo Effects: ON',
+            'rgba(20, 56, 52, 0.94)', // Brighter emerald-slate background
+            '#10b981',                // Crisp emerald border
+            '#34d399'                 // Subtle green glow (only on this label)
+        );
+        window.lblQDFGizmo.position.set(0, -0.25, 3.05);
+        window.lblQDFGizmo.visible = true;
+        cScene.add(window.lblQDFGizmo);
+
+
+
+
 
 
         // ==========================================
@@ -2016,6 +2076,14 @@ qdfRings.forEach((ring, i) => {
                         fp.mesh.material.emissive.setHex(fp.isTeal ? 0x00e65c : 0xff0033);
                     }
                 });
+            }
+
+
+            // Toggle Gizmo Effect Status Plaques under T-Si (Uncertain) vs. 2xQuBABE QDF (Locked)
+            if (window.lblTSiGizmo && window.lblQDFGizmo) {
+                window.lblTSiGizmo.visible = !locked; // "Dizzy Gizmo Effect" appears under T-Si when un-locked
+                window.lblQDFGizmo.visible = locked;  // "Stable QDF Gizmo Effect: ON" appears under 2xQuBABE QDF when locked
+				window.lblQDF0Gizmo.visible = !locked;  // "Unstable QDF Gizmo Effect: ON" appears under 2xQuBABE QDF when locked
             }
 
 
@@ -2226,6 +2294,29 @@ qdfRings.forEach((ring, i) => {
     addBond(c1Pos, c2Pos, true);
     addBond(c2Pos, hPos, true);
 
+    // Add Wavefunction Probability Halos (|ψ|²) to C1, C2, and H in Tab 1
+    const tab1Halos = [];
+    function addTab1Halo(pos, radius, colorHex) {
+        const halo = new THREE.Mesh(
+            new THREE.SphereGeometry(radius * 2.25, 20, 20),
+            new THREE.MeshBasicMaterial({
+                color: colorHex,
+                transparent: true,
+                opacity: 0.32,
+                depthWrite: false
+            })
+        );
+        halo.position.copy(pos);
+        latticeGroup.add(halo);
+        tab1Halos.push(halo);
+    }
+    addTab1Halo(c1Pos, 0.38, 0xef4444); // Carbon 1 wavefunction halo
+    addTab1Halo(c2Pos, 0.38, 0xef4444); // Carbon 2 wavefunction halo
+    addTab1Halo(hPos,  0.25, 0xf59e0b); // Hydrogen nuclear wavefunction halo
+
+
+
+
     // Connect Si-Si and Si-C bonds
     const maxBondDist = 1.8;
     for (let i = 0; i < siPositions.length; i++) {
@@ -2247,14 +2338,16 @@ qdfRings.forEach((ring, i) => {
     evePhoton.position.copy(c1Pos);
     latticeGroup.add(evePhoton);
 
-    // Waveguide Photon Path Indicator
-    const photonTrailGeo = new THREE.CylinderGeometry(0.04, 0.04, 5.5, 12);
-    const photonTrailMat = new THREE.MeshBasicMaterial({ color: 0x10b981, transparent: true, opacity: 0.22 });
+        // Waveguide Photon Path Indicator (Aligned directly from c1Pos along emission trajectory)
+    const emissionEnd = new THREE.Vector3(c1Pos.x + 4.8, c1Pos.y + 2.2, c1Pos.z);
+    const emissionDir = new THREE.Vector3().subVectors(emissionEnd, c1Pos);
+    const photonTrailGeo = new THREE.CylinderGeometry(0.035, 0.035, emissionDir.length(), 12);
+    const photonTrailMat = new THREE.MeshBasicMaterial({ color: 0x10b981, transparent: true, opacity: 0.25 });
     const photonTrail = new THREE.Mesh(photonTrailGeo, photonTrailMat);
-    photonTrail.rotation.z = Math.PI / 2;
-    photonTrail.position.set(c1Pos.x + 2.5, c1Pos.y + 1.2, c1Pos.z);
-    photonTrail.rotation.z = 0.45;
+    photonTrail.position.addVectors(c1Pos, emissionEnd).multiplyScalar(0.5);
+    photonTrail.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), emissionDir.clone().normalize());
     latticeGroup.add(photonTrail);
+
 
     let pulseActive = true;
     let clockTime = 0;
@@ -2285,6 +2378,13 @@ qdfRings.forEach((ring, i) => {
         requestAnimationFrame(animateThreeJS);
         if (pulseActive) {
             clockTime += 0.035;
+			        // Pulse the 3 Core Wavefunction Halos (C1, C2, H) in and out
+        tab1Halos.forEach((halo, idx) => {
+            const wave = 0.88 + Math.sin(clockTime * 2.4 + idx * 0.9) * 0.28;
+            halo.scale.setScalar(wave);
+            halo.material.opacity = 0.26 + Math.sin(clockTime * 2.4 + idx * 0.9) * 0.14;
+        });
+
             const progress = (clockTime % 1);
             evePhoton.position.set(
                 c1Pos.x + progress * 4.8,
