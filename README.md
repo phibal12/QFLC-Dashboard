@@ -305,29 +305,95 @@ The QF-LCA software and hardware simulators discussed in the seminar have been s
     overflow: hidden;
     border: 1px solid #2E3748;
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-    background: #0E1117;
+    background: #0B0F19;
+    text-decoration: none !important;
   }
-    .tcenter-slider img {
+  .tcenter-slide {
     position: absolute !important;
     inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: radial-gradient(circle at 30% 50%, #131B2E 0%, #0B0F19 100%) !important;
+    opacity: 0;
+    animation: tcenterFade 15s infinite ease-in-out;
+  }
+  .tcenter-slide:nth-child(1) { animation-delay: 0s; }
+  .tcenter-slide:nth-child(2) { animation-delay: 5s; }
+  .tcenter-slide:nth-child(3) { animation-delay: 10s; }
+
+  /* Full-width widescreen slides (02 & 03) */
+  .tcenter-slide img.full-img {
     width: 100% !important;
     height: 100% !important;
     max-width: 100% !important;
     max-height: 100% !important;
     object-fit: contain !important;
-    background: #0E1117 !important;
     margin: 0 !important;
     padding: 0 !important;
-    opacity: 0;
-    animation: tcenterFade 15s infinite ease-in-out;
-    transition: transform 0.3s ease;
   }
-  .tcenter-slider:hover img {
-    transform: scale(1.015);
+
+  /* Split layout for taller Slide 01 + Side Caption Card */
+  .tcenter-slide.split-slide {
+    justify-content: space-between !important;
+    padding: 10px !important;
+    box-sizing: border-box !important;
+    gap: 12px !important;
   }
-  .tcenter-slider img:nth-child(1) { animation-delay: 0s; }
-  .tcenter-slider img:nth-child(2) { animation-delay: 5s; }
-  .tcenter-slider img:nth-child(3) { animation-delay: 10s; }
+  .tcenter-slide.split-slide img {
+    width: 68% !important;
+    height: 100% !important;
+    max-height: 100% !important;
+    object-fit: contain !important;
+    border-radius: 6px !important;
+    margin: 0 !important;
+  }
+  .tcenter-side-caption {
+    width: 32% !important;
+    height: 100% !important;
+    box-sizing: border-box !important;
+    background: rgba(17, 24, 39, 0.92) !important;
+    border: 1px solid #263248 !important;
+    border-radius: 8px !important;
+    padding: 14px 12px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    color: #E2E8F0 !important;
+    font-family: 'Segoe UI', system-ui, sans-serif !important;
+    text-align: left !important;
+  }
+  .tcenter-side-caption h4 {
+    margin: 0 0 6px 0 !important;
+    font-size: 13px !important;
+    color: #38BDF8 !important;
+    letter-spacing: 0.3px !important;
+    border-bottom: 1px solid #1E293B !important;
+    padding-bottom: 5px !important;
+  }
+  .tcenter-side-caption p {
+    margin: 0 0 6px 0 !important;
+    font-size: 11px !important;
+    line-height: 1.4 !important;
+    color: #CBD5E1 !important;
+  }
+  .tcenter-badge-row {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 4px !important;
+    margin-top: auto !important;
+  }
+  .tcenter-badge {
+    font-size: 10px !important;
+    padding: 3px 6px !important;
+    border-radius: 4px !important;
+    background: #0F172A !important;
+    border: 1px solid #334155 !important;
+    color: #00FFCC !important;
+    font-weight: 600 !important;
+  }
 
   @keyframes tcenterFade {
     0%   { opacity: 0; }
@@ -336,13 +402,47 @@ The QF-LCA software and hardware simulators discussed in the seminar have been s
     39%  { opacity: 0; }
     100% { opacity: 0; }
   }
+
+  /* Stack cleanly on small mobile screens */
+  @media (max-width: 640px) {
+    .tcenter-slider { aspect-ratio: 4 / 3; }
+    .tcenter-side-caption { display: none !important; }
+    .tcenter-slide.split-slide img { width: 100% !important; }
+  }
 </style>
 
-<a class="tcenter-slider" href="https://phibal12.github.io/QFLC-Dashboard/systems/2xQuBABE/QuBABE_T-Centers.html" title="Launch Silicon T-Centre Investor & Hardware Module">
-  <img src="./assets/QuBABE_Owner_Screenshot01.jpeg" alt="Stage 1 to 2 Cryogenic Interaction Zone: (C-C-H)Si 3D Lattice">
-  <img src="./assets/QuBABE_Owner_Screenshot02.jpeg" alt="CMOS Photonic Interconnect Pipeline — Baseline State">
-  <img src="./assets/QuBABE_Owner_Screenshot03.jpeg" alt="CMOS Photonic Interconnect Pipeline — Stable T-Center Lock ON">
+<a class="tcenter-slider" href="https://github.io" title="Click to launch Silicon T-Centre Investor & Hardware Module">
+  
+  <!-- Slide 1: 4:3 Lattice + Right Side Architectural Spec Card -->
+  <div class="tcenter-slide split-slide">
+    <img src="./assets/QuBABE_Owner_Screenshot01.jpeg" alt="Stage 1 to 2 Cryogenic Interaction Zone: (C-C-H)Si 3D Lattice">
+    <div class="tcenter-side-caption">
+      <div>
+        <h4>Stage 1 → 2: T-Center Core</h4>
+        <p><strong>Defect Geometry:</strong> CMOS-ready (C–C–H)<sub>Si</sub> split-interstitial defect embedded in isotopically pure <sup>28</sup>Si.</p>
+        <p><strong>Tripartite ABE Interface:</strong> Local electron &amp; <sup>13</sup>C/<sup>1</sup>H nuclear spins (<em>Alice &amp; Bob</em>) couple via a <strong>1326 nm O-band photon</strong> (<em>Eve</em> ancilla).</p>
+        <p><strong>QDF Lock-In:</strong> Bound by |&kappa;|&sup2;&rho; &le; 2 at &nu; = 8/9, lifting prediction fidelity from P &ge; 1/3 to <strong>P &rarr; 0.99</strong>.</p>
+      </div>
+      <div class="tcenter-badge-row">
+        <span class="tcenter-badge">1326 nm O-Band</span>
+        <span class="tcenter-badge">&nu; = 8/9 Lock</span>
+        <span class="tcenter-badge">CMOS Ready</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 2: Widescreen Baseline Pipeline -->
+  <div class="tcenter-slide">
+    <img class="full-img" src="./assets/QuBABE_Owner_Screenshot02.jpeg" alt="CMOS Photonic Interconnect Pipeline — Baseline State">
+  </div>
+
+  <!-- Slide 3: Widescreen Resonance-Locked Pipeline -->
+  <div class="tcenter-slide">
+    <img class="full-img" src="./assets/QuBABE_Owner_Screenshot03.jpeg" alt="CMOS Photonic Interconnect Pipeline — Stable T-Center Lock ON">
+  </div>
+
 </a>
+
 
 
 
