@@ -307,12 +307,13 @@ The QF-LCA software and hardware simulators discussed in the seminar have been s
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
     background: #0E1117;
   }
-  .tcenter-slider img {
+    .tcenter-slider img {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
+    background: #0E1117;
     opacity: 0;
     animation: tcenterFade 15s infinite ease-in-out;
     transition: transform 0.3s ease;
