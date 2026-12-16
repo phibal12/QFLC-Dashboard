@@ -286,23 +286,23 @@ The QF-LCA software and hardware simulators discussed in the seminar have been s
 ### 2.🧮🧊 2xQuBABE™ System Simulator and Architecture
 <a href="https://phibal12.github.io/QFLC-Dashboard/systems/2xQuBABE/QuBABE_CNT-Lattice-QDF_Demo-v1" target="_blank"><img src="assets/2xQuBABE_Banner.png" alt="QF-LC Hardware Synthesis 2xQuBABE System" style="width: 100% !important; max-width: none !important; border-radius: 8px; border: 2px solid teal; position: relative; left: 50%; transform: translateX(-50%);"></a><br> 
 
-<b>QuBABE™ (<i>Q-Babe</i>)</b> is a <b>next-generation hybrid quantum-classical system architecture</b> and <b>mathematical engine</b> powered by double field computation (DFC) and quantum field lens coding (QF-LC).
+**QuBABE™ (<i>Q-Babe</i>)** is a **next-generation hybrid quantum-classical system architecture** and **mathematical engine** powered by double field computation (DFC) and quantum field lens coding (QF-LC).
 
 <b>Key Features:</b>
-*	<b>Core Mathematical Physics Breakthrough:</b> Utilizing N-qubit topologies and 3-way entanglement (Alice-Bob-Eve) parameters, QF-LC frames system interactions as data-focusing lenses—mapping volatile stochastic data spaces (dataset points) from a noisy probability baseline of $P \leq 1/3$ into stable, high-probability convergence profiles of $P \geq 2/3$, doubled from a threshold point of $P \geq 1/3$, that reveals the system’s hidden Bell state information; by which, (equals to) = predicting the next system state.
-*	<b>Commercial +  Scientific Applications:</b> Validated via live interactive simulations (QFLC-Dashboard), the 2xQuBABE™ engine accelerates design-space optimization, surrogate modeling, and uncertainty reduction across clean energy grids, climate resilience, and energy-efficient quantum-AI hardware.
+*	**Core Mathematical Physics Breakthrough:** Utilizing N-qubit topologies and 3-way entanglement (Alice-Bob-Eve) parameters, QF-LC frames system interactions as data-focusing lenses—mapping volatile stochastic data spaces (dataset points) from a noisy probability baseline of $P \leq 1/3$ into stable, high-probability convergence profiles of $P \geq 2/3$, doubled from a threshold point of $P \geq 1/3$, that reveals the system’s hidden Bell state information; by which, (equals to) = predicting the next system state.
+*	**Commercial +  Scientific Applications:** Validated via live interactive simulations (QFLC-Dashboard), the 2xQuBABE™ engine accelerates design-space optimization, surrogate modeling, and uncertainty reduction across clean energy grids, climate resilience, and energy-efficient quantum-AI hardware.
 
 <details markdown="block">
 
 <summary style="font-weight: bold; cursor: pointer;">Click to expand: Interactive Widgets Guide for 2xQuBABE™ System Simulation and T-Centre Investor Modules</summary>
 
 ### 1. How to Interact with the 2xQuBABE™ Widget (Open Access — No Password Required)
-* **Direct Launch & Execution:** Open and run the simulator immediately with full public access to explore the **Doubled Quantum Bell-ABE* Systems** architecture.
-* **Top Panel — System $S = 2 \cdot (\text{QuBABE})$ & 7-Step Protocol:** Hover or click across **Subsystem A** and **Subsystem B** to step through the 7-stage operational sequence—from cryostat atomic cloud cooling and CNT exciton trapping to IR photoprobe measurement and Three-Way Entanglement decoding ($P \ge 1/3 \rightarrow P \ge 2/3$).
-* **Left Panel — Dry Cryostat Chamber & Symplectic Balancer Card (SBC):** Inspect the cryogenic hardware stack, **Phase Inverter Gate (PIG)**, and **$\pi$-Mode Laser Pumping**, or click the **INPUT / OUTPUT System Terminal (START)** to initialize a simulation cycle.
-* **Center Panel — QDF System Boundary & 2xBABE™ QPU Core:** Hover over the **SF-to-QDF CNTs**, **SF Input Lens**, and **Bell-Eve Decryption Engine** to trace how weak bipartite states pass through the **2xQuFL-BABE™ Matrix** and **Output Lens** into a **Three-way Tangle (DFC)** before reaching **END**.
-* **Bottom Pipeline Bar — INPUT / PROCESS / OUTPUT Stages:** Click the three sequential stage cards to inspect the underlying equations for **Single Field (SF) Initialization ($\le 1\text{K}$)**, **SF-to-QDF Lens Scaling ($|\kappa|^2 \rho \le 2$)**, and **Entanglement Entropy ($S_{\text{EE}}$) Verification**.
-* **Right Panel — SBC-QDF State Machine Cycle:** Interact with the **Covariance ($\sigma$)**, **Symplectic ($\Omega$)**, and **QDF Core ($\Sigma$)** matrices to observe the **Matrix Core Switching Logic** transitioning states from the **2D SF Input Phase** to the **4D QDF Output Phase** ($\kappa \sim |\Delta d| \to \sqrt{2}$).
+* **Direct Launch &amp; Execution:** Open and run the simulator immediately with full public access to explore the **Doubled Quantum Bell-ABE* Systems** architecture.
+* **Top Panel — System $S = 2 \cdot (\text{QuBABE})$ &amp; 7-Step Protocol:** Hover or click across **Subsystem A** and **Subsystem B** to step through the 7-stage operational sequence—from cryostat atomic cloud cooling and CNT exciton trapping to IR photoprobe measurement and Three-Way Entanglement decoding ($P \ge 1/3 \rightarrow P \ge 2/3$).
+* **Left Panel — Dry Cryostat Chamber &amp; Symplectic Balancer Card (SBC):** Inspect the cryogenic hardware stack, **Phase Inverter Gate (PIG)**, and **$\pi$-Mode Laser Pumping**, or click the **INPUT / OUTPUT System Terminal (START)** to initialize a simulation cycle.
+* **Center Panel — QDF System Boundary &amp; 2xBABE™ QPU Core:** Hover over the **SF-to-QDF CNTs**, **SF Input Lens**, and **Bell-Eve Decryption Engine** to trace how weak bipartite states pass through the **2xQuFL-BABE™ Matrix** and **Output Lens** into a **Three-way Tangle (DFC)** before reaching **END**.
+* **Bottom Pipeline Bar — INPUT / PROCESS / OUTPUT Stages:** Click the three sequential stage cards to inspect the underlying equations for **Single Field (SF) Initialization ($\le 1\text{K}$)**, **SF-to-QDF Lens Scaling ($\lvert\kappa\rvert^2 \rho \le 2$)**, and **Entanglement Entropy ($S_{\text{EE}}$) Verification**.
+* **Right Panel — SBC-QDF State Machine Cycle:** Interact with the **Covariance ($\sigma$)**, **Symplectic ($\Omega$)**, and **QDF Core ($\Sigma$)** matrices to observe the **Matrix Core Switching Logic** transitioning states from the **2D SF Input Phase** to the **4D QDF Output Phase** ($\kappa \sim \lvert\Delta d\rvert \to \sqrt{2}$).
 
 ---
 
