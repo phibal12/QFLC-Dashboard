@@ -293,7 +293,52 @@ The QF-LCA software and hardware simulators discussed in the seminar have been s
 *	**Commercial +  Scientific Applications:** Validated via live interactive simulations (QFLC-Dashboard), the 2xQuBABE™ engine accelerates design-space optimization, surrogate modeling, and uncertainty reduction across clean energy grids, climate resilience, and energy-efficient quantum-AI hardware.
 
 
-[![Silicon T-Centre Investor & Hardware Module Screenshot 02](./assets/QuBABE_Owner_Screenshot02.jpeg)](https://phibal12.github.io/QFLC-Dashboard/systems/2xQuBABE/QuBABE_T-Centers.html)
+<style>
+  .tcenter-slider {
+    position: relative;
+    display: block;
+    width: 100%;
+    max-width: 960px;
+    aspect-ratio: 16 / 9;
+    margin: 16px auto;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #2E3748;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    background: #0E1117;
+  }
+  .tcenter-slider img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    animation: tcenterFade 15s infinite ease-in-out;
+    transition: transform 0.3s ease;
+  }
+  .tcenter-slider:hover img {
+    transform: scale(1.015);
+  }
+  .tcenter-slider img:nth-child(1) { animation-delay: 0s; }
+  .tcenter-slider img:nth-child(2) { animation-delay: 5s; }
+  .tcenter-slider img:nth-child(3) { animation-delay: 10s; }
+
+  @keyframes tcenterFade {
+    0%   { opacity: 0; }
+    6%   { opacity: 1; }
+    33%  { opacity: 1; }
+    39%  { opacity: 0; }
+    100% { opacity: 0; }
+  }
+</style>
+
+<a class="tcenter-slider" href="https://phibal12.github.io/QFLC-Dashboard/systems/2xQuBABE/QuBABE_T-Centers.html" title="Launch Silicon T-Centre Investor & Hardware Module">
+  <img src="./assets/QuBABE_Owner_Screenshot01.jpeg" alt="Stage 1 to 2 Cryogenic Interaction Zone: (C-C-H)Si 3D Lattice">
+  <img src="./assets/QuBABE_Owner_Screenshot02.jpeg" alt="CMOS Photonic Interconnect Pipeline — Baseline State">
+  <img src="./assets/QuBABE_Owner_Screenshot03.jpeg" alt="CMOS Photonic Interconnect Pipeline — Stable T-Center Lock ON">
+</a>
+
 
 
 
