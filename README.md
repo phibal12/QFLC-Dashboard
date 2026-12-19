@@ -38,18 +38,14 @@
 
 
 <div class="stats-header">
-      <a href="https://github.com/phibal12/QFLC-Dashboard">
-<img src="https://github-readme-stats.shion.dev/api/top-langs/?username=phibal12&langs_count=10&layout=compact&theme=tokyonight&hide=css,scss,notebook,ruby,json&show_icons=true&custom_title=QFLC+Project+Most+Used+Languages&card_width=400" 
-       alt="Dr. Alipour's Repo Research Languages"  >
-  <img src="./assets/branch.png"
-       alt="Branch" 
-       width="35" style="vertical-align: middle; filter: invert(0.6) sepia(1) saturate(5) hue-rotate(150deg); margin-left: -10px; opacity: 0.8; display: inline-block; transform: rotate(-90deg);" ></a> 
-  <a href="https://github.com/phibal12/QFLC-Dashboard">
-    <img src="https://github-readme-stats.shion.dev/api/pin/?username=phibal12&repo=QFLC-Dashboard&show_lang_bar=true&theme=tokyonight&hide=notebook,ruby,json&show_icons=true&custom_title=QFLC+Project+Most+Used+Languages" alt="QFLC Dashboard Stats" title="QFLC Dashboard Stats on GitHub... Click to visit its Fork/Source on GitHub" width="350"/>
-  </a>
+  Repository Scale &amp; Language Contents: <br><img src="https://img.shields.io/github/repo-size/phibal12/QFLC-Dashboard?style=default&color=maroon" alt="Repo Size"> ---->
+  <img src="https://img.shields.io/github/languages/count/phibal12/QFLC-Dashboard?color=teal&style=default" alt="Language Count"> :
   <br />
- <img src="https://img.shields.io/github/repo-size/phibal12/QFLC-Dashboard?style=default&color=maroon" alt="Repo Size">
- <img src="https://img.shields.io/github/languages/top/phibal12/QFLC-Dashboard?color=blue&style=default" alt="Languages">
+  <img src="https://img.shields.io/badge/HTML-49.2%25-e34c26?style=default&logo=html5&logoColor=white" alt="HTML">  + 
+{ <img src="https://img.shields.io/badge/JavaScript-46%25-f7df1e?style=default&logo=javascript&logoColor=black" alt="JavaScript"> ,
+<img src="https://img.shields.io/badge/Python-25%25-3776ab?style=default&logo=python&logoColor=white" alt="Python"> , <img src="https://img.shields.io/badge/C-4.5%25-00599C?style=default&logo=c&logoColor=white" alt="C">, <img src="https://img.shields.io/badge/Mathematica-2%25-dd1100?style=default&logo=wolframmathematica&logoColor=white" alt="Mathematica">, Other
+ }  </br>
+Top Used Languages: <img src="https://img.shields.io/github/languages/top/phibal12/QFLC-Dashboard?color=green&style=default" alt="Languages">
   <a href="https://github.com/phibal12/QFLC-Dashboard">
     <img src="https://img.shields.io/badge/Logic-QDF%20%2F%20PY%20%2F%20JS%20%2F%20QASAM%20%2F%20cQASM%20%2F%20VHDL-blueviolet?style=for-the-badge?style=default" alt="Logic">
   <a href="#license-section"> </a>
@@ -292,51 +288,6 @@ The QF-LCA software and hardware simulators discussed in the seminar have been s
 *	**Core Mathematical Physics Breakthrough:** Utilizing N-qubit topologies and 3-way entanglement (Alice-Bob-Eve) parameters, QF-LC frames system interactions as data-focusing lenses—mapping volatile stochastic data spaces (dataset points) from a noisy probability baseline of $P \leq 1/3$ into stable, high-probability convergence profiles of $P \geq 2/3$, doubled from a threshold point of $P \geq 1/3$, that reveals the system’s hidden Bell state information; by which, (equals to) = predicting the next system state.
 *	**Commercial +  Scientific Applications:** Validated via live interactive simulations (QFLC-Dashboard), the 2xQuBABE™ engine accelerates design-space optimization, surrogate modeling, and uncertainty reduction across clean energy grids, climate resilience, and energy-efficient quantum-AI hardware.
 
-
-<style>
-  .tcenter-slider {
-    position: relative;
-    display: block;
-    width: 100%;
-    max-width: 960px;
-    aspect-ratio: 16 / 9;
-    margin: 16px auto;
-    border-radius: 10px;
-    overflow: hidden;
-    border: 1px solid #2E3748;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-    background: #0E1117;
-  }
-    .tcenter-slider img {
-    position: absolute !important;
-    inset: 0 !important;
-    width: 100% !important;
-    height: 100% !important;
-    max-width: 100% !important;
-    max-height: 100% !important;
-    object-fit: contain !important;
-    background: #0E1117 !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    opacity: 0;
-    animation: tcenterFade 15s infinite ease-in-out;
-    transition: transform 0.3s ease;
-  }
-  .tcenter-slider:hover img {
-    transform: scale(1.015);
-  }
-  .tcenter-slider img:nth-child(1) { animation-delay: 0s; }
-  .tcenter-slider img:nth-child(2) { animation-delay: 5s; }
-  .tcenter-slider img:nth-child(3) { animation-delay: 10s; }
-
-  @keyframes tcenterFade {
-    0%   { opacity: 0; }
-    6%   { opacity: 1; }
-    33%  { opacity: 1; }
-    39%  { opacity: 0; }
-    100% { opacity: 0; }
-  }
-</style>
 
 <a class="tcenter-slider" href="https://phibal12.github.io/QFLC-Dashboard/systems/2xQuBABE/QuBABE_T-Centers.html" title="Launch Silicon T-Centre Investor & Hardware Module">
   <img src="./assets/QuBABE_Owner_Screenshot01.jpeg" alt="Stage 1 to 2 Cryogenic Interaction Zone: (C-C-H)Si 3D Lattice">
