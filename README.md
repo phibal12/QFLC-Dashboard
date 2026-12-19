@@ -38,14 +38,14 @@
 
 
 <div class="stats-header">
-  Repository Scale &amp; Language Contents: <br><img src="https://img.shields.io/github/repo-size/phibal12/QFLC-Dashboard?style=default&color=maroon" alt="Repo Size"> ---->
+  <b> Repository Scale &amp; Language Contents:</b> <br><img src="https://img.shields.io/github/repo-size/phibal12/QFLC-Dashboard?style=default&color=maroon" alt="Repo Size"> ---->
   <img src="https://img.shields.io/github/languages/count/phibal12/QFLC-Dashboard?color=teal&style=default" alt="Language Count"> :
   <br />
   <img src="https://img.shields.io/badge/HTML-49.2%25-e34c26?style=default&logo=html5&logoColor=white" alt="HTML">  + 
 { <img src="https://img.shields.io/badge/JavaScript-46%25-f7df1e?style=default&logo=javascript&logoColor=black" alt="JavaScript"> ,
-<img src="https://img.shields.io/badge/Python-25%25-3776ab?style=default&logo=python&logoColor=white" alt="Python"> , <img src="https://img.shields.io/badge/C-4.5%25-00599C?style=default&logo=c&logoColor=white" alt="C">, <img src="https://img.shields.io/badge/Mathematica-2%25-dd1100?style=default&logo=wolframmathematica&logoColor=white" alt="Mathematica">, Other
- }  </br>
-Top Used Languages: <img src="https://img.shields.io/github/languages/top/phibal12/QFLC-Dashboard?color=green&style=default" alt="Languages">
+<img src="https://img.shields.io/badge/Python-25%25-3776ab?style=default&logo=python&logoColor=white" alt="Python"> , <img src="https://img.shields.io/badge/C-4.5%25-00599C?style=default&logo=c&logoColor=white" alt="C">, <img src="https://img.shields.io/badge/Mathematica-2%25-dd1100?style=default&logo=wolframmathematica&logoColor=white" alt="Mathematica">, <b>Other</b>
+ }  <br>
+<b>Top Used Languages:</b> <img src="https://img.shields.io/github/languages/top/phibal12/QFLC-Dashboard?color=green&style=default" alt="Languages">
   <a href="https://github.com/phibal12/QFLC-Dashboard">
     <img src="https://img.shields.io/badge/Logic-QDF%20%2F%20PY%20%2F%20JS%20%2F%20QASAM%20%2F%20cQASM%20%2F%20VHDL-blueviolet?style=for-the-badge?style=default" alt="Logic">
   <a href="#license-section"> </a>
