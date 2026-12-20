@@ -302,7 +302,7 @@ The QF-LCA software and hardware simulators discussed in the seminar have been s
 
 <summary style="font-weight: bold; cursor: pointer;">Click to expand: Interactive Widgets Guide for 2xQuBABE™ System Simulation and T-Centre Investor Modules</summary>
 
-### 1. How to Interact with the 2xQuBABE™ Widget (Open Access — No Password Required)
+### 2.1. How to Interact with the 2xQuBABE™ Widget (Open Access — No Password Required)
 * **Direct Launch &amp; Execution:** Open and run the simulator immediately with full public access to explore the **Doubled Quantum Bell-ABE* Systems** architecture.
 * **Top Panel — System $S = 2 \cdot (\text{QuBABE})$ &amp; 7-Step Protocol:** Hover or click across **Subsystem A** and **Subsystem B** to step through the 7-stage operational sequence—from cryostat atomic cloud cooling and CNT exciton trapping to IR photoprobe measurement and Three-Way Entanglement decoding ($P \ge 1/3 \rightarrow P \ge 2/3$).
 * **Left Panel — Dry Cryostat Chamber &amp; Symplectic Balancer Card (SBC):** Inspect the cryogenic hardware stack, **Phase Inverter Gate (PIG)**, and **$\pi$-Mode Laser Pumping**, or click the **INPUT / OUTPUT System Terminal (START)** to initialize a simulation cycle and measurements.
@@ -312,7 +312,7 @@ The QF-LCA software and hardware simulators discussed in the seminar have been s
 
 ---
 
-### 2. How to Interact with the Silicon T-Centre Investor & Hardware Module (Restricted Access — IP Owner Permission Required)
+### 2.2. How to Interact with the Silicon T-Centre Investor & Hardware Module (Restricted Access — IP Owner Permission Required)
 * **Step 1 — Request Access Credentials:** Because this module contains proprietary hybrid hardware blueprints (CNT microlens arrays, $\text{NbN}$ zero-reactance shielding, and $^{28}\text{Si}$ T-centre scaling specs), click the **Request Access / Contact IP Owner** prompt to obtain a temporary evaluation password from **Dr. Philip B. Alipour**.
 * **Step 2 — Authenticate Session:** Enter the authorized access key in the module's security gateway to unlock the interactive hardware validation canvas and proprietary benchmark datasets.
 * **Step 3 — Header Banner (Foundational Literature):** Click the top title area to inspect the underlying doctoral dissertation via
