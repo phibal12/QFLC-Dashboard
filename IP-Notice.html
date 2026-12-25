@@ -14,7 +14,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     document.getElementById("ip-notice-content");
 
   try {
-    const response = await fetch("./IP-Notice.html");
+    const response = await fetch("./IP-Notice.md");
 
     if (!response.ok) {
       throw new Error("Unable to load IP notice");
@@ -28,3 +28,4 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 });
 </script>
+
