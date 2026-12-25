@@ -1,39 +1,87 @@
-<details id="ip-notice">
-  <summary>© 2026 Intellectual Property &amp; Proprietary Technology Notice</summary>
-  <div id="ip-notice-content">
-    View <a href="./IP-Notice.md">IP-Notice.md</a> and <a href="./Reader.md">Reader.md</a>.
-  </div>
-</details>
-
-<script>
-  document.addEventListener("DOMContentLoaded", async () => {
-    const container = document.getElementById("ip-notice-content");
-    const files = ["./IP-Notice.md", "./Reader.md"];
-
-    const escapeHtml = (text) =>
-      text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-
-    try {
-      const texts = await Promise.all(
-        files.map(async (path) => {
-          const response = await fetch(path);
-          if (!response.ok) {
-            throw new Error(`${path} returned ${response.status}`);
-          }
-          return response.text();
-        })
-      );
-
-      container.innerHTML = texts
-        .map((md) =>
-          typeof marked !== "undefined"
-            ? marked.parse(md)
-            : `<pre style="white-space: pre-wrap;">${escapeHtml(md)}</pre>`
-        )
-        .join("<hr>");
-    } catch (error) {
-      container.innerHTML =
-        'IP notice unavailable here. Read <a href="./IP-Notice.md">IP-Notice.md</a> and <a href="./Reader.md">Reader.md</a>.';
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>© 2026 Intellectual Property &amp; Proprietary Technology Notice</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      max-width: 920px;
+      margin: 2rem auto;
+      padding: 0 1.25rem;
+      line-height: 1.6;
     }
-  });
-</script>
+    #ip-notice-content {
+      margin-top: 0.75rem;
+    }
+    #ip-notice-content table {
+      border-collapse: collapse;
+      width: 100%;
+      margin: 1rem 0;
+    }
+    #ip-notice-content th,
+    #ip-notice-content td {
+      border: 1px solid #d0d7de;
+      padding: 0.5rem 0.75rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    #ip-notice-content th {
+      background: #f6f8fa;
+      font-weight: 600;
+    }
+    #ip-notice-content hr {
+      border: 0;
+      border-top: 1px solid #d0d7de;
+      margin: 1.5rem 0;
+    }
+  </style>
+</head>
+<body>
+  <details id="ip-notice" open>
+    <summary>© 2026 Intellectual Property &amp; Proprietary Technology Notice</summary>
+    <div id="ip-notice-content">
+      View <a href="./IP-Notice.md">IP-Notice.md</a> and <a href="./Reader.md">Reader.md</a>.
+    </div>
+  </details>
+
+  <script src="./assets/marked.min.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      const container = document.getElementById("ip-notice-content");
+      const files = ["./IP-Notice.md", "./Reader.md"];
+
+      const escapeHtml = (text) =>
+        text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+      if (typeof marked !== "undefined" && marked.setOptions) {
+        marked.setOptions({ gfm: true, breaks: true });
+      }
+
+      try {
+        const texts = await Promise.all(
+          files.map(async (path) => {
+            const response = await fetch(path);
+            if (!response.ok) {
+              throw new Error(`${path} returned ${response.status}`);
+            }
+            return response.text();
+          })
+        );
+
+        container.innerHTML = texts
+          .map((md) =>
+            typeof marked !== "undefined"
+              ? marked.parse(md)
+              : `<pre style="white-space: pre-wrap;">${escapeHtml(md)}</pre>`
+          )
+          .join("<hr>");
+      } catch (error) {
+        container.innerHTML =
+          'IP notice unavailable here. Read <a href="./IP-Notice.md">IP-Notice.md</a> and <a href="./Reader.md">Reader.md</a>.';
+      }
+    });
+  </script>
+</body>
+</html>
