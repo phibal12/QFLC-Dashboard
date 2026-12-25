@@ -249,9 +249,9 @@ The **QF-LCA Gateway** module visually maps how a baseline **Single Field (SF)**
 
 ## 🖲️⊞ Interactive 2xQuBABE™ System 
 
-The theoretical concepts discussed in the Post-Ph.-D. Defence Seminar have been synthesized into the following interactive dashboards and simulators of the  2xQuBABE™ system. 
+The theoretical concepts discussed in the Post-Ph.-D. Defence Seminar have been synthesized into the following interactive dashboards and simulators of the 2xQuBABE™ system. 
 
-# QuBABE™ Description — From Quantum Double Field to Practical Hybrid Computing
+## 🚀 QuBABE™ Description — From Quantum Double Field to Practical Hybrid Computing
 
 **QuBABE™ is a developing hybrid quantum–classical computing architecture based on Quantum Double-Field (QDF) modelling and Quantum Field Lens Coding (QFLC).**
 
@@ -263,22 +263,26 @@ With potential applications in complex-data classification and biomedical inform
 
 **Research vision: From quantum-state representation to predictive hybrid computing of any state or transition.**
 
-- Scientific foundation: QDF, QF-LC and tripartite quantum information processing.
-- Computational innovation: 3/4/6-qubit architecture, QDF matrix, ancillary Eve and quantum–classical co-processing.
-  - QDF / ABE processing: Lens coding, tripartite correlations and computational processing.
-    - QDF circuit handles quantum-state encoding, entanglement and measurement operations.
-    - QDF readout produces results that can be compared with the original dataset and the predicted classification.
-- Classical pre-/co-processing, control and monitoring: SBC, phase-space covariance monitoring, Berry Pi (phase) integration and feedback. 
-  - Berry Pi provides classical computational support.
-  - Integral equations process the evolving phase-space measurements and relate them to the incoming dataset. 
-  - SBC monitors covariance and phase-space behaviour.
-  - PIG (phase-inversion gate) provides the proposed balancing or phase-inversion feedback.
-- QDF readout and classical classification: Compare predicted and measured results from the last two steps of the hybrid co-processors.
-- Potential applications: Data classification, pattern recognition, cybersecurity, and biomedical research.
+<details markdown="block">
+
+<summary style="font-weight: bold; cursor: pointer;">Click to expand: Descriptive List for 2xQuBABE™ System Simulation and Architecture</summary>
+* - Scientific foundation: QDF, QF-LC and tripartite quantum information processing.
+* - Computational innovation: 3/4/6-qubit architecture, QDF matrix, ancillary Eve and quantum–classical co-processing.
+  * - QDF / ABE processing: Lens coding, tripartite correlations and computational processing.
+  *   - QDF circuit handles quantum-state encoding, entanglement and measurement operations.
+  *   - QDF readout produces results that can be compared with the original dataset and the predicted classification.
+* - Classical pre-/co-processing, control and monitoring: SBC, phase-space covariance monitoring, Berry Pi (phase) integration and feedback. 
+  * - Berry Pi provides classical computational support.
+  * - Integral equations process the evolving phase-space measurements and relate them to the incoming dataset. 
+  * - SBC monitors covariance and phase-space behaviour.
+  * - PIG (phase-inversion gate) provides the proposed balancing or phase-inversion feedback.
+* - QDF readout and classical classification: Compare predicted and measured results from the last two steps of the hybrid co-processors.
+* - Potential applications: Data classification, pattern recognition, cybersecurity, and biomedical research.
+</details>
 
 *QuBABE™ remains under development, with its proposed architecture and performance requiring further simulation and experimental validation.*
 
-# 🚀 2xQuBABE™ via QFLC Dashboard: Quantum Bell<i>-ABE</i> Field Lens Coding 
+## 🚀 2xQuBABE™ via QFLC Dashboard: Quantum Bell<i>-ABE</i> Field Lens Coding 
 ### Real-Time Quantum State Emulation & Multi-Scale Telemetry Monitoring
 [![UN SDG 7: Affordable and Clean Energy via Institutional Audit: UVic ETD Repository](./assets/SDG_wheel02.png)](https://phibal12.github.io/QFLC-Dashboard/PBA_Portfolio.html#2xqubabe-publication)
 
@@ -397,9 +401,7 @@ When executing the interactive simulation above using a high-fidelity state comb
 - **Deterministic State Lock-In ($P \to 0.99$):** The real-time oscillation demonstrates the decoding of hidden Bell state information out of ambient background noise. This optimization effectively doubles the transition probability space, proving the system's ability to eliminate cryogenic processing bottlenecks in real time.
 
 
-# QFLC Labs, Games, Datasets, and Society — From QDF Engines, Models, Macro Datasets and Simulators
-
-
+## 🚀 QFLC Labs, Games, Datasets, and Society — From QDF Engines, Micro/Macro Datasets and Simulators
 
 ### 4.🎯🔄 QDF Phase, PNS Attack and Game Theory Simulator
 <a href="https://phibal12.github.io/QFLC-Dashboard/labs/QDF_P_Engine" target="_blank"><img src="./assets/QDF_Strong_P2.png" alt="Geometry Lab" height="70%" width="70%" style="border-radius:8px;"></a><br> 
