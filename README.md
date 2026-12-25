@@ -270,6 +270,7 @@ With potential applications in complex-data classification and biomedical inform
   - Integral equations process the evolving phase-space measurements and relate them to the incoming dataset. 
   - SBC monitors covariance and phase-space behaviour.
   - PIG (phase-inversion gate) provides the proposed balancing or phase-inversion feedback.
+- QDF readout and classical classification: Compare predicted and measured results from the last two steps of the hybrid co-processors.
 - Potential applications: Data classification, pattern recognition, cybersecurity, and biomedical research.
 
 *QuBABE™ remains under development, with its proposed architecture and performance requiring further simulation and experimental validation.*
