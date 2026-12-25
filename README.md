@@ -3,7 +3,7 @@
 <div class="top-nav" style="z-index: 999" > 
   <a href="https://github.com/phibal12/QFLC-Dashboard/tree/main"><img src="./assets/github_icon03.png" 
             alt="License" 
-            style="display: inline-block !important; margin-left: 0 !important; width:1.3%; vertical-align: -30px; z-index: 999;" id="github-icon"/> GitHub Home</a>
+            style="display: inline-block !important; margin-left: 0 !important; width:1.2%; vertical-align: -30px; z-index: 999;" id="github-icon"/> GitHub Home</a>
   <a href="#core-objectives">📊 Features</a>
   <a href="#env-setup">🛠 Setup</a>
   <a href="#-repository-contents--widget-links">⊞ Widgets</a>
@@ -354,7 +354,7 @@ It provides a robust, stochastic modeling framework that maps massive, fluctuati
 ---
 </details>
 
-## 🚀 QFLC Labs and Dataset Simulators — From QDF Engines, Micro/Macro Datasets and Society
+## 🚀 QFLC Labs and Dataset Simulators — From QDF Engines, Micro/Macro Datasets to Society
 
 
 ### 3.🧮🧊 QF-LC Hypercube Hardware Synthesis Engine and Phase Simulator
@@ -482,7 +482,7 @@ It employs asymmetric, fix-free social lensing codes that systematically focus/d
     </li>
     <li>
       <b><a href="https://phibal12.github.io/QFLC-Dashboard/labs/QuSole_QDF_v1-14">🖥️ QuSole: Quantum Social Lens Coding Simulator and Database</a>:</b> 
-      HTML5/JS societal impact, target state and Intelligent Decision Simulator (IDS) simulator based on the QF-LC algorithm. <i>under review</i>
+      HTML5/JS societal impact, target state and Intelligent Decision Simulator (IDS) simulator based on the QF-LC algorithm. <!-- <i>under review</i> -->
     </li>
     <li>
       <b><a href="https://phibal12.github.io/QFLC-Dashboard/labs/QAI_LCode_v1-4">🔬 QuSole & QF-LCA TRI-CORE CONSOLE v1.4</a>:</b> 
@@ -653,7 +653,7 @@ University of Victoria, V8W 2Y2, Canada.
 <div class="bottom-nav">
   <a href="https://github.com/phibal12/QFLC-Dashboard/tree/main"><img src="./assets/github_icon03.png" 
             alt="License" 
-            style="display: inline-block !important; margin-left: 0 !important; width:1.3%; vertical-align: -30px; z-index: 999;" id="github-icon"/> GitHub Home</a>
+            style="display: inline-block !important; margin-left: 0 !important; width:1.2%; vertical-align: -30px; z-index: 999;" id="github-icon"/> GitHub Home</a>
   <a href="#core-objectives">📊 Features</a>
   <a href="#env-setup">🛠 Setup</a>
   <a href="#-repository-contents--widget-links">⊞ Widgets</a>
