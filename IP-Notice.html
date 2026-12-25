@@ -1,31 +1,30 @@
 <details id="ip-notice">
-  <summary>
-    © 2026 Intellectual Property & Proprietary Technology Notice
-  </summary>
-
-  <div id="ip-notice-content">
-    Loading intellectual property notice...
-  </div>
+  <summary>© 2026 Intellectual Property &amp; Proprietary Technology Notice</summary>
+  <div id="ip-notice-content">Loading intellectual property notice...</div>
 </details>
 
+<script src="https://jsdelivr.net"></script>
 <script>
-document.addEventListener("DOMContentLoaded", async () => {
-  const container =
-    document.getElementById("ip-notice-content");
+  document.addEventListener("DOMContentLoaded", async () => {
+    const container = document.getElementById("ip-notice-content");
+    const files = ["./IP-Notice.md", "./Reader.md"];
 
-  try {
-    const response = await fetch("./IP-Notice.md");
+    try {
+      const texts = await Promise.all(
+        files.map(async (path) => {
+          const response = await fetch(path);
+          if (!response.ok) {
+            throw new Error(`Missing file: ${path} (${response.status})`);
+          }
+          return response.text();
+        })
+      );
 
-    if (!response.ok) {
-      throw new Error("Unable to load IP notice");
+      container.innerHTML = texts.map((md) => marked.parse(md)).join("<hr>");
+    } catch (error) {
+      console.error(error);
+      container.textContent =
+        "IP notice temporarily unavailable. Please consult the repository documentation.";
     }
-
-    container.innerHTML = await response.text();
-
-  } catch (error) {
-    container.textContent =
-      "IP notice temporarily unavailable. Please consult the repository documentation.";
-  }
-});
+  });
 </script>
-
