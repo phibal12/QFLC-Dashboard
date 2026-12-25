@@ -251,7 +251,7 @@ The **QF-LCA Gateway** module visually maps how a baseline **Single Field (SF)**
 
 The theoretical concepts discussed in the Post-Ph.-D. Defence Seminar have been synthesized into the following interactive dashboards and simulators of the  2xQuBABE™ system. 
 
-# QuBABE™ Description — From Quantum Field to Practical Hybrid Computing
+# QuBABE™ Description — From Quantum Double Field to Practical Hybrid Computing
 
 **QuBABE™ is a developing hybrid quantum–classical computing architecture based on Quantum Double-Field (QDF) modelling and Quantum Field Lens Coding (QFLC).**
 
@@ -395,6 +395,10 @@ When executing the interactive simulation above using a high-fidelity state comb
 - **Active Geometric Sub-Cubes (Bob & Alice):** The neon nodes and paths display the minimized classical hardware routing tracks. This represents Alice's field scaling mapping over Bob's ground-state spatial targets, locked strictly to an $\mathcal{O}(N^2)$ tracking footprint.
 - **The Oscillating Photon Field Web (Eve's Injection):** The white, dynamically shifting triangular bridge lines manifest the **Three-Way Entanglement Network ($N \geq 3$)**. This visualizes Eve's real-time ancilla qubit injection port intercepting the active pairs.
 - **Deterministic State Lock-In ($P \to 0.99$):** The real-time oscillation demonstrates the decoding of hidden Bell state information out of ambient background noise. This optimization effectively doubles the transition probability space, proving the system's ability to eliminate cryogenic processing bottlenecks in real time.
+
+
+# QFLC Labs, Games, Datasets, and Society — From QDF Engines, Models, Macro Datasets and Simulators
+
 
 
 ### 4.🎯🔄 QDF Phase, PNS Attack and Game Theory Simulator
