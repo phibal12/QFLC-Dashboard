@@ -882,4 +882,4 @@ The software widgets and their datasets provided in this dashboard as <span styl
 This work is licensed under a
 [Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License](https://creativecommons.org/licenses/by-nc-nd/4.0).
     
-© 2026 Philip B. Alipour. All Rights Reserved. &#124; Quantum Field Lens Coding (QF-LC) Framework &#124; 2xQuBABE™ Framework
+<a href="./IP-Notice.html">© 2026 Philip B. Alipour. All Rights Reserved. &#124; Quantum Field Lens Coding (QF-LC) Framework &#124; 2xQuBABE™ Framework</a>
