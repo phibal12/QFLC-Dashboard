@@ -1,30 +1,39 @@
 <details id="ip-notice">
   <summary>© 2026 Intellectual Property &amp; Proprietary Technology Notice</summary>
-  <div id="ip-notice-content">Loading intellectual property notice...</div>
+  <div id="ip-notice-content">
+    View <a href="./IP-Notice.md">IP-Notice.md</a> and <a href="./Reader.md">Reader.md</a>.
+  </div>
 </details>
 
-<script src="https://jsdelivr.net"></script>
 <script>
   document.addEventListener("DOMContentLoaded", async () => {
     const container = document.getElementById("ip-notice-content");
     const files = ["./IP-Notice.md", "./Reader.md"];
+
+    const escapeHtml = (text) =>
+      text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
     try {
       const texts = await Promise.all(
         files.map(async (path) => {
           const response = await fetch(path);
           if (!response.ok) {
-            throw new Error(`Missing file: ${path} (${response.status})`);
+            throw new Error(`${path} returned ${response.status}`);
           }
           return response.text();
         })
       );
 
-      container.innerHTML = texts.map((md) => marked.parse(md)).join("<hr>");
+      container.innerHTML = texts
+        .map((md) =>
+          typeof marked !== "undefined"
+            ? marked.parse(md)
+            : `<pre style="white-space: pre-wrap;">${escapeHtml(md)}</pre>`
+        )
+        .join("<hr>");
     } catch (error) {
-      console.error(error);
-      container.textContent =
-        "IP notice temporarily unavailable. Please consult the repository documentation.";
+      container.innerHTML =
+        'IP notice unavailable here. Read <a href="./IP-Notice.md">IP-Notice.md</a> and <a href="./Reader.md">Reader.md</a>.';
     }
   });
 </script>
