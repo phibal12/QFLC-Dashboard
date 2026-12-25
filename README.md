@@ -828,7 +828,7 @@ This dashboard is the practical implementation of research published at the **Un
 
 **Legal Framework and Trademark Notice (Expand: Click ▶)** 
 
-**<span aria-hidden="true">&#x2696;&#xFE0E; &#x1F4C4;</span> Files: <a href="./IP-Notice.html"> Legal Framework, Intellectual Property &amp; Proprietary Technology Notice</a>**
+**<span style ="color: orange !important;" aria-hidden="true">&#x2696;&#xFE0E; &#x1F4C4;</span> Files: <a href="./IP-Notice.html"> Legal Framework, Intellectual Property &amp; Proprietary Technology Notice</a>**
 
 <details  markdown="block">
 <summary style="font-weight: bold; cursor: pointer; color: orange !important;" class="force-orange">© 2026 Dr. Philip B. Alipour. All Rights Reserved.</summary>
