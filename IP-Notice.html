@@ -1,0 +1,30 @@
+<details id="ip-notice">
+  <summary>
+    © 2026 Intellectual Property & Proprietary Technology Notice
+  </summary>
+
+  <div id="ip-notice-content">
+    Loading intellectual property notice...
+  </div>
+</details>
+
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+  const container =
+    document.getElementById("ip-notice-content");
+
+  try {
+    const response = await fetch("./IP-Notice.html");
+
+    if (!response.ok) {
+      throw new Error("Unable to load IP notice");
+    }
+
+    container.innerHTML = await response.text();
+
+  } catch (error) {
+    container.textContent =
+      "IP notice temporarily unavailable. Please consult the repository documentation.";
+  }
+});
+</script>
