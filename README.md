@@ -828,10 +828,10 @@ This dashboard is the practical implementation of research published at the **Un
 
 **Legal Framework and Trademark Notice (Expand: Click ▶)** 
 
-This section covers the <a href="./IP-Notice.html"> Legal Framework, Intellectual Property &amp; Proprietary Technology Notice</a>. 
+**<span aria-hidden="true">&#x2696;&#xFE0E; &#x1F4C4;</span> Files: <a href="./IP-Notice.html"> Legal Framework, Intellectual Property &amp; Proprietary Technology Notice</a>**
 
 <details  markdown="block">
-<summary style="font-weight: bold; cursor: pointer; color: orange !important;" class="force-orange">© 2026 Dr. Philip B. Alipour. Intellectual Property &amp; Proprietary Technology Notice. All Rights Reserved.</summary>
+<summary style="font-weight: bold; cursor: pointer; color: orange !important;" class="force-orange">© 2026 Dr. Philip B. Alipour. All Rights Reserved.</summary>
 <blockquote>
 This legal framework formulates the QF-LCA for <span style="font-style: italic; color: orange !important;" class="force-italic-orange">strong and robust real-time system state predictions</span>. <span style="font-style: italic; color: orange !important;" class="force-italic-orange">Next-generation quantum computers</span> as <span style="font-weight: bold; color: orange !important;" class="force-orange">QuBABE™</span> and <span style="font-weight: bold; color: orange !important;" class="force-orange">2xQuBABE™</span> computing architectures—encompassing <span style="font-weight: bold; color: orange !important;" class="force-orange">2xQuBABE™ Computer</span>, <span style="font-weight: bold; color: orange !important;" class="force-orange">2xQuBABE™ Computing</span>, <span style="font-weight: bold; color: orange !important;" class="force-orange">2xQuBABE™ Systems</span>, and <span style="font-weight: bold; color: orange !important;" class="force-orange">Quantum Field Lens Coding™</span>—are proprietary trademarks used in conjunction with <span style="font-weight: bold; color: orange !important;" class="force-orange">Quantum Double-Field (QDF)</span> processing architectures. <span style="font-weight: bold; color: orange !important;" class="force-orange">2xQuBABE™</span> represents the commercial implementation of the <span style="font-weight: bold; color: orange !important;" class="force-orange">Quantum Field Lens Coding Algorithm (QF-LCA)</span>, successfully defended and archived under university intellectual repository standards at the University of Victoria, BC, Canada.
 </blockquote>
