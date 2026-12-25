@@ -247,7 +247,7 @@ The **QF-LCA Gateway** module visually maps how a baseline **Single Field (SF)**
 
 ---
 
-## 🖲️⊞ Interactive 2xQuBABE™ System 
+## 🖲️⊞ Interactive 2xQuBABE™ System + QFLC Simulators 
 
 The theoretical concepts discussed in the Post-Ph.-D. Defence Seminar have been synthesized into the following interactive dashboards and simulators of the 2xQuBABE™ system. 
 
@@ -356,7 +356,7 @@ It provides a robust, stochastic modeling framework that maps massive, fluctuati
 ---
 </details>
 
-
+## 🚀 QFLC Labs and Dataset Simulators — From QDF Engines, Micro/Macro Datasets and Society
 
 
 ### 3.🧮🧊 QF-LC Hypercube Hardware Synthesis Engine and Phase Simulator
@@ -391,8 +391,6 @@ By analyzing the vertex-to-vertex  transitions within the QDF model and QF lens 
 
 <!-- Video or gif image/clip of the simulation sample goes right here -->
 
-
-
 ### 🧠👁🧩 Understanding the Live QF-LC Hypercube (QFLCH) Simulation
 When executing the interactive simulation above using a high-fidelity state combination (e.g., the **4D Dimensions** with Minterm option addressing a given input of **0, 2, 8, 10** at **T ≈ 0.93 K**), the QFLCH canvas dynamically tracks real-time hardware actions:
 
@@ -400,8 +398,6 @@ When executing the interactive simulation above using a high-fidelity state comb
 - **The Oscillating Photon Field Web (Eve's Injection):** The white, dynamically shifting triangular bridge lines manifest the **Three-Way Entanglement Network ($N \geq 3$)**. This visualizes Eve's real-time ancilla qubit injection port intercepting the active pairs.
 - **Deterministic State Lock-In ($P \to 0.99$):** The real-time oscillation demonstrates the decoding of hidden Bell state information out of ambient background noise. This optimization effectively doubles the transition probability space, proving the system's ability to eliminate cryogenic processing bottlenecks in real time.
 
-
-## 🚀 QFLC Labs, Games, Datasets, and Society — From QDF Engines, Micro/Macro Datasets and Simulators
 
 ### 4.🎯🔄 QDF Phase, PNS Attack and Game Theory Simulator
 <a href="https://phibal12.github.io/QFLC-Dashboard/labs/QDF_P_Engine" target="_blank"><img src="./assets/QDF_Strong_P2.png" alt="Geometry Lab" height="70%" width="70%" style="border-radius:8px;"></a><br> 
@@ -643,7 +639,7 @@ Dept. of Electrical and Computer Engineering,
 University of Victoria, V8W 2Y2, Canada.
 
 * 📩 Email: [philipbaback_orbsix@msn.com](mailto:philipbaback_orbsix@msn.com) or [philipbaback66@gmail.com](mailto:philipbaback66@gmail.com)
-* Personal Web: [studentweb.uvic.ca/~phibal12/index](https://studentweb.uvic.ca/~phibal12/index)
+* ORCID Webpage: [https://orcid.org/0000-0003-1037-018X](https://orcid.org/0000-0003-1037-018X)
 
 ---
 **Three new publications regarding high-fidelity QAI classifiers and Hypercube topology are currently in preparation:**
