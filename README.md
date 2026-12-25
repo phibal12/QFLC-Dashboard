@@ -266,18 +266,18 @@ With potential applications in complex-data classification and biomedical inform
 <details markdown="block">
 
 <summary style="font-weight: bold; cursor: pointer;">Click to expand: Descriptive List for 2xQuBABE™ System Simulation and Architecture</summary>
-* - Scientific foundation: QDF, QF-LC and tripartite quantum information processing.
-* - Computational innovation: 3/4/6-qubit architecture, QDF matrix, ancillary Eve and quantum–classical co-processing.
-  * - QDF / ABE processing: Lens coding, tripartite correlations and computational processing.
-  *   - QDF circuit handles quantum-state encoding, entanglement and measurement operations.
-  *   - QDF readout produces results that can be compared with the original dataset and the predicted classification.
-* - Classical pre-/co-processing, control and monitoring: SBC, phase-space covariance monitoring, Berry Pi (phase) integration and feedback. 
-  * - Berry Pi provides classical computational support.
-  * - Integral equations process the evolving phase-space measurements and relate them to the incoming dataset. 
-  * - SBC monitors covariance and phase-space behaviour.
-  * - PIG (phase-inversion gate) provides the proposed balancing or phase-inversion feedback.
-* - QDF readout and classical classification: Compare predicted and measured results from the last two steps of the hybrid co-processors.
-* - Potential applications: Data classification, pattern recognition, cybersecurity, and biomedical research.
+* Scientific foundation: QDF, QF-LC and tripartite quantum information processing.
+* Computational innovation: 3/4/6-qubit architecture, QDF matrix, ancillary Eve and quantum–classical co-processing.
+- QDF / ABE processing: Lens coding, tripartite correlations and computational processing.
+- QDF circuit handles quantum-state encoding, entanglement and measurement operations.
+  - QDF readout produces results that can be compared with the original dataset and the predicted classification.
+* Classical pre-/co-processing, control and monitoring: SBC, phase-space covariance monitoring, Berry Pi (phase) integration and feedback. 
+- Berry Pi provides classical computational support.
+- Integral equations process the evolving phase-space measurements and relate them to the incoming dataset. 
+- SBC monitors covariance and phase-space behaviour.
+- PIG (phase-inversion gate) provides the proposed balancing or phase-inversion feedback.
+* QDF readout and classical classification: Compare predicted and measured results from the last two steps of the hybrid co-processors.
+* Potential applications: Data classification, pattern recognition, cybersecurity, and biomedical research.
 </details>
 
 *QuBABE™ remains under development, with its proposed architecture and performance requiring further simulation and experimental validation.*
@@ -285,8 +285,6 @@ With potential applications in complex-data classification and biomedical inform
 ## 🚀 2xQuBABE™ via QFLC Dashboard: Quantum Bell<i>-ABE</i> Field Lens Coding 
 ### Real-Time Quantum State Emulation & Multi-Scale Telemetry Monitoring
 [![UN SDG 7: Affordable and Clean Energy via Institutional Audit: UVic ETD Repository](./assets/SDG_wheel02.png)](https://phibal12.github.io/QFLC-Dashboard/PBA_Portfolio.html#2xqubabe-publication)
-
-
 
 The newly-finalized 2xQuBABE™ Macro/Microscopic Sampling Simulator — built on underlying Quantum Double-Field (QDF) framework — is designed to address **high-dimensional design-space optimization** and **surrogate modeling** with **strong system state prediction** and **computational performance**. 
 
@@ -312,7 +310,7 @@ It provides a robust, stochastic modeling framework that maps massive, fluctuati
 
 
 ### 2.🧮🧊 2xQuBABE™ System Simulator and Architecture
-<a href="https://phibal12.github.io/QFLC-Dashboard/systems/2xQuBABE/QuBABE_CNT-Lattice-QDF_Demo-v1" target="_blank"><img src="assets/2xQuBABE_Banner.png" alt="QF-LC Hardware Synthesis 2xQuBABE System" style="width: 100% !important; max-width: none !important; border-radius: 8px; border: 2px solid teal; position: relative; left: 50%; transform: translateX(-50%);"></a><br> 
+<a href="https://phibal12.github.io/QFLC-Dashboard/systems/2xQuBABE/QuBABE_CNT-Lattice-QDF_Demo-v1" target="_blank"><img src="assets/2xQuBABE_Banner.png" alt="QF-LC Hardware Synthesis 2xQuBABE System" style="width: 100% !important; max-width: none !important; border-radius: 8px; border: 2px solid teal; position: relative; left: 50%; transform: translateX(-50%);"></a> 
 
 **QuBABE™ (<i>Q-Babe</i>)** is a **next-generation hybrid quantum-classical system architecture** and **mathematical engine** powered by double field computation (DFC) and quantum field lens coding (QF-LC).
 
