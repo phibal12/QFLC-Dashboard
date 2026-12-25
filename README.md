@@ -247,9 +247,9 @@ The **QF-LCA Gateway** module visually maps how a baseline **Single Field (SF)**
 
 ---
 
-## 🖲️⊞ Interactive 2xQuBABE™ System + QFLC Simulators 
+## 🖲️⊞ Interactive 2xQuBABE™ + QFLC Systems 
 
-The theoretical concepts discussed in the Post-Ph.-D. Defence Seminar have been synthesized into the following interactive dashboards and simulators of the 2xQuBABE™ system. 
+The theoretical concepts discussed in the Post-Ph.D. Defence Seminar have been synthesized into the following interactive dashboards and simulators of the 2xQuBABE™ system. 
 
 ## 🚀 QuBABE™ Description — From Quantum Double Field to Practical Hybrid Computing
 
@@ -268,14 +268,14 @@ With potential applications in complex-data classification and biomedical inform
 <summary style="font-weight: bold; cursor: pointer;">Click to expand: Descriptive List for 2xQuBABE™ System Simulation and Architecture</summary>
 * Scientific foundation: QDF, QF-LC and tripartite quantum information processing.
 * Computational innovation: 3/4/6-qubit architecture, QDF matrix, ancillary Eve and quantum–classical co-processing.
-- QDF / ABE processing: Lens coding, tripartite correlations and computational processing.
-- QDF circuit handles quantum-state encoding, entanglement and measurement operations.
-  - QDF readout produces results that can be compared with the original dataset and the predicted classification.
+  - QDF / ABE processing: Lens coding, tripartite correlations and computational processing.
+    - QDF circuit handles quantum-state encoding, entanglement and measurement operations.
+    - QDF readout produces results that can be compared with the original dataset and the predicted classification.
 * Classical pre-/co-processing, control and monitoring: SBC, phase-space covariance monitoring, Berry Pi (phase) integration and feedback. 
-- Berry Pi provides classical computational support.
-- Integral equations process the evolving phase-space measurements and relate them to the incoming dataset. 
-- SBC monitors covariance and phase-space behaviour.
-- PIG (phase-inversion gate) provides the proposed balancing or phase-inversion feedback.
+  - Berry Pi provides classical computational support.
+  - Integral equations process the evolving phase-space measurements and relate them to the incoming dataset. 
+  - SBC monitors covariance and phase-space behaviour.
+  - PIG (phase-inversion gate) provides the proposed balancing or phase-inversion feedback.
 * QDF readout and classical classification: Compare predicted and measured results from the last two steps of the hybrid co-processors.
 * Potential applications: Data classification, pattern recognition, cybersecurity, and biomedical research.
 </details>
