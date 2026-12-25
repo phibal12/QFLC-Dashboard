@@ -246,8 +246,33 @@ Based on the Post-Ph.D. Defence Seminar entitled [Quantum Field Lens Coding: A N
 
 ## 🖲️⊞ Interactive 2xQuBABE™ System 
 
-. . . The theoretical concepts discussed in the seminar have been synthesized into the following interactive dashboards and simulators. 
+. . . The theoretical concepts discussed in the Post-Ph.-D. Defence Seminar have been synthesized into the following interactive dashboards and simulators of the  2xQuBABE™ system. 
 
+# QuBABE™ Description — From Quantum Field to Practical Hybrid Computing
+
+**QuBABE™ is a developing hybrid quantum–classical computing architecture based on Quantum Double-Field (QDF) modelling and Quantum Field Lens Coding (QFLC).**
+
+This architecture combines tripartite Alice–Bob–Eve entanglement, quantum-state encoding, phase-space covariance monitoring and classical co-processing to investigate more reliable quantum-state prediction and measurement verification.
+
+Its proposed architecture integrates silicon T-centre-compatible technology, QDF lens coding, a (three/four/six)-qubit computational framework, and a Symplectic Balancer Card (SBC) for mathematical border state monitoring and feedback.
+
+With potential applications in complex-data classification and biomedical information processing, QuBABE™ aims to connect theoretical quantum research with practical computational architectures.
+
+**Research vision: From quantum-state representation to predictive hybrid computing of any state or transition.**
+
+- Scientific foundation: QDF, QF-LC and tripartite quantum information processing.
+- Computational innovation: 3/4/6-qubit architecture, QDF matrix, ancillary Eve and quantum–classical co-processing.
+  - QDF / ABE processing: Lens coding, tripartite correlations and computational processing.
+    - QDF circuit handles quantum-state encoding, entanglement and measurement operations.
+    - QDF readout produces results that can be compared with the original dataset and the predicted classification.
+- Classical pre-/co-processing, control and monitoring: SBC, phase-space covariance monitoring, Berry Pi (phase) integration and feedback. 
+  - Berry Pi provides classical computational support.
+  - Integral equations process the evolving phase-space measurements and relate them to the incoming dataset. 
+  - SBC monitors covariance and phase-space behaviour.
+  - PIG (phase-inversion gate) provides the proposed balancing or phase-inversion feedback.
+- Potential applications: Data classification, pattern recognition, cybersecurity, and biomedical research.
+
+*QuBABE™ remains under development, with its proposed architecture and performance requiring further simulation and experimental validation.*
 
 # 🚀 2xQuBABE™ via QFLC Dashboard: Quantum Bell<i>-ABE</i> Field Lens Coding 
 ### Real-Time Quantum State Emulation & Multi-Scale Telemetry Monitoring
