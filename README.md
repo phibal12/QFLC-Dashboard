@@ -71,8 +71,6 @@ Math Mode:  <a href="https://www.mathjax.org" target="_blank">
 </details>
 
 
-
-
 ---
 ### Predictive State Simulation for <i>N</i>-Qubit Machines
 
@@ -105,6 +103,20 @@ for <i>real-time quantum State emulation and multi-scale Telemetry monitoring</i
 * **Context:** The method, often termed QF-LCA, has been validated using quantum hardware, for example, through methods detailed in this ScienceDirect article.This approach is highly relevant for quantum computing, providing a way to handle high-dimensional datasets and improve the reliability of quantum simulations. 
 
 </details>
+
+---
+
+## 🎓 Post-PhD Seminar Summary
+
+Based on the Post-Ph.D. Defence Seminar entitled [Quantum Field Lens Coding: A New Way to Predict Particle States and System Events](https://www.uvic.ca/ecs/ece/current/graduate/events/event.php?id=1360) at UVic and the summarized transcript, this collection is built upon several core theoretical pillars:
+
+* **The SF-to-QDF Field Transform:** Transitioning systems from a Superfluid (SF) state to a Quantum Density Fluctuation (QDF) state. This involves utilizing the scalar $\kappa$ to adjust field interactions and focus the quantum "lens."
+* **Equation (53) and Thermodynamic Integration:** modelling the exact transition probability to a target state over time. Entanglement Entropy (EE) is mathematically defined as the "fuel" or cost of this operation, routing physical logic around thermal limits.
+* **Global Impact and Universality:** The QDF model is validated as a universal framework applicable across classical and quantum events. It fosters new approaches in quantum communication (QKD), thermodynamics, biological diagnostics, and clean energy modelling (mapping to SDG 7 targets).
+
+---
+**Current Status:** Generalizing for academic R&D, industrial and societal applications. Two new publications regarding high-fidelity state-classification are currently in preparation, and another under peer-review by Societal Impacts journal.
+
 
 
 ## ⚙️🚀 Core Capabilities
@@ -168,6 +180,11 @@ This collection serves as a unified portfolio, translating the theoretical frame
 | **[7. QuSole DB: Quantum Social Lensing Database and AI](#7-qusole-db-quantum-social-lensing-database-and-ai)** | 
 
 ---
+
+## 🖲️⊞ Interactive Widget Collection
+
+The QF-LCA software and hardware simulators discussed in the post-Ph.-D. Defence seminar have been synthesized into the following interactive dashboards and simulators. 
+
 ### 1.🧮🧊 QFLC Framework: Probability Doubling by QDF modelling
 
 <a href="labs/QFLC_Framework.html" target="_blank"><img src="assets/PhD-GAbstract.png" alt="QF-LC Dissertation Framework" style="width: 100% !important; max-width: none !important; border-radius: 8px; border: 2px solid teal; position: relative; left: 50%; transform: translateX(-50%);"></a><br> 
@@ -230,23 +247,9 @@ The **QF-LCA Gateway** module visually maps how a baseline **Single Field (SF)**
 
 ---
 
-## 🎓 Post-PhD Seminar Summary
-
-Based on the Post-Ph.D. Defence Seminar entitled [Quantum Field Lens Coding: A New Way to Predict Particle States and System Events](https://www.uvic.ca/ecs/ece/current/graduate/events/event.php?id=1360) at UVic and the summarized transcript, this collection is built upon several core theoretical pillars:
-
-* **The SF-to-QDF Field Transform:** Transitioning systems from a Superfluid (SF) state to a Quantum Density Fluctuation (QDF) state. This involves utilizing the scalar $\kappa$ to adjust field interactions and focus the quantum "lens."
-* **Equation (53) and Thermodynamic Integration:** modelling the exact transition probability to a target state over time. Entanglement Entropy (EE) is mathematically defined as the "fuel" or cost of this operation, routing physical logic around thermal limits.
-* **Global Impact and Universality:** The QDF model is validated as a universal framework applicable across classical and quantum events. It fosters new approaches in quantum communication (QKD), thermodynamics, biological diagnostics, and clean energy modelling (mapping to SDG 7 targets).
-
----
-**Current Status:** Generalizing for academic R&D, industrial and societal applications. Two new publications regarding high-fidelity state-classification are currently in preparation, and another under peer-review by Societal Impacts journal.
-
-
----
-
 ## 🖲️⊞ Interactive 2xQuBABE™ System 
 
-. . . The theoretical concepts discussed in the Post-Ph.-D. Defence Seminar have been synthesized into the following interactive dashboards and simulators of the  2xQuBABE™ system. 
+The theoretical concepts discussed in the Post-Ph.-D. Defence Seminar have been synthesized into the following interactive dashboards and simulators of the  2xQuBABE™ system. 
 
 # QuBABE™ Description — From Quantum Field to Practical Hybrid Computing
 
@@ -302,8 +305,7 @@ It provides a robust, stochastic modeling framework that maps massive, fluctuati
 
 ---
 
-## 🖲️⊞ Interactive Widget Collection
-The QF-LCA software and hardware simulators discussed in the seminar have been synthesized into the following interactive dashboards and simulators. 
+
 
 ### 2.🧮🧊 2xQuBABE™ System Simulator and Architecture
 <a href="https://phibal12.github.io/QFLC-Dashboard/systems/2xQuBABE/QuBABE_CNT-Lattice-QDF_Demo-v1" target="_blank"><img src="assets/2xQuBABE_Banner.png" alt="QF-LC Hardware Synthesis 2xQuBABE System" style="width: 100% !important; max-width: none !important; border-radius: 8px; border: 2px solid teal; position: relative; left: 50%; transform: translateX(-50%);"></a><br> 
@@ -638,7 +640,6 @@ University of Victoria, V8W 2Y2, Canada.
 * Personal Web: [studentweb.uvic.ca/~phibal12/index](https://studentweb.uvic.ca/~phibal12/index)
 
 ---
-
 **Three new publications regarding high-fidelity QAI classifiers and Hypercube topology are currently in preparation:**
 
 - Real-Time $\mathcal{O}(1)$ Quantum Field Lens Coding via Fractal Information Shells
@@ -646,7 +647,7 @@ University of Victoria, V8W 2Y2, Canada.
 - Scaling Hybrid Quantum-Classical Computing Architectures via QF-LCH: Quantum Field Lens Coding Hypercube 
 
 ---
-<br>
+
 
 <!-- Fixed Bottom Menu -->
 <div class="bottom-nav">
