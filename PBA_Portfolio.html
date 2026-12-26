@@ -16,8 +16,6 @@ standalone: true
 <link rel="stylesheet" href="assets/css/portfolio_style.css" type="text/css">
 
 
-
-
 <!-- 1. THE TOGGLE BUTTON HTML STRUCTURE -->
 <div class="theme-toggle-container">
   <button id="local-theme-toggle" onclick="toggleLocalTheme()">☾ |Switch to Dark Mode</button>
@@ -326,7 +324,7 @@ standalone: true
     </a>
 	<!-- REPLACE 'assets/resume.pdf or cv.pdf' with your actual resume file path or URL link -->
       <a class="profile-btn btn-secondary" href="assets/Dr_Philip_B_Alipour_CV.pdf"  data-tooltip="View Philip B. Alipour Resume" target="_blank" rel="noopener noreferrer">
-        Résumé
+        CV / Résumé
       </a>
 	  <!-- 💬 Message Button (Add this right after the Resume button) -->
 <a class="profile-btn btn-message" href="#" onclick="secureEmail(event)" data-tooltip="Spam-Protected Contact Link" rel="noopener noreferrer">
@@ -524,13 +522,13 @@ function secureEmail(event) {
           <ul class="tree-branch" style="list-style-type: none; padding-left: 20px; border-left: 1px dashed #21262d;">
             <li class="tree-item file" style="color: #8b949e;"><span class="file-icon" style="margin-right: 5px;">🖼️</span>image_portrait.png (Illustrated Graphical Abstracts)</li>
             <li class="tree-item file" style="color: #8b949e;"><span class="file-icon" style="margin-right: 5px;">🖼️</span>image_x.y (x.png, x.jpeg, x.jpg, ...)</li>
-			 <li class="tree-item file" style="color: #8b949e;"><span class="file-icon" style="margin-right: 5px;">...️</span>x_y.z (Diagrams, Charts, Icons, Blueprints, Video, Audio, Markdown, ...)</li>
+			 <li class="tree-item file" style="color: #8b949e;"><span class="file-icon" style="margin-right: 5px;">...️</span>x_y.z (Diagrams, Charts, Icons, Blueprints, Video, Audio, Markdown, Notebooks, ...)</li>
           </ul>
         </li>
 
-        <!-- Subfolder: labs -->
+        <!-- Subfolder: Widgets -->
         <li class="tree-item folder is-open" style="margin-top: 6px;">
-          <span class="tree-toggle" style="color: #e6db74;"><span class="folder-icon" style="margin-right: 5px;">▼</span>labs/</span>
+          <span class="tree-toggle" style="color: #e6db74;"><span class="folder-icon" style="margin-right: 5px;">▼</span>widgets/</span>
           <ul class="tree-branch" style="list-style-type: none; padding-left: 20px; border-left: 1px dashed #21262d;">
             <!-- Nested Active Module: QuSole -->
             <li class="tree-item folder" style="margin-top: 3px;">
@@ -538,7 +536,7 @@ function secureEmail(event) {
               <ul class="tree-branch" style="list-style-type: none; padding-left: 20px;">
                 <li class="tree-item file computational-node">
                   <span class="file-icon" style="color: #ffa500; margin-right: 5px;">⚡</span> 
-                  <a href="labs/QuSole/index.html" target="_blank" style="color: #ffa500; text-decoration: none; border-bottom: 1px dashed rgba(255,165,0,0.4);">index.html (Live QuSole Sim)</a>
+                  <a href="https://phibal12.github.io/QFLC-Dashboard/labs/QuSole_GAbstract_v1.html" target="_blank" style="color: #ffa500; text-decoration: none; border-bottom: 1px dashed rgba(255,165,0,0.4);">index.html (Live QuSole Sim)</a>
                 </li>
               </ul>
             </li>
@@ -548,26 +546,26 @@ function secureEmail(event) {
               <ul class="tree-branch" style="list-style-type: none; padding-left: 20px;">
                 <li class="tree-item file computational-node">
                   <span class="file-icon" style="color: #ffa500; margin-right: 5px;">⚡</span> 
-                  <a href="labs/QFLCS/index.html" target="_blank" style="color: #ffa500; text-decoration: none; border-bottom: 1px dashed rgba(255,165,0,0.4);">index.html (Basic Live QFLC Sim)</a>
+                  <a href="https://phibal12.github.io/QFLCS/index.html" target="_blank" style="color: #ffa500; text-decoration: none; border-bottom: 1px dashed rgba(255,165,0,0.4);">index.html (Basic Live QFLC Sim)</a>
                 </li>
               </ul>
             </li>
-            <!-- Compiler Anchor -->
-            <li class="tree-item file computational-node" style="margin-top: 3px; margin-bottom: 3px;">
-              <span class="file-icon" style="color: #ffa500; margin-right: 5px;">⚡</span> 
-              <a href="labs/QFLCH" target="_blank" style="color: #ffa500; text-decoration: none; border-bottom: 1px dashed rgba(255,165,0,0.4);">QFLCH (Hypercube Compiler)</a>
-            </li>
-          </ul>
-        </li>
+			<li class="tree-item file" style="color: #8b949e;"><span class="file-icon" style="margin-right: 5px;">...️</span>index_x.html (QFLCA Dashboard Hub, QFLC Framework Hub, ...)</li>
 
-        <!-- Subfolder: widgets -->
+        <!-- Subfolder: labs -->
         <li class="tree-item folder is-open" style="margin-top: 6px;">
-          <span class="tree-toggle" style="color: #f92672;"><span class="folder-icon" style="margin-right: 5px;">▼</span>widgets/</span>
+          <span class="tree-toggle" style="color: #f92672;"><span class="folder-icon" style="margin-right: 5px;">▼</span>labs/</span>
           <ul class="tree-branch" style="list-style-type: none; padding-left: 20px; border-left: 1px dashed #21262d;">
+		  <!-- Compiler Anchor -->
             <li class="tree-item file computational-node" style="margin-top: 3px; margin-bottom: 3px;">
               <span class="file-icon" style="color: #ffa500; margin-right: 5px;">⚡</span> 
-              <a href="widgets/qdf_abe_telemetry.html" target="_blank" style="color: #ffa500; text-decoration: none; border-bottom: 1px dashed rgba(255,165,0,0.4);">qdf_abe_telemetry.html (6-Qubit PQC-QDF Telemetry Panel)</a>
+              <a href="https://phibal12.github.io/QFLC-Dashboard/labs/QFLCH.html" target="_blank" style="color: #ffa500; text-decoration: none; border-bottom: 1px dashed rgba(255,165,0,0.4);">QFLCH (QDLC Hypercube Lab & Compiler)</a>
             </li>
+            <li class="tree-item file computational-node" style="margin-top: 3px; margin-bottom: 3px;">
+              <span class="file-icon" style="color: #ffa500; margin-right: 5px;">⚡</span> 
+              <a href="https://phibal12.github.io/QFLC-Dashboard/labs/QDF-Lens.html" target="_blank" style="color: #ffa500; text-decoration: none; border-bottom: 1px dashed rgba(255,165,0,0.4);">QDF-Lens.html (QDF Lensing Lab)</a>
+            </li>
+			<li class="tree-item file" style="color: #8b949e;"><span class="file-icon" style="margin-right: 5px;">...️</span>index_x.html (QDF Lens, QDF Games, 6-Qubit QDF-ABE Telemetry, QDF Kappa Scalar, ...)</li>
           </ul>
         </li>
 
@@ -580,8 +578,9 @@ function secureEmail(event) {
               <ul class="tree-branch" style="list-style-type: none; padding-left: 20px;">
                 <li class="tree-item file computational-node" style="margin-top: 3px; margin-bottom: 3px;">
                   <span class="file-icon" style="color: #ffa500; margin-right: 5px;">⚡</span> 
-                  <a href="systems/2xQuBABE/QuBABE_CNT-Lattice-QDF_Demo-v1.html" target="_blank" style="color: #ffa500; text-decoration: none; border-bottom: 1px dashed rgba(255,165,0,0.4);">QuBABE_CNT-Lattice-QDF_Demo-v1.html (2xQuBABE™ Engine)</a>
+                  <a href="https://phibal12.github.io/QFLC-Dashboard/systems/2xQuBABE/QuBABE_CNT-Lattice-QDF_Demo-v1.html" target="_blank" style="color: #ffa500; text-decoration: none; border-bottom: 1px dashed rgba(255,165,0,0.4);">QuBABE_CNT-Lattice-QDF_Demo-v1.html (2xQuBABE™ Engine)</a>
                 </li>
+				<li class="tree-item file" style="color: #8b949e;"><span class="file-icon" style="margin-right: 5px;">...️</span>x_y.z (Diagrams, Charts, Icons, Blueprints, Video, Audio, Subsystems, Contracts, Budget-sheet, ...)</li>
               </ul>
             </li>
           </ul>
@@ -1344,8 +1343,17 @@ document.addEventListener("DOMContentLoaded", () => {
         window.open(qflchUrl, '_blank'); 
 		// NEW SUCCESS NOTIFICATION LINE: Fires right after the new tab drops open
         appendHistoryLine("Session branched to virtual pipeline successfully. Monitoring active QFLCH/hypercube sim port context...", "#79c0ff");
+		}, 1000);	
+    }
+	  else if (lowerCommand === "execute --qdf-lens --map-scalar-fields") {
+      // Print the success line directly without running the typing animation again
+      appendHistoryLine("Mapping scalar fields to QDF Lensing environment... Done.", "yellow");
+	  setTimeout(() => { 
+        window.open(qdflensUrl, '_blank'); 
+		// NEW SUCCESS NOTIFICATION LINE: Fires right after the new tab drops open
+        appendHistoryLine("Session branched to virtual pipeline successfully. Monitoring active QDF lens sim port context...", "#79c0ff");
 		}, 1000);
-    }else if (lowerCommand === "execute --qubabe --map-scalar-fields" || lowerCommand ==="execute --2xqubabe.sys" || lowerCommand ==="execute --qubabe.sys") {
+	} else if (lowerCommand === "execute --qubabe --map-scalar-fields" || lowerCommand ==="execute --2xqubabe.sys" || lowerCommand ==="execute --qubabe.sys") {
       // Print the success line directly without running the typing animation again
       appendHistoryLine("Run 2xQuBABE system for scalar field mapping environment... Done.", "pink");
 	  setTimeout(() => { 
