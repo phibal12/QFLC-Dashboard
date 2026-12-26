@@ -354,7 +354,7 @@ It provides a robust, stochastic modeling framework that maps massive, fluctuati
 ---
 </details>
 
-## 🚀 QFLC Labs and Dataset Simulators — From Micro/Macro Datasets to QDF Engines and Society
+## 🚀 QFLC Labs and Datasets — From Micro/Macro Datasets to QDF Engines and Society
 
 
 ### 3.🧮🧊 QF-LC Hypercube Hardware Synthesis Engine and Phase Simulator
