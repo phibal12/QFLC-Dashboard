@@ -53,8 +53,8 @@
       <img src="https://img.shields.io/badge/Elsevier-Author_Publications-%23FF6C00?logo=elsevier&logoColor=%23FF6C00" alt="Author's Publications" style="display: inline-block; margin: 0; vertical-align: middle;">
     </a>
 	<hr>
-  <b> Repository Scale &amp; Language Contents:</b> <br><img src="https://img.shields.io/github/repo-size/phibal12/QFLC-Dashboard?style=default&color=maroon" alt="Repo Size"> ---->
-  <img src="https://img.shields.io/github/languages/count/phibal12/QFLC-Dashboard?color=teal&style=default" alt="Language Count"> :
+  <b> Repository Scale &amp; Language Contents:</b> <img src="https://img.shields.io/github/repo-size/phibal12/QFLC-Dashboard?style=default&color=maroon" alt="Repo Size"> ---->
+  <img src="https://img.shields.io/github/languages/count/phibal12/QFLC-Dashboard?color=teal&style=default" alt="Language Count"> 
   <br />
   <img src="https://img.shields.io/badge/HTML-49.2%25-e34c26?style=default&logo=html5&logoColor=white" alt="HTML">  + 
 { <img src="https://img.shields.io/badge/JavaScript-46%25-f7df1e?style=default&logo=javascript&logoColor=black" alt="JavaScript"> ,
