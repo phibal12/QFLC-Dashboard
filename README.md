@@ -41,9 +41,9 @@
     <a href="https://github.com/phibal12" style="display: inline-block;">
       <img src="https://img.shields.io/badge/GitHub-phibal12%20profile%20+%20projects-009688.svg?style=flat&amp;logo=github" alt="GitHub Profile" style="display: inline-block; margin: 0; vertical-align: middle;">
     </a>
-    <a href="https://img.shields.io/badge/LinkedIn-blue.svg?style=flat&amp;logo=linkedin&logoColor=white" style="display: inline-block;">
-      <img src="http://ca.linkedin.com/pub/philip-baback-alipour/b/b13/b35" alt="Author's LinkedIn" style="display: inline-block; margin: 0; vertical-align: middle;">
-    </a>
+    <a href="http://ca.linkedin.com/pub/philip-baback-alipour/b/b13/b35" style="display: inline-block;">
+      <img src="https://img.shields.io/badge/LinkedIn-blue.svg?style=flat&amp;logo=linkedin&logoColor=white" alt="Author's LinkedIn" style="display: inline-block; margin: 0; vertical-align: middle;">
+    </a> <br>
     Academic:
     <a href="https://orcid.org/0000-0003-1037-018X" style="display: inline-block;">
       <img src="https://img.shields.io/badge/ORCID-0000--0003--1037--018X-A6CE39?logo=orcid" alt="Author's ORCID" style="display: inline-block; margin: 0; vertical-align: middle;">
@@ -677,7 +677,8 @@ University of Victoria, V8W 2Y2, Canada.
             style="display: inline-block !important; margin-left: 0 !important; width:1.2%; vertical-align: -30px; z-index: 999;" id="github-icon"/> GitHub Home</a>
   <a href="#core-objectives">📊 Features</a>
   <a href="#env-setup">🛠 Setup</a>
-  <a href="#-repository-contents--widget-links">⊞ Widgets</a>
+  <a href="#-visual-directory">⊞ Widget Dir</a>
+  <a href="#-repository-contents--widget-links">⊞ Widget List</a>
   <a href="#contact">📩 Contact</a>
   <a href="#-profile">👨‍💻 Profile</a>
   <a href="#">↑ Back to Top</a>
