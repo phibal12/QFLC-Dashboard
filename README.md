@@ -36,14 +36,28 @@
 <meta property="og:description" content="A specialized simulator and validator for Quantum Double-Field (QDF) models and logic stability.">
 <meta property="og:image" content="https://github-readme-stats.shion.dev/api/pin/?username=phibal12&repo=QFLC-Dashboard&theme=tokyonight">
 
-<div align="left" markdown="1">
-Social: [![GitHub Profile](https://img.shields.io/badge/GitHub-phibal12%20profile%20+%20projects-009688.svg?style=flat&amp;logo=github)](https://github.com/phibal12)
-[![Author's LinkedIn](https://img.shields.io/badge/LinkedIn-blue.svg?style=flat&amp;logo=linkedin&logoColor=white)](http://ca.linkedin.com/pub/philip-baback-alipour/b/b13/b35)
+<div align="left" style="text-align: left;">
+  <p style="text-align: left;">
+    Social:
+    <a href="https://github.com/phibal12" style="display: inline-block;">
+      <img src="https://img.shields.io/badge/GitHub-phibal12%20profile%20+%20projects-009688.svg?style=flat&amp;logo=github" alt="GitHub Profile" style="display: inline-block; margin: 0; vertical-align: middle;">
+    </a>
+    <a href="https://img.shields.io/badge/LinkedIn-blue.svg?style=flat&amp;logo=linkedin&logoColor=white" style="display: inline-block;">
+      <img src="http://ca.linkedin.com/pub/philip-baback-alipour/b/b13/b35" alt="Author's LinkedIn" style="display: inline-block; margin: 0; vertical-align: middle;">
+    </a>
+  </p>
 
-Academic: [![Author's ORCID](https://img.shields.io/badge/ORCID-0000--0003--1037--018X-A6CE39?logo=orcid)](https://orcid.org/0000-0003-1037-018X)
-[![Author's Publications](https://img.shields.io/badge/Elsevier-Author_Publications-%23FF6C00?logo=elsevier&logoColor=%23FF6C00
-)](https://www.sciencedirect.com/science/article/pii/S2665963824000915)
+  <p style="text-align: left;">
+    Academic:
+    <a href="https://orcid.org/0000-0003-1037-018X" style="display: inline-block;">
+      <img src="https://img.shields.io/badge/ORCID-0000--0003--1037--018X-A6CE39?logo=orcid" alt="Author's ORCID" style="display: inline-block; margin: 0; vertical-align: middle;">
+    </a>
+    <a href="https://www.sciencedirect.com/science/article/pii/S2665963824000915" style="display: inline-block;">
+      <img src="https://img.shields.io/badge/Elsevier-Author_Publications-%23FF6C00?logo=elsevier&logoColor=%23FF6C00" alt="Author's Publications" style="display: inline-block; margin: 0; vertical-align: middle;">
+    </a>
+  </p>
 </div>
+
 
 <div class="stats-header">
   <b> Repository Scale &amp; Language Contents:</b> <br><img src="https://img.shields.io/github/repo-size/phibal12/QFLC-Dashboard?style=default&color=maroon" alt="Repo Size"> ---->
@@ -61,7 +75,7 @@ Academic: [![Author's ORCID](https://img.shields.io/badge/ORCID-0000--0003--1037
   </a>
 
 Math Mode:  <a href="https://www.mathjax.org" target="_blank">
- <img  src="https://img.shields.io/badge/Made_with_MathJax-v.4.1.1-009688.svg" alt="Math Symbols"></a></div>
+ <img  src="https://img.shields.io/badge/Made_with_MathJax-v.4.1.1-009688.svg" alt="Math Symbols"></a> </div>
 
 <details style="display:none;"><summary style="display:none;">📂 <span>⚙️ Automated Web Script: MathJax Equations Engine & Config.</span></summary><script>
   window.MathJax = {
@@ -362,7 +376,7 @@ It provides a robust, stochastic modeling framework that maps massive, fluctuati
 ---
 </details>
 
-## 🚀 QFLC Labs and Datasets — From Micro/Macro Datasets to QDF Engines and Society
+## 🚀 A. QFLC Labs and Datasets — From Micro/Macro Datasets to QDF Engines
 
 
 ### 3.🧮🧊 QF-LC Hypercube Hardware Synthesis Engine and Phase Simulator
@@ -440,6 +454,11 @@ Directly correlating with the "Measurement" and "Lens Focus" sections of the sem
 
 **🛠️ Hardware Application (Addendum):**
 How does this relate to the QF-LCA Hypercube? This Geometry Lab visualizes the fundamental thermodynamic engine required to "power" the hypercube's multidimensional nodes. Achieving the **Target Phase** visualized in the lens constitutes the physical verification required to successfully trigger a node's logical collapse in Module 1. The trapped particles in the lab act as the physical qubits executing the logic gates, demonstrating Module 4 serves as the critical 'logic fuel' for Module 1's hardware compiler.
+
+## 🚀 B. QFLC Labs and Datasets — From Micro/Macro QuSole Datasets to Societal Data Applications
+The Quantum Social Lensing (QuSole) framework also provides a pathway for connecting Quantum Double-Field (QDF) modelling with the analysis of large-scale societal datasets. Through its proposed integration withthe QuBABE™ hybrid quantum–classical architecture, heterogeneous information—such as urban occupancy, energy consumption, weather conditions and electric-vehicle charging activity—can be organized into related event patterns and evaluated for significant correlations and emerging anomalies. Rather than treating every observation as an isolated data point, the approach investigates how relationships between observations can contribute to the identification of crucial system transitions, e.g., unexpected electricity-demand peaks. The same general methodology can be explored in other domains, including cybersecurity and biomedical data analysis. 
+In this context, *QuBABE™ represents a developing computational architecture, while QuSole provides the application-oriented framework for translating complex data into potentially useful societal decision-support information.*
+
 
 ### 7.🧮🧊 QuSoLe DB: Quantum Social Lensing Database and AI
 <a href="https://phibal12.github.io/QFLC-Dashboard/labs/QuSole_GAbstract_v1" target="_blank"><img src="./assets/QuSoLe_GAbstract_screen.jpeg" alt="QuSoLe DB and AI" height="70%" width="70%" style="border-radius:8px;"></a><br> 
