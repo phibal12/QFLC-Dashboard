@@ -6,7 +6,8 @@
             style="display: inline-block !important; margin-left: 0 !important; width:1.2%; vertical-align: -30px; z-index: 999;" id="github-icon"/> GitHub Home</a>
   <a href="#core-objectives">📊 Features</a>
   <a href="#env-setup">🛠 Setup</a>
-  <a href="#-repository-contents--widget-links">⊞ Widgets</a>
+  <a href="#-visual-directory">⊞ Widget Dir</a>
+  <a href="#-repository-contents--widget-links">⊞ Widget List</a>
   <a href="#contact">📩 Contact</a>
   <a href="#-profile">👨‍💻 Profile</a>
 </div>
@@ -36,8 +37,8 @@
 <meta property="og:description" content="A specialized simulator and validator for Quantum Double-Field (QDF) models and logic stability.">
 <meta property="og:image" content="https://github-readme-stats.shion.dev/api/pin/?username=phibal12&repo=QFLC-Dashboard&theme=tokyonight">
 
-<div align="left" style="text-align: left;">
-    Social:
+<div class="stats-header">
+      Social:
     <a href="https://github.com/phibal12" style="display: inline-block;">
       <img src="https://img.shields.io/badge/GitHub-phibal12%20profile%20+%20projects-009688.svg?style=flat&amp;logo=github" alt="GitHub Profile" style="display: inline-block; margin: 0; vertical-align: middle;">
     </a>
@@ -51,8 +52,7 @@
     <a href="https://www.sciencedirect.com/science/article/pii/S2665963824000915" style="display: inline-block;">
       <img src="https://img.shields.io/badge/Elsevier-Author_Publications-%23FF6C00?logo=elsevier&logoColor=%23FF6C00" alt="Author's Publications" style="display: inline-block; margin: 0; vertical-align: middle;">
     </a>
-
-<div class="stats-header">
+	<hr>
   <b> Repository Scale &amp; Language Contents:</b> <br><img src="https://img.shields.io/github/repo-size/phibal12/QFLC-Dashboard?style=default&color=maroon" alt="Repo Size"> ---->
   <img src="https://img.shields.io/github/languages/count/phibal12/QFLC-Dashboard?color=teal&style=default" alt="Language Count"> :
   <br />
@@ -68,7 +68,7 @@
   </a>
 
 Math Mode:  <a href="https://www.mathjax.org" target="_blank">
- <img  src="https://img.shields.io/badge/Made_with_MathJax-v.4.1.1-009688.svg" alt="Math Symbols"></a> </div> </div>
+ <img  src="https://img.shields.io/badge/Made_with_MathJax-v.4.1.1-009688.svg" alt="Math Symbols"></a> </div> 
 
 <details style="display:none;"><summary style="display:none;">📂 <span>⚙️ Automated Web Script: MathJax Equations Engine & Config.</span></summary><script>
   window.MathJax = {
