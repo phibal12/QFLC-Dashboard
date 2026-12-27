@@ -226,7 +226,7 @@ The QF-LCA software and hardware simulators discussed in the post-Ph.-D. Defence
 </details>
 ---
 
-## 🎓🚀 The <i>Probability Doubling</i> Effect as the Core Research and Performance Breakthrough
+## 🎓🚀 Probability Doubling Effect as the Core Research and Performance Breakthrough
 
 <a href="assets/QFLCACodingTripertite02.png" target="_blank"><img src="assets/QFLCACodingTripertite02.png" alt="QF-LC Probability Doubling Framework" style="width: 100% !important; max-width: none !important; border-radius: 8px; border: 2px solid teal; position: relative; left: 50%; transform: translateX(-50%);"></a><br> 
 
