@@ -63,7 +63,7 @@
 <b>Top Used Languages:</b> <img src="https://img.shields.io/github/languages/top/phibal12/QFLC-Dashboard?color=green&style=default" alt="Languages">
   <a href="https://github.com/phibal12/QFLC-Dashboard">
     <img src="https://img.shields.io/badge/Logic-QDF%20%2F%20PY%20%2F%20JS%20%2F%20QASAM%20%2F%20cQASM%20%2F%20VHDL-blueviolet?style=for-the-badge?style=default" alt="Logic">
-  <a href="#license-section"> </a>
+  <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/"> </a>
     <img src="https://img.shields.io/badge/License-CC%20BY--NC--ND%204.0-lightgrey?style=default" alt="License">
   </a>
 
