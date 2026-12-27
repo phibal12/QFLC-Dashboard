@@ -62,8 +62,8 @@
  }  <br>
 <b>Top Used Languages:</b> <img src="https://img.shields.io/github/languages/top/phibal12/QFLC-Dashboard?color=green&style=default" alt="Languages">
   <a href="https://github.com/phibal12/QFLC-Dashboard">
-    <img src="https://img.shields.io/badge/Logic-QDF%20%2F%20PY%20%2F%20JS%20%2F%20QASAM%20%2F%20cQASM%20%2F%20VHDL-blueviolet?style=for-the-badge?style=default" alt="Logic">
-  <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/"> </a>
+    <img src="https://img.shields.io/badge/Logic-QDF%20%2F%20PY%20%2F%20JS%20%2F%20QASAM%20%2F%20cQASM%20%2F%20VHDL-blueviolet?style=for-the-badge?style=default" alt="Logic"> </a>
+  <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/"> 
     <img src="https://img.shields.io/badge/License-CC%20BY--NC--ND%204.0-lightgrey?style=default" alt="License">
   </a>
 
@@ -262,7 +262,7 @@ The **QF-LCA Gateway** module visually maps how a baseline **Single Field (SF)**
 
 ---
 
-## 🖲️⊞ Interactive 2xQuBABE™ + QFLC Systems 
+## 🖲️⊞ Interactive 2xQuBABE™ + QFLC Systems + Societal Data Applications
 
 The theoretical concepts discussed in the Post-Ph.D. Defence Seminar have been synthesized into the following interactive dashboards and simulators of the 2xQuBABE™ system. 
 
