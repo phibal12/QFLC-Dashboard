@@ -455,8 +455,10 @@ In the QuSoLe hybrid integration context, *QuBABE™ represents a developing com
 
 
 ### 7.🧮🧊 QuSoLe DB: Quantum Social Lensing Database and AI
-<a href="https://phibal12.github.io/QFLC-Dashboard/labs/QuSole_GAbstract_v1" target="_blank"><img src="./assets/QuSoLe_GAbstract_screen.jpeg" alt="QuSoLe DB and AI" height="70%" width="70%" style="border-radius:8px;"></a><br> 
-*(Interactive Graphical Abstract of QuSoLe Database and State Transition Predictions via Quantum (QDF) AI)*
+<a href="https://phibal12.github.io/QFLC-Dashboard/labs/QuSole_GAbstract_v1" target="_blank"><img src="./assets/QuSoLe_GAbstract_screen.jpeg" alt="QuSoLe DB and AI" height="70%" width="70%" style="border-radius:8px;"></a>
+<div class="stats-header">
+☞🖱️ *Click to Run (Interactive Graphical Abstract of QuSoLe Database and State Transition Predictions via Quantum (QDF) AI)*
+</div>
 
 <a href="https://phibal12.github.io/QFLC-Dashboard/labs/QuSole_QDF_v1-14" target="_blank"><img src="./assets/QuSoLeDataScreenshot01.jpeg" alt="QuSoLe DB and AI" height="70%" width="70%" style="border-radius:8px;"></a><br> 
 *(QuSoLe Database via QDF AI Engine, Mainstream AI, and QF-LCA)*
