@@ -145,13 +145,13 @@ This simulation environment showcases the **QF-LC Algorithm (QF-LCA)**, which pr
 
 Furthermore, as demonstrated by the following interactive telemetry dashboards and OpenQASM compilation interfaces, extensive experience in software development coordination and interactive data visualization methods, makes uniquely equipped to oversee the integration of these underlying mathematical models into any hybrid (classical-quantum) and quantum research group’s target platform (online, lab-based and offline systems).
 
-
 [![UN SDG 7: Affordable and Clean Energy via Institutional Audit: UVic ETD Repository](./assets/SDG_wheel01.png)](https://hdl.handle.net/1828/23705)
-
 
 > 📝 **System Architecture Mapping:**
 > As established in Chapters I & II of Dr. Alipour's dissertation, the **Quantum Field Lens Coding (QF-LC)** ecosystem functions as a computational heat engine  calibrates to resolve high-dimensional multi-variable stochastic data spaces. Independent institutional classification engines verify that the underlying **Quantum Double-Field (QDF)** state transition (ST) logic targets **UN Sustainable Development Goal 7 (Affordable and Clean Energy) at an average baseline of 77% confidence interval**, providing a verified, scalable optimization layer for regional **NetZero** urban infrastructure layouts.
-```mermaid
+
+
+- ```mermaid
 flowchart LR
     A["1. Candidate Models\n(QFC / QDF / AI vs.\nMainstream Models)"] --> B["2. Event Simulation\n& Measurement"]
     B --> C["3. Compare P &\nFidelity (F)"]
@@ -160,6 +160,7 @@ flowchart LR
     D -- "Yes (Top 7 Core)" --> E["5. Hybrid QDF Check\n(IBMQ / QInspire, etc.)"]
     E --> F["6. Qusole IDS Verdict\n(SDG / TS Output)"]
 ```
+
 
 ## 📊 Interactive Modules: QFLC Widgets, Datasets, and Presentations
 
