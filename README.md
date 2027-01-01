@@ -87,9 +87,9 @@ Math Mode:  <a href="https://www.mathjax.org" target="_blank">
 
 
 ---
-### Predictive State Simulation for <i>N</i>-Qubit Machines
+### Predictive State Simulation for Hybrid Machines
 
-Welcome to the interactive portal for **Quantum Field Lens Coding (QF-LC)**. This dashboard demonstrates the implementation of the **Quantum Double-Field (QDF)** model, a novel framework for predicting state transitions (STs) and phase transitions (PTs) in quantum, classical and hybrid quantum-classical systems.
+Welcome to the interactive portal for **Quantum Field Lens Coding (QF-LC)**. This dashboard demonstrates the implementation of the **Quantum Double-Field (QDF)** model, a novel framework for predicting state transitions (STs) and phase transitions (PTs) in quantum, classical and hybrid quantum (<i>N</i>-Qubit)-classical systems.
 This dashboard provides a robust, granular look into the mathematical, physical and micro/macro thermodynamic engine of the QF-LC system. 
 It allows users to control the baseline metrics of the complex/scalar field and observe the optimized hardware routing in real-time. 
 It acts as a direct visualizer for the ST probabilities and error rates discussed in the Ph.D. dissertation chapters on "Energy Paths" rerouted in any system on any scale <a href="https://hdl.handle.net/1828/23705" target="_blank">I--V</a>, and optimization chapters for sustainable global solutions in society <a href="https://hdl.handle.net/1828/23705" target="_blank">VIII--X</a>, and seminars at <a href="https://www.uvic.ca/ecs/ece/current/graduate/events/event.php?id=1360" target="_blank">https://www.uvic.ca/ecs/ece/current/graduate/events/event.php?id=1360</a>. <br>
@@ -151,6 +151,15 @@ Furthermore, as demonstrated by the following interactive telemetry dashboards a
 
 > 📝 **System Architecture Mapping:**
 > As established in Chapters I & II of Dr. Alipour's dissertation, the **Quantum Field Lens Coding (QF-LC)** ecosystem functions as a computational heat engine  calibrates to resolve high-dimensional multi-variable stochastic data spaces. Independent institutional classification engines verify that the underlying **Quantum Double-Field (QDF)** state transition (ST) logic targets **UN Sustainable Development Goal 7 (Affordable and Clean Energy) at an average baseline of 77% confidence interval**, providing a verified, scalable optimization layer for regional **NetZero** urban infrastructure layouts.
+```mermaid
+flowchart LR
+    A["1. Candidate Models\n(QFC / QDF / AI vs.\nMainstream Models)"] --> B["2. Event Simulation\n& Measurement"]
+    B --> C["3. Compare P &\nFidelity (F)"]
+    C --> D{"4. High Fidelity?\n(QAI Gate)"}
+    D -- "No (Drop Weakest)" --> A
+    D -- "Yes (Top 7 Core)" --> E["5. Hybrid QDF Check\n(IBMQ / QInspire, etc.)"]
+    E --> F["6. Qusole IDS Verdict\n(SDG / TS Output)"]
+```
 
 ## 📊 Interactive Modules: QFLC Widgets, Datasets, and Presentations
 
